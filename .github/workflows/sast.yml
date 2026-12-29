@@ -1,0 +1,71 @@
+# SAST: lê o código sem executar e procura falhas de segurança.
+# Roda em todo PR e na main. Resultados na aba Security > Code scanning.
+name: sast
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Rápido, por padrões. Falha grave (ERROR) reprova o PR; o resto só avisa.
+  semgrep:
+    name: semgrep
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write # envia o resultado para o code scanning
+    container:
+      image: semgrep/semgrep:1.187.0@sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Arquivos pelo nome: com a pasta, o Semgrep ignora .semgrep/ e passa sem testar nada.
+      - name: Testar as regras próprias
+        run: semgrep scan --test --metrics=off --config .semgrep/carteira.yml .semgrep/carteira.ts
+      - name: Analisar
+        run: semgrep scan --metrics=off --config p/default --config .semgrep/ --exclude .semgrep --sarif-output=semgrep.sarif
+      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        if: always() && hashFiles('semgrep.sarif') != ''
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep
+      - name: Reprovar se houver falha grave
+        run: semgrep scan --metrics=off --config p/default --config .semgrep/ --exclude .semgrep --severity ERROR --error
+
+  # Mais profundo: segue o caminho dos dados pelo código.
+  codeql:
+    name: codeql
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # O CodeQL falha se não houver código da linguagem, então TypeScript só entra quando existir.
+      - name: Escolher linguagens
+        id: linguagens
+        run: |
+          lista=actions
+          if [ -n "$(git ls-files '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' ':!.semgrep')" ]; then
+            lista=actions,javascript-typescript
+          fi
+          echo "lista=$lista" >> "$GITHUB_OUTPUT"
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          languages: ${{ steps.linguagens.outputs.lista }}
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6

@@ -1,0 +1,27 @@
+# A chave da carteira fica só no Secrets Manager e é lida em tempo de execução.
+rules:
+  - id: carteira-chave-no-codigo
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Chave privada ou frase-semente escrita no código. Leia do Secrets Manager e troque a chave exposta.
+    metadata:
+      category: security
+      cwe: 'CWE-798: Use of Hard-coded Credentials'
+    pattern-either:
+      - pattern: privateKeyToAccount("...")
+      - pattern: mnemonicToAccount("...")
+      - pattern: new Wallet("...", ...)
+      - pattern: new $E.Wallet("...", ...)
+
+  - id: carteira-chave-em-variavel-de-ambiente
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Chave da carteira lida de variável de ambiente. Guarde no ambiente só o nome do segredo e leia a chave do Secrets Manager.
+    metadata:
+      category: security
+      cwe: 'CWE-526: Exposure of Sensitive Information Through Environmental Variables'
+    patterns:
+      - pattern: process.env.$VAR
+      - metavariable-regex:
+          metavariable: $VAR
+          regex: (?i).*(private_?key|mnemonic|seed_?phrase)$
