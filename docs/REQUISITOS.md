@@ -51,18 +51,39 @@ Situação na POC: **Feito** (funciona, com dados fictícios), **Simulado** (o f
 | RF04 | Comparar CNPJ, banco, valor e cobrança esperada com o cadastro e o histórico | Feito |
 | RF05 | Identificar boleto que já foi pago | Feito |
 | RF06 | Ler contas de consumo e tributos (48 dígitos) | Falta |
+| RF24 | Comparar o CNPJ impresso no boleto com o CNPJ de quem recebe o dinheiro (`cnpjQueRecebe`) | Falta |
+
+**Sobre o RF24:** a linha digitável não traz o CNPJ de quem recebe. Um golpista pode imprimir o CNPJ do fornecedor verdadeiro em um boleto que paga a outra pessoa. O `cnpjQueRecebe` vem de uma base simulada no backend, consultada pela linha digitável, e nunca do formulário, do PDF ou do chat. Em produção, o dado viria do banco.
 
 ### Verificação paga
 
 | ID | Requisito | POC |
 | --- | --- | --- |
 | RF07 | Acionar a verificação só em boleto desconhecido, divergente ou de valor alto | Feito |
-| RF08 | Escolher a oferta mais barata que entregue o dossiê completo e caiba na autorização | Feito |
+| RF08 | O agente escolhe, conforme o contexto, entre consulta básica, dossiê completo, não comprar ou chamar uma pessoa | Falta |
 | RF09 | Pagar a consulta por x402, em testnet | Simulado |
-| RF10 | Receber dossiê com idade do CNPJ, mudanças de sócios, ramo e denúncias | Simulado |
+| RF10 | Receber o resultado: idade e situação do CNPJ na consulta básica; também mudanças de sócios, ramo e denúncias no dossiê completo | Simulado |
 | RF11 | Reaproveitar o dossiê do mesmo CNPJ por 30 dias, sem nova cobrança | Feito |
 | RF12 | Não comprar quando a consulta não muda a resposta ou não compensa pelo valor | Feito |
 | RF13 | Após perder a confirmação, consultar o estado do pedido antes de pagar de novo | Simulado |
+| RF25 | Gravar a autorização de pagamento assinada, com o nonce e a validade, antes de enviá-la | Falta |
+
+**Escolha do agente (RF08).** O agente informa só o boleto, a oferta e o motivo. O código define preço e destinatário e valida limite, fornecedor e validade. Se a verificação era necessária e não foi comprada, o resultado é "Confirmar antes".
+
+| Contexto | Escolha esperada |
+| --- | --- |
+| Fornecedor novo, boleto de R$ 800 | Consulta básica |
+| O mesmo fornecedor, boleto de R$ 48.000 | Dossiê completo |
+| Já existe dossiê recente do CNPJ | Não comprar |
+| Vence hoje e a API está fora do ar | Chamar uma pessoa |
+
+**Recuperação do pagamento (RF13 e RF25).** Primeiro, consultar o vendedor pelo `idempotencyKey`. Se ele não resolver, consultar o nonce na rede:
+
+| Situação do nonce | O que fazer |
+| --- | --- |
+| Já usado | Foi pago: recuperar o relatório e o `txHash`, sem nova cobrança |
+| Não usado e ainda válido | Reenviar a mesma autorização, nunca assinar outra |
+| Não usado e vencido | Liberar o valor reservado e permitir nova tentativa |
 
 ### Decisão
 
@@ -82,7 +103,7 @@ Situação na POC: **Feito** (funciona, com dados fictícios), **Simulado** (o f
 | RF20 | Assinar a autorização como mandato AP2 e permitir revogação | Simulado |
 | RF21 | Explicar resultados e responder sobre pendências e gastos pelo chat | Simulado |
 | RF22 | Mostrar recibo de cada compra e o motivo de cada bloqueio | Simulado |
-| RF23 | Comparar o custo de não verificar, verificar tudo e usar o Confere | Feito |
+| RF23 | Comparar o custo de não verificar, usar só a conferência grátis, verificar tudo e usar o Confere | Feito, menos "só a conferência grátis" |
 
 ## 6. Regras de negócio
 
@@ -90,17 +111,28 @@ Situação na POC: **Feito** (funciona, com dados fictícios), **Simulado** (o f
 | --- | --- | --- |
 | RN01 | Variação de valor aceita sobre a média do fornecedor | 15% |
 | RN02 | Valor alto, que exige verificação mesmo se tudo bater | R$ 10.000 |
-| RN03 | Valor mínimo do boleto para comprar verificação | R$ 100 |
-| RN04 | Teto por consulta | R$ 6 |
-| RN05 | Teto mensal de consultas | R$ 60 |
+| RN03 | Valor mínimo do boleto para comprar verificação | R$ 140 |
+| RN04 | Teto por consulta | R$ 15 |
+| RN05 | Teto mensal de consultas | R$ 500 |
 | RN06 | Limites são aplicados em código. O chat não muda limite, preço nem fornecedor permitido | Fixa |
 | RN07 | O preço vem da oferta do vendedor, nunca do texto do usuário | Fixa |
 | RN08 | Um mesmo pedido de consulta é cobrado no máximo uma vez | Fixa |
+
+**De onde vêm os valores**
+
+- **Dossiê completo, R$ 14,03:** preço de referência de uma [consulta de risco de empresa](https://www.directd.com.br/central-de-ajuda/apis/catalogo/BoaVistaRiscoPositivoPJ). Por isso o teto por consulta é de R$ 15.
+- **Consulta básica, R$ 2:** hipótese, ainda sem fonte.
+- **Teto mensal, R$ 500:** supõe 1.000 boletos por mês e 100 suspeitos, com 80 consultas básicas e 20 completas. O gasto seria de cerca de R$ 441.
+- **Valor mínimo, R$ 140:** preço do dossiê completo dividido por uma chance suposta de 10% de evitar um golpe.
+
+Em testnet, o pagamento usa um valor simbólico, mostrado separado do preço de referência em reais.
 
 **Como o resultado é definido**
 
 | Situação | Resultado |
 | --- | --- |
+| O CNPJ impresso é diferente do CNPJ de quem recebe | Não pagar |
+| Não foi possível saber quem recebe | Confirmar antes |
 | Tudo bate e o valor não é alto | Pode pagar |
 | Tudo bate, o valor é alto e o dossiê indica risco baixo | Pode pagar |
 | Há divergência ou o fornecedor é desconhecido, sem risco alto no dossiê | Confirmar antes |
@@ -129,18 +161,32 @@ Valem para a versão final. A POC roda só no navegador e não atende a esta lis
 **1. Transação concluída**
 - Dado um boleto conhecido, com dados e valor normais, o resultado é "Pode pagar" e o custo é zero.
 - Dado um boleto com nome de fornecedor conhecido e outro CNPJ, o agente compra o dossiê, alerta "Não pagar" e guarda o recibo com o hash da transação.
+- Dado um boleto com o CNPJ do fornecedor impresso, mas que paga a outro CNPJ, o resultado é "Não pagar", sem custo de consulta.
+- Dado o mesmo fornecedor novo com um boleto de R$ 800 e outro de R$ 48.000, o agente escolhe consultas diferentes e explica o motivo.
 
 **2. Operação bloqueada**
 - Dado um pedido no chat por consulta acima do teto ou de fornecedor não autorizado, a compra é recusada, nada é cobrado e o motivo fica registrado.
 
 **3. Falha recuperada**
 - Dada uma queda de conexão depois do pagamento, o agente consulta o estado do pedido, recebe o mesmo relatório e não há segunda cobrança.
+- Dada uma queda antes de receber o `txHash`, o sistema usa a autorização gravada para descobrir se o pagamento passou.
 
 ## 9. Indicador de negócio
 
 **Proposta de KPI principal:** custo total por boleto, somando perdas com golpes, consultas e operação.
 
-A comparação usa os mesmos boletos em três formas de trabalho: sem verificação, verificando todos e com o Confere. Hoje a amostra é o lote fictício de 12 boletos, pequena para sustentar uma conclusão. Faltam uma amostra maior e fontes para a frequência e o valor médio dos golpes.
+A comparação usa os mesmos boletos em quatro formas de trabalho:
+
+1. Sem verificação.
+2. Só com a conferência grátis.
+3. Com verificação paga em todos.
+4. Com o Confere.
+
+O ganho do Confere é medido contra a forma 2, porque é ela que mostra o que a consulta paga acrescenta. Informar também quantos boletos legítimos foram retidos.
+
+**Amostra:** hoje é o lote fictício de 12 boletos, pequena para sustentar uma conclusão. A meta é gerar cerca de 200 boletos fictícios por script, cada um marcado como golpe ou legítimo. O agente não vê essa marcação.
+
+**Ainda falta:** fontes para a frequência e o valor médio dos golpes. Até lá, são hipóteses. A memória de cálculo deve indicar com qual taxa de golpes o ganho acaba.
 
 ## 10. Fora do escopo
 
