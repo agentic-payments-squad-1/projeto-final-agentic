@@ -1,0 +1,213 @@
+.topo {
+  padding: 18px 24px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+}
+
+.origem,
+.rotulo {
+  display: block;
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+
+.quantas {
+  font-weight: 600;
+  color: var(--tom, var(--tinta-3));
+}
+
+.conteudo {
+  padding: 4px 24px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px 28px;
+}
+
+.papel {
+  flex: 999 1 500px;
+  min-width: 0;
+  max-width: 680px;
+  border: 1px solid #ababab;
+  background: var(--superficie);
+  box-shadow: 0 8px 20px -12px rgb(0 0 0 / 30%);
+  line-height: 1.35;
+}
+
+.faixa {
+  padding: 12px 10px;
+  border-bottom: 2px solid var(--tinta);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.banco {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.linha {
+  flex: 1 1 300px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.linha mark {
+  padding: 0;
+  border-radius: 3px;
+}
+
+.papel mark,
+.nota mark {
+  background: var(--tom-grifo);
+  color: inherit;
+}
+
+.parte {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.parte mark,
+.nota mark {
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.grade {
+  background: #c9c9c9;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+}
+
+.celula {
+  flex: 3 1 280px;
+  min-width: 0;
+  padding: 7px 10px;
+  background: var(--superficie);
+  font-weight: 500;
+}
+
+.curta {
+  flex: 1 1 130px;
+}
+
+.nomeDaCelula {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--tinta-3);
+}
+
+.cnpj {
+  display: block;
+  font-weight: 400;
+}
+
+.valor {
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.valor .parte {
+  margin-left: -5px;
+}
+
+.codigo {
+  padding: 12px 10px 10px;
+  border-top: 1px solid #c9c9c9;
+  font-size: 12px;
+  color: var(--tinta-3);
+}
+
+.codigo svg {
+  display: block;
+  width: min(100%, 420px);
+  height: 44px;
+  margin-bottom: 6px;
+}
+
+.numero {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--tom);
+  color: var(--superficie);
+  font-size: 13px;
+  line-height: 22px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.notas {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nota {
+  display: flex;
+  gap: 12px;
+}
+
+.nota > .numero {
+  width: 26px;
+  height: 26px;
+  font-size: 14px;
+  line-height: 26px;
+}
+
+.nota > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nota b,
+.nota mark {
+  font-weight: 600;
+}
+
+.nota mark {
+  margin-left: -5px;
+}
+
+.resumo {
+  font-size: 16px;
+}
+
+.medio {
+  color: var(--tinta-2);
+}
+
+.grafico {
+  padding: 20px 24px 24px;
+  border-top: 1px solid var(--linha-suave);
+}
+
+@container pagina (max-width: 640px) {
+  .conteudo {
+    padding-inline: 14px;
+  }
+
+  .papel {
+    flex-basis: 100%;
+  }
+
+  .linha {
+    text-align: left;
+  }
+}
