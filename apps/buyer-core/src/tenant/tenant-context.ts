@@ -43,21 +43,26 @@ export function createTenantMiddleware(resolver: TenantResolver) {
 }
 
 /**
- * Resolver TEMPORÁRIO para desenvolvimento local/testes: lê o tenant do
- * cabeçalho `x-company-id` (ou BUYER_TENANT_HEADER). Deve ser trocado pelo
- * middleware de autenticação Cognito da Frente 5 antes de produção.
+ * Resolver TEMPORÁRIO para desenvolvimento local/testes: lê o tenant dos
+ * cabeçalhos `x-company-id` (ou BUYER_TENANT_HEADER) e `x-actor-id` (ou
+ * BUYER_ACTOR_HEADER). Deve ser trocado pelo middleware de autenticação
+ * Cognito da Frente 5 antes de produção.
  */
-export function createHeaderTenantResolver(headerName = 'x-company-id'): TenantResolver {
+export function createHeaderTenantResolver(
+  headerName = 'x-company-id',
+  actorHeaderName = 'x-actor-id',
+): TenantResolver {
   return (req: Request) => {
     const raw = req.header(headerName);
-    if (!raw || !raw.trim()) {
+    const companyId = raw?.trim();
+    if (!companyId) {
       return null;
     }
-    const actorId = req.header('x-actor-id')?.trim();
+    const actorId = req.header(actorHeaderName)?.trim();
     const rawRole = req.header('x-actor-role')?.trim().toUpperCase();
     const role: UserRole = rawRole === 'ADMIN' ? 'ADMIN' : 'ANALYST';
     return {
-      companyId: raw.trim(),
+      companyId,
       ...(actorId ? { actorId } : {}),
       ...(role ? { role } : {}),
     };

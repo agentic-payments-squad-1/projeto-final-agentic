@@ -1,5 +1,10 @@
 import express, { type ErrorRequestHandler, type Express } from 'express';
 import { createInMemoryBuyerCore, type BuyerCore } from './core';
+import {
+  createDecisionsRouter,
+  createInMemoryDecisionSystem,
+  type DecisionService,
+} from './decisions';
 import { DomainError } from './domain/errors';
 import { createAuditRouter } from './http/routes/audit';
 import { createLedgerRouter } from './http/routes/ledger';
@@ -31,6 +36,7 @@ export interface AppDependencies {
   mandateDefaults?: Partial<MandateDefaults>;
   paidVerification?: PaidVerificationPort;
   dossierCache?: DossierCache;
+  decisionService?: DecisionService;
 }
 
 export function createApp(deps: AppDependencies): Express {
@@ -54,6 +60,9 @@ export function createApp(deps: AppDependencies): Express {
       clock: buyerClock,
       defaults: deps.mandateDefaults,
     });
+  const decisionService =
+    deps.decisionService ??
+    createInMemoryDecisionSystem({ now: deps.clock }).service;
 
   app.get('/health', health);
   app.post(
@@ -64,6 +73,11 @@ export function createApp(deps: AppDependencies): Express {
   app.use('/v1/mandates', tenantMiddleware, createMandatesRouter(buyerCore));
   app.use('/v1/ledger', tenantMiddleware, createLedgerRouter(buyerCore));
   app.use('/v1/audit', tenantMiddleware, createAuditRouter(buyerCore));
+  app.use(
+    '/v1/decisions',
+    tenantMiddleware,
+    createDecisionsRouter({ decisionService }),
+  );
 
   const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
     if (error instanceof SyntaxError && 'body' in error) {
@@ -71,10 +85,12 @@ export function createApp(deps: AppDependencies): Express {
       return;
     }
     if (error instanceof DomainError) {
+      const details = (error as DomainError & { details?: unknown }).details;
       res.status(error.status).json({
         error: {
           code: error.code,
           message: error.message,
+          ...(details !== undefined ? { details } : {}),
         },
       });
       return;
@@ -91,6 +107,7 @@ export interface CreateDefaultAppOptions {
   tenantResolver?: TenantResolver;
   paidVerification?: PaidVerificationPort;
   dossierCache?: DossierCache;
+  decisionService?: DecisionService;
 }
 
 export function createDefaultApp(options: CreateDefaultAppOptions = {}): Express {
@@ -100,9 +117,13 @@ export function createDefaultApp(options: CreateDefaultAppOptions = {}): Express
     recipientLookup: new InMemoryRecipientLookup(seed.recipients),
     tenantResolver:
       options.tenantResolver ??
-      createHeaderTenantResolver(process.env.BUYER_TENANT_HEADER ?? 'x-company-id'),
+      createHeaderTenantResolver(
+        process.env.BUYER_TENANT_HEADER ?? 'x-company-id',
+        process.env.BUYER_ACTOR_HEADER ?? 'x-actor-id',
+      ),
     buyerCore: options.buyerCore,
     paidVerification: options.paidVerification,
     dossierCache: options.dossierCache,
+    decisionService: options.decisionService,
   });
 }
