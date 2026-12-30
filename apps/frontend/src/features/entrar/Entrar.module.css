@@ -1,0 +1,244 @@
+.tela {
+  min-height: 100dvh;
+  background: var(--superficie);
+  display: flex;
+}
+
+.painel {
+  flex: 1.15 1 0;
+  min-width: 0;
+  padding: 36px 40px;
+  background: var(--tinta);
+  color: var(--superficie);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.marca {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.cena {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.olho {
+  flex: none;
+  position: relative;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  overflow: hidden;
+}
+
+.pupilaSolta {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.15s;
+}
+
+.pupilaSolta circle {
+  animation: acompanhar 9s ease-in-out infinite;
+}
+
+.pupilaNoCampo {
+  position: absolute;
+  left: 32%;
+  top: 32%;
+  width: 36%;
+  height: 36%;
+  border-radius: 50%;
+  background: var(--tinta);
+  transform: translate(46%, 8%);
+  transition: opacity 0.15s;
+}
+
+.palpebra {
+  position: absolute;
+  inset: 0 0 auto;
+  background: #333333;
+  overflow: hidden;
+  transition: height 0.25s ease-in-out;
+}
+
+.palpebra svg {
+  display: block;
+  width: 100%;
+}
+
+.exemplos {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exemplo {
+  padding: 12px 14px;
+  border-radius: var(--raio-icone);
+  background: var(--superficie);
+  color: var(--tinta);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: aparecer 9s ease-in-out infinite;
+}
+
+.exemplo:nth-child(2) {
+  animation-delay: -6s;
+}
+
+.exemplo:nth-child(3) {
+  animation-delay: -3s;
+}
+
+.exemploNome {
+  flex: 1;
+  min-width: 0;
+}
+
+.exemploNome b {
+  display: block;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.exemploNome span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tom);
+}
+
+.exemploValor {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.frase {
+  max-width: 13em;
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lado {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.caixa {
+  width: 100%;
+  max-width: 380px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.titulo {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.texto {
+  margin-top: 6px;
+  font-size: 16px;
+  color: var(--tinta-3);
+}
+
+.senha {
+  position: relative;
+}
+
+.entradaDaSenha {
+  padding-right: 100px;
+}
+
+.mostrar {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+}
+
+.enviar {
+  min-height: 52px;
+  font-size: 16px;
+}
+
+.centro {
+  align-self: center;
+}
+
+.rodape {
+  padding-top: 16px;
+  border-top: 1px solid var(--linha-suave);
+  font-size: 14px;
+  color: var(--tinta-3);
+  text-align: center;
+}
+
+@keyframes acompanhar {
+  0%, 28% { transform: translate(16.5px, -16.5px); }
+  34%, 61% { transform: translate(22px, 0); }
+  67%, 94% { transform: translate(16.5px, 16.5px); }
+  100% { transform: translate(16.5px, -16.5px); }
+}
+
+@keyframes aparecer {
+  0%, 28% { opacity: 1; transform: translateX(-10px); }
+  34%, 94% { opacity: 0.62; transform: none; }
+  100% { opacity: 1; transform: translateX(-10px); }
+}
+
+@media (max-width: 1150px) {
+  .exemplos {
+    display: none;
+  }
+}
+
+@media (max-width: 959.98px) {
+  .tela {
+    flex-direction: column;
+  }
+
+  .painel {
+    flex: none;
+    padding: 24px 20px;
+  }
+
+  .olho {
+    width: 96px;
+    height: 96px;
+  }
+
+  .frase {
+    font-size: 26px;
+  }
+
+  .lado {
+    padding: 28px 20px 40px;
+  }
+}
