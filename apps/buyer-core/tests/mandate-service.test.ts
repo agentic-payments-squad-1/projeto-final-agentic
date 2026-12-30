@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ConflictError, NotFoundError, ValidationError } from '../src/domain/errors';
+import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '../src/domain/errors';
 import { DEFAULT_MAX_PER_QUERY_CENTAVOS, DEFAULT_MONTHLY_CAP_CENTAVOS } from '../src/domain/money';
 import {
   FixedClock,
@@ -242,6 +242,174 @@ describe('MandateService', () => {
       });
       expect(decision).toMatchObject({ allowed: false, reason: 'MANDATE_REVOKED' });
     }
+  });
+
+  it('exige papel ADMIN para criar, assinar e revogar', async () => {
+    const core = createTestCore();
+    const analyst = { ...TENANT_A, role: 'ANALYST' as const };
+
+    await expect(
+      core.mandateService.create(analyst, {
+        allowedProviders: [PROVIDER],
+        validUntil: VALID_UNTIL,
+      }),
+    ).rejects.toBeInstanceOf(ForbiddenError);
+
+    const draft = await core.mandateService.create(TENANT_A, {
+      allowedProviders: [PROVIDER],
+      validUntil: VALID_UNTIL,
+    });
+    await expect(core.mandateService.sign(analyst, draft.id)).rejects.toBeInstanceOf(
+      ForbiddenError,
+    );
+    await expect(core.mandateService.revoke(analyst, draft.id)).rejects.toBeInstanceOf(
+      ForbiddenError,
+    );
+  });
+
+  it('mantém um único mandato ACTIVE por empresa', async () => {
+    const core = createTestCore();
+    const signed = await createSignedMandate(core);
+
+    await expect(
+      core.mandateService.create(TENANT_A, {
+        allowedProviders: [PROVIDER],
+        validUntil: VALID_UNTIL,
+      }),
+    ).rejects.toMatchObject({ code: 'MANDATE_ALREADY_ACTIVE' });
+
+    await core.mandateService.revoke(TENANT_A, signed.id, 'troca');
+    const next = await core.mandateService.create(TENANT_A, {
+      allowedProviders: [PROVIDER],
+      validUntil: VALID_UNTIL,
+    });
+    await expect(core.mandateService.sign(TENANT_A, next.id)).resolves.toMatchObject({
+      status: 'ACTIVE',
+    });
+  });
+
+  it('bloqueia troca com reserva em andamento e preserva gasto do mês', async () => {
+    const core = createTestCore();
+    const old = await createSignedMandate(core, TENANT_A, {
+      maxPerQueryCentavos: 1500,
+      monthlyCapCentavos: 5000,
+    });
+
+    const reserved = await core.ledgerService.reserve(TENANT_A, {
+      mandateId: old.id,
+      taskId: 'swap-task',
+      toolUseId: 'swap-tool',
+      providerId: PROVIDER,
+      amountCentavos: 1000,
+    });
+    expect(reserved.status).toBe('reserved');
+    await core.mandateService.revoke(TENANT_A, old.id, 'troca');
+
+    await expect(
+      core.mandateService.create(TENANT_A, {
+        allowedProviders: [PROVIDER],
+        validUntil: VALID_UNTIL,
+      }),
+    ).rejects.toMatchObject({ code: 'IN_FLIGHT_RESERVATIONS' });
+
+    await core.ledgerService.settle(TENANT_A, { taskId: 'swap-task', toolUseId: 'swap-tool' });
+    const next = await createSignedMandate(core, TENANT_A, {
+      maxPerQueryCentavos: 1500,
+      monthlyCapCentavos: 5000,
+    });
+    const usage = await core.ledgerService.getUsage(TENANT_A, next.id);
+    expect(usage).toMatchObject({
+      monthlyCapCentavos: 5000,
+      settledCentavos: 1000,
+      remainingCentavos: 4000,
+    });
+  });
+
+  it('aplica o novo teto total sobre o gasto já liquidado do mês', async () => {
+    const core = createTestCore();
+    const old = await createSignedMandate(core, TENANT_A, {
+      maxPerQueryCentavos: 1500,
+      monthlyCapCentavos: 5000,
+    });
+    await core.ledgerService.reserve(TENANT_A, {
+      mandateId: old.id,
+      taskId: 'spent-task',
+      toolUseId: 'spent-tool',
+      providerId: PROVIDER,
+      amountCentavos: 1000,
+    });
+    await core.ledgerService.settle(TENANT_A, {
+      taskId: 'spent-task',
+      toolUseId: 'spent-tool',
+    });
+    await core.mandateService.revoke(TENANT_A, old.id, 'novo limite');
+
+    const next = await createSignedMandate(core, TENANT_A, {
+      maxPerQueryCentavos: 2500,
+      monthlyCapCentavos: 3000,
+    });
+    const usage = await core.ledgerService.getUsage(TENANT_A, next.id);
+    expect(usage).toMatchObject({
+      monthlyCapCentavos: 3000,
+      settledCentavos: 1000,
+      remainingCentavos: 2000,
+    });
+
+    const over = await core.ledgerService.authorize(TENANT_A, {
+      mandateId: next.id,
+      taskId: 'too-much',
+      toolUseId: 'too-much',
+      providerId: PROVIDER,
+      amountCentavos: 2001,
+    });
+    expect(over).toMatchObject({ allowed: false, reason: 'MONTHLY_CAP_EXCEEDED' });
+
+    const fits = await core.ledgerService.authorize(TENANT_A, {
+      mandateId: next.id,
+      taskId: 'fits',
+      toolUseId: 'fits',
+      providerId: PROVIDER,
+      amountCentavos: 2000,
+    });
+    expect(fits).toMatchObject({ allowed: true, remainingAfterCentavos: 0 });
+  });
+
+  it('rejeita teto menor que o valor já liquidado no mês', async () => {
+    const core = createTestCore();
+    const old = await createSignedMandate(core, TENANT_A, {
+      maxPerQueryCentavos: 1500,
+      monthlyCapCentavos: 5000,
+    });
+    await core.ledgerService.reserve(TENANT_A, {
+      mandateId: old.id,
+      taskId: 'spent-task',
+      toolUseId: 'spent-tool',
+      providerId: PROVIDER,
+      amountCentavos: 1000,
+    });
+    await core.ledgerService.settle(TENANT_A, {
+      taskId: 'spent-task',
+      toolUseId: 'spent-tool',
+    });
+    await core.mandateService.revoke(TENANT_A, old.id);
+
+    await expect(
+      core.mandateService.create(TENANT_A, {
+        maxPerQueryCentavos: 500,
+        monthlyCapCentavos: 500,
+        allowedProviders: [PROVIDER],
+        validUntil: VALID_UNTIL,
+      }),
+    ).rejects.toBeInstanceOf(ValidationError);
+  });
+
+  it('interpreta validUntil AAAA-MM-DD no fim do dia em America/Sao_Paulo', async () => {
+    const core = createTestCore();
+    const mandate = await core.mandateService.create(TENANT_A, {
+      allowedProviders: [PROVIDER],
+      validUntil: '2027-01-31',
+    });
+    expect(mandate.validUntil).toBe('2027-02-01T02:59:59.999Z');
   });
 
   it('isola mandatos por empresa (RNF02)', async () => {

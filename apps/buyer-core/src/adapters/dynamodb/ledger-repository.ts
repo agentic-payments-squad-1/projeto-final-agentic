@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import { GetCommand, QueryCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
+import { GetCommand, QueryCommand, TransactWriteCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
 import {
+  CLOSED_MANDATE_TTL_MS,
   emptyMonthUsage,
   toMonthUsage,
   type LedgerBucket,
@@ -43,7 +44,6 @@ const reservationFromItem = (item: Record<string, unknown>): Reservation => {
 
 const bucketFromItem = (item: Record<string, unknown>): LedgerBucket => ({
   companyId: String(item.companyId),
-  mandateId: String(item.mandateId),
   month: String(item.month),
   monthlyCapCentavos: Number(item.monthlyCapCentavos),
   reservedCentavos: Number(item.reservedCentavos ?? 0),
@@ -90,6 +90,7 @@ export class DynamoLedgerRepository implements LedgerRepository {
       month: input.month,
       state: 'RESERVED',
       attempts: existing ? existing.attempts + 1 : 1,
+      expiresAt: new Date(input.now.getTime() + CLOSED_MANDATE_TTL_MS).toISOString(),
       createdAt: existing?.createdAt ?? nowIso,
       updatedAt: nowIso,
     };
@@ -327,7 +328,6 @@ export class DynamoLedgerRepository implements LedgerRepository {
 
   async getUsage(
     companyId: string,
-    mandateId: string,
     month: string,
     monthlyCapCentavos: number,
   ): Promise<MonthUsage> {
@@ -336,14 +336,46 @@ export class DynamoLedgerRepository implements LedgerRepository {
         TableName: this.tableName,
         Key: {
           pk: companyPk(companyId),
-          sk: ledgerSk(mandateId, month),
+          sk: ledgerSk(month),
         },
       }),
     )) as { Item?: Record<string, unknown> };
     if (!result.Item) {
-      return emptyMonthUsage(companyId, mandateId, month, monthlyCapCentavos);
+      return emptyMonthUsage(companyId, month, monthlyCapCentavos);
     }
     return toMonthUsage(bucketFromItem(result.Item));
+  }
+
+  async applyMonthlyCap(
+    companyId: string,
+    month: string,
+    monthlyCapCentavos: number,
+    now: Date,
+  ): Promise<void> {
+    try {
+      await this.client.send(
+        new UpdateCommand({
+          TableName: this.tableName,
+          Key: {
+            pk: companyPk(companyId),
+            sk: ledgerSk(month),
+          },
+          UpdateExpression:
+            'SET monthlyCapCentavos = :cap, ' +
+            'remainingCentavos = :cap - reservedCentavos - settledCentavos, updatedAt = :now',
+          ConditionExpression: 'attribute_exists(pk)',
+          ExpressionAttributeValues: {
+            ':cap': monthlyCapCentavos,
+            ':now': now.toISOString(),
+          },
+        }),
+      );
+    } catch (error) {
+      if (isConditionalCheckFailed(error)) {
+        return;
+      }
+      throw error;
+    }
   }
 
   private async reconcileSettle(
@@ -390,14 +422,14 @@ export class DynamoLedgerRepository implements LedgerRepository {
       TableName: this.tableName,
       Key: {
         pk: companyPk(input.companyId),
-        sk: ledgerSk(input.mandateId, input.month),
+        sk: ledgerSk(input.month),
       },
       UpdateExpression:
         'SET remainingCentavos = if_not_exists(remainingCentavos, :cap) - :amount, ' +
         'reservedCentavos = if_not_exists(reservedCentavos, :zero) + :amount, ' +
         'settledCentavos = if_not_exists(settledCentavos, :zero), ' +
         'monthlyCapCentavos = if_not_exists(monthlyCapCentavos, :cap), ' +
-        'updatedAt = :now, companyId = :companyId, mandateId = :mandateId, ' +
+        'updatedAt = :now, companyId = :companyId, ' +
         '#month = :month, entityType = :ledger',
       ConditionExpression: 'attribute_not_exists(#remaining) OR #remaining >= :amount',
       ExpressionAttributeNames: {
@@ -410,7 +442,6 @@ export class DynamoLedgerRepository implements LedgerRepository {
         ':zero': 0,
         ':now': nowIso,
         ':companyId': input.companyId,
-        ':mandateId': input.mandateId,
         ':month': input.month,
         ':ledger': 'LEDGER',
       },
@@ -425,7 +456,7 @@ export class DynamoLedgerRepository implements LedgerRepository {
       TableName: this.tableName,
       Key: {
         pk: companyPk(reservation.companyId),
-        sk: ledgerSk(reservation.mandateId, reservation.month),
+        sk: ledgerSk(reservation.month),
       },
       UpdateExpression:
         'SET reservedCentavos = reservedCentavos - :amount, ' +
@@ -446,7 +477,7 @@ export class DynamoLedgerRepository implements LedgerRepository {
       TableName: this.tableName,
       Key: {
         pk: companyPk(reservation.companyId),
-        sk: ledgerSk(reservation.mandateId, reservation.month),
+        sk: ledgerSk(reservation.month),
       },
       UpdateExpression:
         'SET reservedCentavos = reservedCentavos - :amount, ' +

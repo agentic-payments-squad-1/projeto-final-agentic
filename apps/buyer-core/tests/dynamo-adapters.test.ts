@@ -65,6 +65,7 @@ const reservationItem = (overrides: Record<string, unknown> = {}) => ({
   month: '2026-12',
   state: 'RESERVED',
   attempts: 1,
+  expiresAt: '2026-12-30T12:00:30.000Z',
   createdAt: NOW.toISOString(),
   updatedAt: NOW.toISOString(),
   ...overrides,
@@ -95,7 +96,7 @@ describe('DynamoLedgerRepository (escritas condicionais / ConditionExpression)',
     const update = transact.TransactItems[1].Update;
     expect(update.TableName).toBe('buyer-table');
     expect(update.Key.pk).toBe('COMPANY#company-a');
-    expect(update.Key.sk).toBe('LEDGER#mand-1#2026-12');
+    expect(update.Key.sk).toBe('LEDGER#2026-12');
     expect(update.ConditionExpression).toBe(
       'attribute_not_exists(#remaining) OR #remaining >= :amount',
     );
@@ -191,7 +192,7 @@ describe('DynamoLedgerRepository (escritas condicionais / ConditionExpression)',
     expect(ledgerUpdate.UpdateExpression).toContain(
       'settledCentavos = settledCentavos + :amount',
     );
-    expect(ledgerUpdate.Key.sk).toBe('LEDGER#mand-1#2026-12');
+    expect(ledgerUpdate.Key.sk).toBe('LEDGER#2026-12');
   });
 
   it('release devolve o saldo com condição de estado e atualiza o ledger atomicamente', async () => {
@@ -262,14 +263,39 @@ describe('DynamoLedgerRepository (escritas condicionais / ConditionExpression)',
     });
   });
 
+  it('applyMonthlyCap atualiza o teto do bucket empresa+mês e ignora bucket ausente', async () => {
+    const client = new FakeDocumentClient(() => ({}));
+    const repo = new DynamoLedgerRepository(client, 'buyer-table');
+    await repo.applyMonthlyCap('company-a', '2026-12', 3000, NOW);
+
+    expect(client.calls).toHaveLength(1);
+    expect(client.calls[0].name).toBe('UpdateCommand');
+    expect(client.calls[0].input.Key).toEqual({
+      pk: 'COMPANY#company-a',
+      sk: 'LEDGER#2026-12',
+    });
+    expect(client.calls[0].input.ConditionExpression).toBe('attribute_exists(pk)');
+    expect(client.calls[0].input.UpdateExpression).toContain('monthlyCapCentavos = :cap');
+    expect(client.calls[0].input.UpdateExpression).toContain(
+      'remainingCentavos = :cap - reservedCentavos - settledCentavos',
+    );
+
+    const missingClient = new FakeDocumentClient(() => {
+      throw conditionalCheckFailed();
+    });
+    const missingRepo = new DynamoLedgerRepository(missingClient, 'buyer-table');
+    await expect(
+      missingRepo.applyMonthlyCap('company-a', '2026-12', 3000, NOW),
+    ).resolves.toBeUndefined();
+  });
+
   it('mapeia getUsage existente e sintetiza bucket vazio', async () => {
     const existingClient = new FakeDocumentClient(() => ({
       Item: {
         pk: 'COMPANY#company-a',
-        sk: 'LEDGER#mand-1#2026-12',
+        sk: 'LEDGER#2026-12',
         entityType: 'LEDGER',
         companyId: 'company-a',
-        mandateId: 'mand-1',
         month: '2026-12',
         monthlyCapCentavos: 50000,
         reservedCentavos: 1000,
@@ -279,7 +305,7 @@ describe('DynamoLedgerRepository (escritas condicionais / ConditionExpression)',
       },
     }));
     const existingRepo = new DynamoLedgerRepository(existingClient, 'buyer-table');
-    const usage = await existingRepo.getUsage('company-a', 'mand-1', '2026-12', 50000);
+    const usage = await existingRepo.getUsage('company-a', '2026-12', 50000);
     expect(usage).toMatchObject({
       reservedCentavos: 1000,
       settledCentavos: 2000,
@@ -289,7 +315,7 @@ describe('DynamoLedgerRepository (escritas condicionais / ConditionExpression)',
 
     const emptyClient = new FakeDocumentClient(() => ({}));
     const emptyRepo = new DynamoLedgerRepository(emptyClient, 'buyer-table');
-    const empty = await emptyRepo.getUsage('company-a', 'mand-1', '2026-12', 50000);
+    const empty = await emptyRepo.getUsage('company-a', '2026-12', 50000);
     expect(empty).toMatchObject({
       reservedCentavos: 0,
       settledCentavos: 0,

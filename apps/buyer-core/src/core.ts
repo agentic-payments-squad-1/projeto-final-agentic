@@ -30,6 +30,7 @@ export const createBuyerCore = (input: CreateBuyerCoreInput): BuyerCore => {
   return {
     mandateService: new MandateService(
       input.mandateRepository,
+      input.ledgerRepository,
       input.auditRepository,
       input.signer,
       clock,

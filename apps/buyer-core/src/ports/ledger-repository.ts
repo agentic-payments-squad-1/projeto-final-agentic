@@ -65,10 +65,11 @@ export interface LedgerRepository {
     toolUseId: string,
   ): Promise<Reservation | undefined>;
   listReservations(companyId: string, filter?: ReservationFilter): Promise<Reservation[]>;
-  getUsage(
+  getUsage(companyId: string, month: string, monthlyCapCentavos: number): Promise<MonthUsage>;
+  applyMonthlyCap(
     companyId: string,
-    mandateId: string,
     month: string,
     monthlyCapCentavos: number,
-  ): Promise<MonthUsage>;
+    now: Date,
+  ): Promise<void>;
 }

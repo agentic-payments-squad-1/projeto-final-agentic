@@ -222,7 +222,18 @@ describe('HTTP /v1/mandates', () => {
       .set('x-company-id', HEADER_A);
     expect(usage.status).toBe(200);
     expect(usage.body).toMatchObject({
-      mandateId: created.body.id,
+      companyId: HEADER_A,
+      month: '2026-12',
+      monthlyCapCentavos: 50000,
+      remainingCentavos: 50000,
+    });
+
+    const companyUsage = await request(app)
+      .get('/v1/ledger?month=2026-12')
+      .set('x-company-id', HEADER_A);
+    expect(companyUsage.status).toBe(200);
+    expect(companyUsage.body).toMatchObject({
+      companyId: HEADER_A,
       month: '2026-12',
       monthlyCapCentavos: 50000,
       remainingCentavos: 50000,
@@ -432,6 +443,26 @@ describe('HTTP /v1/ledger + auditoria', () => {
     expect(badJson.status).toBe(400);
     expect(badJson.body).toEqual({ error: 'JSON_INVALIDO' });
   });
+
+  it('exige papel ADMIN para mutações de mandato', async () => {
+    const core = createTestCore(new FixedClock());
+    const app = buildTestApp(core);
+
+    const denied = await request(app)
+      .post('/v1/mandates')
+      .set('x-company-id', HEADER_A)
+      .set('x-actor-role', 'ANALYST')
+      .send({ allowedProviders: [PROVIDER], validUntil: VALID_UNTIL });
+    expect(denied.status).toBe(403);
+    expect(denied.body.error.code).toBe('ADMIN_REQUIRED');
+
+    const allowed = await request(app)
+      .post('/v1/mandates')
+      .set('x-company-id', HEADER_A)
+      .set('x-actor-role', 'ADMIN')
+      .send({ allowedProviders: [PROVIDER], validUntil: VALID_UNTIL });
+    expect(allowed.status).toBe(201);
+  });
 });
 
 describe('HTTP TenantResolver injetável', () => {
@@ -440,7 +471,7 @@ describe('HTTP TenantResolver injetável', () => {
     const resolver: TenantResolver = (req) => {
       const identity = req.header('x-test-identity');
       if (identity === 'analista-alpha') {
-        return { companyId: HEADER_A, actorId: 'analista-alpha' };
+        return { companyId: HEADER_A, actorId: 'analista-alpha', role: 'ADMIN' };
       }
       return null;
     };

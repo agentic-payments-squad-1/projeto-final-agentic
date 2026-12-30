@@ -1,8 +1,11 @@
 import type { NextFunction, Request, Response } from 'express';
 
+export type UserRole = 'ADMIN' | 'ANALYST';
+
 export interface TenantContext {
   companyId: string;
   actorId?: string;
+  role?: UserRole;
 }
 
 /**
@@ -26,9 +29,11 @@ export function createTenantMiddleware(resolver: TenantResolver) {
       }
 
       const actorId = tenant?.actorId?.trim();
+      const role = tenant?.role;
       res.locals.tenant = {
         companyId,
         ...(actorId ? { actorId } : {}),
+        ...(role ? { role } : {}),
       } satisfies TenantContext;
       next();
     } catch (error) {
@@ -48,7 +53,19 @@ export function createHeaderTenantResolver(headerName = 'x-company-id'): TenantR
     if (!raw || !raw.trim()) {
       return null;
     }
-    return { companyId: raw.trim() };
+    const actorId = req.header('x-actor-id')?.trim();
+    const rawRole = req.header('x-actor-role')?.trim().toUpperCase();
+    const role: UserRole | undefined =
+      rawRole === 'ADMIN' || rawRole === 'ANALYST'
+        ? rawRole
+        : rawRole
+          ? undefined
+          : 'ADMIN';
+    return {
+      companyId: raw.trim(),
+      ...(actorId ? { actorId } : {}),
+      ...(role ? { role } : {}),
+    };
   };
 }
 

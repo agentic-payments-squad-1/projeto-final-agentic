@@ -9,8 +9,16 @@ export const VALID_UNTIL = '2027-01-15T23:59:59.000Z';
 export const PROVIDER = 'seller-risk';
 export const PROVIDER_BASIC = 'seller-basic';
 
-export const TENANT_A: TenantContext = { companyId: 'company-a', actorId: 'manager-a' };
-export const TENANT_B: TenantContext = { companyId: 'company-b', actorId: 'manager-b' };
+export const TENANT_A: TenantContext = {
+  companyId: 'company-a',
+  actorId: 'manager-a',
+  role: 'ADMIN',
+};
+export const TENANT_B: TenantContext = {
+  companyId: 'company-b',
+  actorId: 'manager-b',
+  role: 'ADMIN',
+};
 
 export class FixedClock implements Clock {
   private current: Date;

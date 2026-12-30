@@ -12,9 +12,11 @@ export const RELEASE_REASONS: readonly ReleaseReason[] = [
   'OTHER',
 ];
 
+export const CLOSED_MANDATE_TTL_MS = 30_000;
+export const SAO_PAULO_TIME_ZONE = 'America/Sao_Paulo';
+
 export interface LedgerBucket {
   companyId: string;
-  mandateId: string;
   month: string;
   monthlyCapCentavos: Centavos;
   reservedCentavos: Centavos;
@@ -25,7 +27,6 @@ export interface LedgerBucket {
 
 export interface MonthUsage {
   companyId: string;
-  mandateId: string;
   month: string;
   monthlyCapCentavos: Centavos;
   reservedCentavos: Centavos;
@@ -46,6 +47,7 @@ export interface Reservation {
   month: string;
   state: ReservationState;
   attempts: number;
+  expiresAt: string;
   createdAt: string;
   updatedAt: string;
   settledAt?: string;
@@ -53,17 +55,54 @@ export interface Reservation {
   releaseReason?: ReleaseReason;
 }
 
+const monthFormatter = new Intl.DateTimeFormat('en-CA', {
+  timeZone: SAO_PAULO_TIME_ZONE,
+  year: 'numeric',
+  month: '2-digit',
+});
+
 export const monthKey = (date: Date): string => {
-  const year = date.getUTCFullYear();
-  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const parts = monthFormatter.formatToParts(date);
+  const year = parts.find((part) => part.type === 'year')?.value;
+  const month = parts.find((part) => part.type === 'month')?.value;
+  if (!year || !month) {
+    throw new Error('Não foi possível calcular o mês em America/Sao_Paulo.');
+  }
   return `${year}-${month}`;
 };
 
 export const isMonthKey = (value: string): boolean => /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
 
+const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+export const parseValidUntil = (value: string): Date | undefined => {
+  const trimmed = value.trim();
+  const dateOnly = DATE_ONLY.exec(trimmed);
+  if (dateOnly) {
+    const [, yearRaw, monthRaw, dayRaw] = dateOnly;
+    const year = Number(yearRaw);
+    const month = Number(monthRaw);
+    const day = Number(dayRaw);
+    const calendarCheck = new Date(Date.UTC(year, month - 1, day));
+    if (
+      calendarCheck.getUTCFullYear() !== year ||
+      calendarCheck.getUTCMonth() !== month - 1 ||
+      calendarCheck.getUTCDate() !== day
+    ) {
+      return undefined;
+    }
+    const parsed = new Date(`${trimmed}T23:59:59.999-03:00`);
+    return Number.isFinite(parsed.getTime()) ? parsed : undefined;
+  }
+  const parsed = new Date(trimmed);
+  if (!Number.isFinite(parsed.getTime())) {
+    return undefined;
+  }
+  return parsed;
+};
+
 export const toMonthUsage = (bucket: LedgerBucket): MonthUsage => ({
   companyId: bucket.companyId,
-  mandateId: bucket.mandateId,
   month: bucket.month,
   monthlyCapCentavos: bucket.monthlyCapCentavos,
   reservedCentavos: bucket.reservedCentavos,
@@ -75,12 +114,10 @@ export const toMonthUsage = (bucket: LedgerBucket): MonthUsage => ({
 
 export const emptyMonthUsage = (
   companyId: string,
-  mandateId: string,
   month: string,
   monthlyCapCentavos: Centavos,
 ): MonthUsage => ({
   companyId,
-  mandateId,
   month,
   monthlyCapCentavos,
   reservedCentavos: 0,

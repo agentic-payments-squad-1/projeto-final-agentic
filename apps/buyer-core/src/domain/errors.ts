@@ -33,3 +33,9 @@ export class ConflictError extends DomainError {
     super(code, message, 409);
   }
 }
+
+export class ForbiddenError extends DomainError {
+  constructor(code: string, message: string) {
+    super(code, message, 403);
+  }
+}

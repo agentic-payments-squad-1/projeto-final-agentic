@@ -5,6 +5,7 @@ import { asyncHandler, parseWithSchema } from '../validation';
 import { getTenant } from '../../tenant/tenant-context';
 import {
   authorizeOrReserveSchema,
+  ledgerQuerySchema,
   releaseReservationSchema,
   settleReservationSchema,
 } from '../schemas';
@@ -25,6 +26,16 @@ const blockedStatus = (reason: BlockReason): number => {
 
 export const createLedgerRouter = (core: BuyerCore): Router => {
   const router = Router();
+
+  router.get(
+    '/',
+    asyncHandler(async (req: Request, res: Response) => {
+      const tenant = getTenant(res);
+      const query = parseWithSchema(ledgerQuerySchema, req.query);
+      const usage = await core.ledgerService.getCompanyUsage(tenant, query.month);
+      res.status(200).json(usage);
+    }),
+  );
 
   router.post(
     '/authorize',

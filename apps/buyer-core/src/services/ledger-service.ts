@@ -9,6 +9,7 @@ import {
   type Reservation,
 } from '../domain/ledger';
 import type { Mandate } from '../domain/mandate';
+import { effectiveMandateStatus } from '../domain/mandate';
 import { isPositiveCentavos } from '../domain/money';
 import type { AuditEvent } from '../domain/audit';
 import type { AuditRepository } from '../ports/audit-repository';
@@ -214,7 +215,6 @@ export class LedgerService {
     if (ledgerResult.outcome === 'blocked') {
       const usage = await this.ledger.getUsage(
         ctx.companyId,
-        mandate.id,
         evaluation.month,
         mandate.monthlyCapCentavos,
       );
@@ -235,7 +235,6 @@ export class LedgerService {
     const reservation = ledgerResult.reservation;
     const usage = await this.ledger.getUsage(
       ctx.companyId,
-      mandate.id,
       evaluation.month,
       mandate.monthlyCapCentavos,
     );
@@ -323,7 +322,6 @@ export class LedgerService {
     const mandate = await this.getMandateOrThrow(ctx.companyId, reservation.mandateId);
     const usage = await this.ledger.getUsage(
       ctx.companyId,
-      reservation.mandateId,
       reservation.month,
       mandate.monthlyCapCentavos,
     );
@@ -398,7 +396,6 @@ export class LedgerService {
     const mandate = await this.getMandateOrThrow(ctx.companyId, reservation.mandateId);
     const usage = await this.ledger.getUsage(
       ctx.companyId,
-      reservation.mandateId,
       reservation.month,
       mandate.monthlyCapCentavos,
     );
@@ -433,17 +430,31 @@ export class LedgerService {
     month?: string,
   ): Promise<MonthUsage> {
     const now = this.clock.now();
-    const resolvedMonth = month ?? monthKey(now);
-    if (!isMonthKey(resolvedMonth)) {
+    const resolvedMonth = this.resolveMonth(month, now);
+    const mandate = await this.getMandateOrThrow(ctx.companyId, mandateId);
+    return this.ledger.getUsage(ctx.companyId, resolvedMonth, mandate.monthlyCapCentavos);
+  }
+
+  async getCompanyUsage(ctx: TenantContext, month?: string): Promise<MonthUsage> {
+    const now = this.clock.now();
+    const resolvedMonth = this.resolveMonth(month, now);
+    const mandates = await this.mandates.list(ctx.companyId);
+    const active = mandates.find(
+      (mandate) => effectiveMandateStatus(mandate, now) === 'ACTIVE',
+    );
+    const latest = [...mandates].sort(
+      (a, b) => b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id),
+    )[0];
+    const monthlyCapCentavos = active?.monthlyCapCentavos ?? latest?.monthlyCapCentavos ?? 0;
+    return this.ledger.getUsage(ctx.companyId, resolvedMonth, monthlyCapCentavos);
+  }
+
+  private resolveMonth(month: string | undefined, now: Date): string {
+    const resolved = month ?? monthKey(now);
+    if (!isMonthKey(resolved)) {
       throw new ValidationError('INVALID_MONTH', 'Mês deve estar no formato YYYY-MM.');
     }
-    const mandate = await this.getMandateOrThrow(ctx.companyId, mandateId);
-    return this.ledger.getUsage(
-      ctx.companyId,
-      mandate.id,
-      resolvedMonth,
-      mandate.monthlyCapCentavos,
-    );
+    return resolved;
   }
 
   async listReservations(
@@ -465,7 +476,6 @@ export class LedgerService {
     }
     const usage = await this.ledger.getUsage(
       ctx.companyId,
-      mandate.id,
       month,
       mandate.monthlyCapCentavos,
     );

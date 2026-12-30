@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import {
+  CLOSED_MANDATE_TTL_MS,
   emptyMonthUsage,
   toMonthUsage,
   type LedgerBucket,
@@ -18,8 +19,7 @@ import type {
 } from '../../ports/ledger-repository';
 import { clone, KeyedMutex } from './keyed-mutex';
 
-const bucketKey = (companyId: string, mandateId: string, month: string): string =>
-  `${companyId}\u0000${mandateId}\u0000${month}`;
+const bucketKey = (companyId: string, month: string): string => `${companyId}\u0000${month}`;
 
 const reservationKey = (companyId: string, taskId: string, toolUseId: string): string =>
   `${companyId}\u0000${taskId}\u0000${toolUseId}`;
@@ -50,23 +50,22 @@ export class InMemoryLedgerRepository implements LedgerRepository {
         }
       }
 
-      const bkey = bucketKey(input.companyId, input.mandateId, input.month);
+      const nowIso = input.now.toISOString();
+      const bkey = bucketKey(input.companyId, input.month);
       const bucket = this.buckets.get(bkey) ?? {
         companyId: input.companyId,
-        mandateId: input.mandateId,
         month: input.month,
         monthlyCapCentavos: input.monthlyCapCentavos,
         reservedCentavos: 0,
         settledCentavos: 0,
         remainingCentavos: input.monthlyCapCentavos,
-        updatedAt: input.now.toISOString(),
+        updatedAt: nowIso,
       };
 
       if (bucket.remainingCentavos < input.amountCentavos) {
         return { outcome: 'blocked', reason: 'MONTHLY_CAP_EXCEEDED' };
       }
 
-      const nowIso = input.now.toISOString();
       bucket.reservedCentavos += input.amountCentavos;
       bucket.remainingCentavos -= input.amountCentavos;
       bucket.updatedAt = nowIso;
@@ -83,6 +82,7 @@ export class InMemoryLedgerRepository implements LedgerRepository {
         month: input.month,
         state: 'RESERVED',
         attempts: existing ? existing.attempts + 1 : 1,
+        expiresAt: new Date(input.now.getTime() + CLOSED_MANDATE_TTL_MS).toISOString(),
         createdAt: existing?.createdAt ?? nowIso,
         updatedAt: nowIso,
       };
@@ -110,7 +110,7 @@ export class InMemoryLedgerRepository implements LedgerRepository {
         };
       }
 
-      const bkey = bucketKey(existing.companyId, existing.mandateId, existing.month);
+      const bkey = bucketKey(existing.companyId, existing.month);
       const bucket = this.buckets.get(bkey);
       if (!bucket) {
         throw new Error('Ledger bucket missing for reservation');
@@ -150,7 +150,7 @@ export class InMemoryLedgerRepository implements LedgerRepository {
         };
       }
 
-      const bkey = bucketKey(existing.companyId, existing.mandateId, existing.month);
+      const bkey = bucketKey(existing.companyId, existing.month);
       const bucket = this.buckets.get(bkey);
       if (!bucket) {
         throw new Error('Ledger bucket missing for reservation');
@@ -199,13 +199,31 @@ export class InMemoryLedgerRepository implements LedgerRepository {
 
   async getUsage(
     companyId: string,
-    mandateId: string,
     month: string,
     monthlyCapCentavos: number,
   ): Promise<MonthUsage> {
-    const bucket = this.buckets.get(bucketKey(companyId, mandateId, month));
+    const bucket = this.buckets.get(bucketKey(companyId, month));
     return bucket
       ? toMonthUsage(clone(bucket))
-      : emptyMonthUsage(companyId, mandateId, month, monthlyCapCentavos);
+      : emptyMonthUsage(companyId, month, monthlyCapCentavos);
+  }
+
+  async applyMonthlyCap(
+    companyId: string,
+    month: string,
+    monthlyCapCentavos: number,
+    now: Date,
+  ): Promise<void> {
+    const bkey = bucketKey(companyId, month);
+    const bucket = this.buckets.get(bkey);
+    if (!bucket) {
+      return;
+    }
+    bucket.monthlyCapCentavos = monthlyCapCentavos;
+    bucket.remainingCentavos = Math.max(
+      0,
+      monthlyCapCentavos - bucket.reservedCentavos - bucket.settledCentavos,
+    );
+    bucket.updatedAt = now.toISOString();
   }
 }

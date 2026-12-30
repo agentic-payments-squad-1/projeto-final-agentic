@@ -6,8 +6,7 @@ export const companyPk = (companyId: string): string => `COMPANY#${companyId}`;
 
 export const mandateSk = (mandateId: string): string => `MANDATE#${mandateId}`;
 
-export const ledgerSk = (mandateId: string, month: string): string =>
-  `LEDGER#${encodeURIComponent(mandateId)}#${month}`;
+export const ledgerSk = (month: string): string => `LEDGER#${month}`;
 
 export const reservationSk = (taskId: string, toolUseId: string): string =>
   `RESERVATION#${encodeURIComponent(taskId)}#${encodeURIComponent(toolUseId)}`;

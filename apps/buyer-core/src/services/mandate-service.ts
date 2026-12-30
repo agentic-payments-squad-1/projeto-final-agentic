@@ -1,19 +1,22 @@
 import { randomUUID } from 'node:crypto';
 import {
+  effectiveMandateStatus,
   toMandateView,
   type Ap2MandatePayload,
   type Mandate,
   type MandateView,
   type SignedMandate,
 } from '../domain/mandate';
+import { monthKey, parseValidUntil } from '../domain/ledger';
 import {
   DEFAULT_MAX_PER_QUERY_CENTAVOS,
   DEFAULT_MONTHLY_CAP_CENTAVOS,
   isPositiveCentavos,
 } from '../domain/money';
-import { ConflictError, NotFoundError, ValidationError } from '../domain/errors';
+import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '../domain/errors';
 import type { AuditRepository } from '../ports/audit-repository';
 import type { Clock } from '../ports/clock';
+import type { LedgerRepository } from '../ports/ledger-repository';
 import type { MandateRepository } from '../ports/mandate-repository';
 import type { MandateSigner } from '../ports/signer';
 import type { TenantContext } from '../tenant/tenant-context';
@@ -35,6 +38,7 @@ export class MandateService {
 
   constructor(
     private readonly mandates: MandateRepository,
+    private readonly ledger: LedgerRepository,
     private readonly audit: AuditRepository,
     private readonly signer: MandateSigner,
     private readonly clock: Clock,
@@ -47,11 +51,12 @@ export class MandateService {
   }
 
   async create(ctx: TenantContext, input: CreateMandateInput): Promise<MandateView> {
+    this.assertAdmin(ctx);
     const now = this.clock.now();
     const maxPerQueryCentavos = input.maxPerQueryCentavos ?? this.defaults.maxPerQueryCentavos;
     const monthlyCapCentavos = input.monthlyCapCentavos ?? this.defaults.monthlyCapCentavos;
     const allowedProviders = this.normalizeProviders(input.allowedProviders);
-    const validUntilMs = Date.parse(input.validUntil);
+    const validUntil = parseValidUntil(input.validUntil);
 
     if (!isPositiveCentavos(maxPerQueryCentavos)) {
       throw new ValidationError(
@@ -77,12 +82,17 @@ export class MandateService {
         'allowedProviders deve conter ao menos um fornecedor.',
       );
     }
-    if (!Number.isFinite(validUntilMs) || validUntilMs <= now.getTime()) {
+    if (!validUntil || validUntil.getTime() <= now.getTime()) {
       throw new ValidationError(
         'INVALID_MANDATE',
-        'validUntil deve ser uma data ISO válida no futuro.',
+        'validUntil deve ser uma data ISO válida ou AAAA-MM-DD no futuro.',
       );
     }
+
+    const month = monthKey(now);
+    await this.assertNoOtherActiveMandate(ctx.companyId, now);
+    await this.assertNoOpenReservations(ctx.companyId, month);
+    await this.assertCapCoversSettled(ctx.companyId, month, monthlyCapCentavos);
 
     const nowIso = now.toISOString();
     const mandate: Mandate = {
@@ -92,7 +102,7 @@ export class MandateService {
       maxPerQueryCentavos,
       monthlyCapCentavos,
       allowedProviders,
-      validUntil: new Date(validUntilMs).toISOString(),
+      validUntil: validUntil.toISOString(),
       createdAt: nowIso,
       createdBy: this.actorOf(ctx),
       updatedAt: nowIso,
@@ -120,9 +130,16 @@ export class MandateService {
   }
 
   async sign(ctx: TenantContext, mandateId: string): Promise<MandateView> {
+    this.assertAdmin(ctx);
     const now = this.clock.now();
     const nowIso = now.toISOString();
     let mandate = await this.getMandateOrThrow(ctx.companyId, mandateId);
+
+    if (mandate.status !== 'ACTIVE') {
+      await this.assertNoOtherActiveMandate(ctx.companyId, now, mandate.id);
+      await this.assertNoOpenReservations(ctx.companyId, monthKey(now));
+      await this.assertCapCoversSettled(ctx.companyId, monthKey(now), mandate.monthlyCapCentavos);
+    }
 
     for (let attempt = 0; attempt < 3; attempt += 1) {
       if (mandate.status === 'REVOKED') {
@@ -188,6 +205,13 @@ export class MandateService {
         throw error;
       }
 
+      await this.ledger.applyMonthlyCap(
+        ctx.companyId,
+        monthKey(now),
+        updated.monthlyCapCentavos,
+        now,
+      );
+
       await this.audit.append({
         id: randomUUID(),
         companyId: ctx.companyId,
@@ -219,6 +243,7 @@ export class MandateService {
     mandateId: string,
     reason?: string,
   ): Promise<MandateView> {
+    this.assertAdmin(ctx);
     const now = this.clock.now();
     const nowIso = now.toISOString();
     let mandate = await this.getMandateOrThrow(ctx.companyId, mandateId);
@@ -291,6 +316,57 @@ export class MandateService {
       throw new NotFoundError('MANDATE_NOT_FOUND', 'Mandato não encontrado para esta empresa.');
     }
     return mandate;
+  }
+
+  private assertAdmin(ctx: TenantContext): void {
+    if (ctx.role !== 'ADMIN') {
+      throw new ForbiddenError(
+        'ADMIN_REQUIRED',
+        'Apenas administradores podem criar, assinar ou revogar mandatos.',
+      );
+    }
+  }
+
+  private async assertNoOtherActiveMandate(
+    companyId: string,
+    now: Date,
+    ignoreMandateId?: string,
+  ): Promise<void> {
+    const mandates = await this.mandates.list(companyId);
+    const active = mandates.find(
+      (mandate) =>
+        mandate.id !== ignoreMandateId && effectiveMandateStatus(mandate, now) === 'ACTIVE',
+    );
+    if (active) {
+      throw new ConflictError(
+        'MANDATE_ALREADY_ACTIVE',
+        'Já existe um mandato ativo para esta empresa; revogue-o antes de criar ou assinar outro.',
+      );
+    }
+  }
+
+  private async assertNoOpenReservations(companyId: string, month: string): Promise<void> {
+    const open = await this.ledger.listReservations(companyId, { month, state: 'RESERVED' });
+    if (open.length > 0) {
+      throw new ConflictError(
+        'IN_FLIGHT_RESERVATIONS',
+        'Existem reservas em andamento no mês; aguarde o agente terminar antes de trocar o mandato.',
+      );
+    }
+  }
+
+  private async assertCapCoversSettled(
+    companyId: string,
+    month: string,
+    monthlyCapCentavos: number,
+  ): Promise<void> {
+    const usage = await this.ledger.getUsage(companyId, month, monthlyCapCentavos);
+    if (monthlyCapCentavos < usage.settledCentavos) {
+      throw new ValidationError(
+        'INVALID_MANDATE',
+        'monthlyCapCentavos não pode ser menor que o valor já liquidado no mês.',
+      );
+    }
   }
 
   private actorOf(ctx: TenantContext): string {

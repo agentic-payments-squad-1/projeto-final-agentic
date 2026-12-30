@@ -453,6 +453,34 @@ describe('LedgerService.reserve / settle / release', () => {
       core.ledgerService.getUsage(TENANT_A, mandate.id, '2026-13'),
     ).rejects.toBeInstanceOf(ValidationError);
   });
+
+  it('define a expiração da autorização curta em 30s', async () => {
+    const clock = new FixedClock();
+    const core = createTestCore(clock);
+    const mandate = await createSignedMandate(core);
+
+    const reserved = await core.ledgerService.reserve(TENANT_A, inputFor(mandate.id));
+    expect(reserved.status).toBe('reserved');
+    if (reserved.status === 'reserved') {
+      expect(reserved.reservation.expiresAt).toBe(
+        new Date(clock.now().getTime() + 30_000).toISOString(),
+      );
+    }
+  });
+
+  it('usa o mês de America/Sao_Paulo na virada UTC', async () => {
+    const clock = new FixedClock('2027-01-01T01:00:00.000Z');
+    const core = createTestCore(clock);
+    const mandate = await createSignedMandate(core, TENANT_A, {
+      validUntil: '2027-02-28T23:59:59.999Z',
+    });
+
+    const reserved = await core.ledgerService.reserve(TENANT_A, inputFor(mandate.id));
+    expect(reserved.status).toBe('reserved');
+    if (reserved.status === 'reserved') {
+      expect(reserved.reservation.month).toBe('2026-12');
+    }
+  });
 });
 
 describe('Isolamento entre empresas (RNF02)', () => {
@@ -495,7 +523,7 @@ describe('Isolamento entre empresas (RNF02)', () => {
     expect(reserveB.status).toBe('reserved');
     if (reserveB.status === 'reserved' && reserveA.status === 'reserved') {
       expect(reserveB.reservation.id).not.toBe(reserveA.reservation.id);
-      expect(reserveB.usage.mandateId).toBe(mandateB.id);
+      expect(reserveB.usage.companyId).toBe('company-b');
       expect(reserveB.usage.remainingCentavos).toBe(49000);
     }
 
