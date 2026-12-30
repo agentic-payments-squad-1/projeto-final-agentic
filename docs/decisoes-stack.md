@@ -12,6 +12,7 @@ Alinhamento rápido do Dia 1 para destravar as 5 frentes em paralelo:
   - sim
 - [ ] Congelar envelopes JSON: `/.well-known/agent.json`, `POST /v1/risk-dossier` (`402`/`200`), `POST /v1/boletos/analyze` e estados da auditoria.
   - pesquisar dentro do AP2, A2A, x402
+  - proposta de descoberta: [docs/proposta-well-known-x402.md](proposta-well-known-x402.md) (registro de pesquisa; endpoint é das Frentes 1/3 — aguarda congelamento com Alan/André)
 - [x] Combinar fluxo de branches, PRs e revisão entre colegas (`RNF08`).
   - PR #30 aprovado por todos
 - [x] Atribuir os 5 integrantes às frentes neste Kanban.
