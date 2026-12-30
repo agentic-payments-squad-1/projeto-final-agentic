@@ -1,0 +1,39 @@
+.olho {
+  flex: none;
+  display: block;
+  position: relative;
+  border-radius: 50%;
+  background: var(--tinta);
+}
+
+.pupila {
+  position: absolute;
+  left: 50%;
+  top: 20%;
+  width: 32%;
+  height: 32%;
+  border-radius: 50%;
+  background: var(--superficie);
+  animation: olhar 6s ease-in-out infinite;
+}
+
+.girando {
+  animation: girar 1s linear infinite;
+}
+
+.girando .pupila {
+  animation: none;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes olhar {
+  0%, 30%, 100% { transform: none; }
+  38%, 52% { transform: translate(-95%, 10%); }
+  60%, 74% { transform: translate(-45%, 85%); }
+  84% { transform: none; }
+}

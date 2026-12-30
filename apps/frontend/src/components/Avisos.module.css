@@ -1,0 +1,64 @@
+.pilha {
+  position: absolute;
+  top: 76px;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.aviso {
+  width: 100%;
+  max-width: 440px;
+  padding: 10px 8px 10px 16px;
+  border-radius: var(--raio-icone);
+  background: var(--pode-pagar);
+  color: var(--superficie);
+  box-shadow: 0 10px 28px rgb(17 17 17 / 22%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+  animation: descer 0.22s ease-out;
+}
+
+.erro {
+  background: var(--nao-pagar);
+}
+
+.textos {
+  flex: 1;
+  min-width: 0;
+}
+
+.titulo {
+  display: block;
+  font-weight: 600;
+}
+
+.texto {
+  display: block;
+  font-size: 14px;
+}
+
+.fechar:hover {
+  background: rgb(255 255 255 / 15%);
+}
+
+/* No celular o cabeçalho tem duas linhas. */
+@media (max-width: 959.98px) {
+  .pilha {
+    top: 110px;
+  }
+}
+
+@keyframes descer {
+  from {
+    transform: translateY(-14px);
+  }
+}

@@ -1,0 +1,67 @@
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../assets/geist-latin.woff2') format('woff2');
+}
+
+:root {
+  --tinta: #111111;
+  --tinta-2: #3d3d3d;
+  --tinta-3: #5e5e5e;
+  --fundo: #f5f5f5;
+  --superficie: #ffffff;
+  --superficie-2: #fafafa;
+  --cinza-1: #f2f2f2;
+  --cinza-2: #efefef;
+  --cinza-3: #e4e4e4;
+  --cinza-barra: #c6c6c6;
+  --linha: #e2e2e2;
+  --linha-suave: #ececec;
+  --linha-media: #d4d4d4;
+  --linha-forte: #bdbdbd;
+  --linha-campo: #8c8c8c;
+
+  /* Os três resultados do Confere */
+  --nao-pagar: #b42a18;
+  --nao-pagar-fundo: #fcebe8;
+  --nao-pagar-grifo: #ffc7bc;
+  --confirmar: #8a5300;
+  --confirmar-fundo: #fbf0d9;
+  --confirmar-grifo: #ffe08f;
+  --pode-pagar: #1b6b43;
+  --pode-pagar-fundo: #e6f4eb;
+
+  --raio-p: 8px;
+  --raio: 10px;
+  --raio-icone: 12px;
+  --raio-cartao: 14px;
+  --raio-modal: 16px;
+
+  --sombra-menu: 0 12px 32px rgb(17 17 17 / 14%);
+  --fonte: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Quem usa data-tom recebe as cores em --tom, --tom-fundo e --tom-grifo. */
+[data-tom='nao-pagar'] {
+  --tom: var(--nao-pagar);
+  --tom-fundo: var(--nao-pagar-fundo);
+  --tom-grifo: var(--nao-pagar-grifo);
+}
+
+[data-tom='confirmar'] {
+  --tom: var(--confirmar);
+  --tom-fundo: var(--confirmar-fundo);
+  --tom-grifo: var(--confirmar-grifo);
+}
+
+[data-tom='pode-pagar'] {
+  --tom: var(--pode-pagar);
+  --tom-fundo: var(--pode-pagar-fundo);
+}
+
+[data-tom='neutro'] {
+  --tom: #4a4a4a;
+  --tom-fundo: var(--cinza-2);
+}
