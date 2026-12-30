@@ -107,6 +107,10 @@
   background: #f7f7f7;
 }
 
+.iniciais::before {
+  content: attr(data-iniciais);
+}
+
 .iniciais {
   flex: none;
   width: 36px;

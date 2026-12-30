@@ -71,7 +71,7 @@ function MenuDaConta({ abrirGuia, aoTrocar }: { abrirGuia: () => void; aoTrocar:
   return (
     <div ref={ref} className={css.conta}>
       <button type="button" className={css.botaoDaConta} aria-label={`Sua conta, ${usuario.nome}`} title="Sua conta" aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
-        <span aria-hidden="true" className={css.iniciais}>{usuario.iniciais}</span>
+        <span aria-hidden="true" className={css.iniciais} data-iniciais={usuario.iniciais} />
         <span className={css.nome}>{usuario.nome}</span>
       </button>
       {aberto && (
