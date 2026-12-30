@@ -12,6 +12,12 @@ rules:
       - pattern: mnemonicToAccount("...")
       - pattern: new Wallet("...", ...)
       - pattern: new $E.Wallet("...", ...)
+      # Com `as Hex`, o Semgrep não segue o valor da constante sozinho.
+      - patterns:
+          - pattern-inside: |
+              const $CHAVE = "..." as $TIPO;
+              ...
+          - pattern: privateKeyToAccount($CHAVE)
 
   - id: carteira-chave-em-variavel-de-ambiente
     languages: [typescript, javascript]
@@ -21,10 +27,18 @@ rules:
       category: security
       cwe: 'CWE-526: Exposure of Sensitive Information Through Environmental Variables'
     patterns:
-      - pattern: process.env.$VAR
+      - pattern-either:
+          - pattern: process.env.$VAR
+          - pattern: process.env["$VAR"]
+          - pattern: process.env?.$VAR
+          - pattern: env.$VAR
+          - pattern: "const {..., $VAR, ...} = process.env"
+          - pattern: "const {..., $VAR: $LOCAL, ...} = process.env"
+          - pattern: "const {..., $VAR = $PADRAO, ...} = process.env"
+          - pattern: "let {..., $VAR, ...} = process.env"
       - metavariable-regex:
           metavariable: $VAR
-          regex: (?i).*(private_?key|mnemonic|seed_?phrase)$
+          regex: (?i).*(private_?key|chave_?privada|wallet_?key|signer_?key|mnemonic|seed_?phrase)$
 
   - id: carteira-chave-em-variavel
     languages: [typescript, javascript]
@@ -41,7 +55,7 @@ rules:
           - pattern: "{..., $NOME: \"$VALOR\", ...}"
       - metavariable-regex:
           metavariable: $NOME
-          regex: (?i).*(private_?key|chave_?privada)$
+          regex: (?i).*(private_?key|chave_?privada|wallet_?key|signer_?key)$
       # Exige também o formato da chave: 64 caracteres hexadecimais.
       - metavariable-regex:
           metavariable: $VALOR
