@@ -1,0 +1,2002 @@
+[
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10498060439779998241478371154499717170000050881",
+    "beneficiarioNome": "Limpeza Provanza Ltda",
+    "beneficiarioCnpj": "87250518000162",
+    "bancoCodigo": "104",
+    "valorCentavos": 50881,
+    "vencimento": "2027-02-09",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10495564575291492347056002404285516800000044190",
+    "beneficiarioNome": "Limpeza Provanza Ltda",
+    "beneficiarioCnpj": "87250518000162",
+    "bancoCodigo": "104",
+    "valorCentavos": 44190,
+    "vencimento": "2027-01-03",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03394254076253118784782077191177916840000179193",
+    "beneficiarioNome": "Manutenção Fictalia Ltda",
+    "beneficiarioCnpj": "90516622000161",
+    "bancoCodigo": "033",
+    "valorCentavos": 179193,
+    "vencimento": "2027-01-07",
+    "categoriaServico": "manutencao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10498562127507693391252788687292316900000090236",
+    "beneficiarioNome": "Informática Amostral Ltda",
+    "beneficiarioCnpj": "51155883000141",
+    "bancoCodigo": "104",
+    "valorCentavos": 90236,
+    "vencimento": "2027-01-13",
+    "categoriaServico": "tecnologia"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10498891147292627707947190492877416870000098528",
+    "beneficiarioNome": "Papelaria Modelar Ltda",
+    "beneficiarioCnpj": "11030640000161",
+    "bancoCodigo": "104",
+    "valorCentavos": 98528,
+    "vencimento": "2027-01-10",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10499788750296872119711148569616516830000051765",
+    "beneficiarioNome": "Limpeza Ensaiar Ltda",
+    "beneficiarioCnpj": "36043028000154",
+    "bancoCodigo": "104",
+    "valorCentavos": 51765,
+    "vencimento": "2027-01-06",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00197322628492869360924236604906817210000124592",
+    "beneficiarioNome": "Limpeza Fictalia Ltda",
+    "beneficiarioCnpj": "73044357000146",
+    "bancoCodigo": "001",
+    "valorCentavos": 124592,
+    "vencimento": "2027-02-13",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34196936629658177407059390864870216870000170864",
+    "beneficiarioNome": "Segurança Simulix Ltda",
+    "beneficiarioCnpj": "82300207000147",
+    "bancoCodigo": "341",
+    "valorCentavos": 170864,
+    "vencimento": "2027-01-10",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10493864003958314978443768124224216860000077649",
+    "beneficiarioNome": "Transportes Ensaiar Ltda",
+    "beneficiarioCnpj": "90205593000116",
+    "bancoCodigo": "104",
+    "valorCentavos": 77649,
+    "vencimento": "2027-01-09",
+    "categoriaServico": "frete"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03394546479865091307685278962734916800000141240",
+    "beneficiarioNome": "Embalagens Fictalia Ltda",
+    "beneficiarioCnpj": "27097082000191",
+    "bancoCodigo": "033",
+    "valorCentavos": 141240,
+    "vencimento": "2027-01-03",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34196882821625846652912161909754617050000185914",
+    "beneficiarioNome": "Manutenção Rascunhe Ltda",
+    "beneficiarioCnpj": "68897194000104",
+    "bancoCodigo": "341",
+    "valorCentavos": 185914,
+    "vencimento": "2027-01-28",
+    "categoriaServico": "manutencao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10496581880335925795758063727356617110000217017",
+    "beneficiarioNome": "Manutenção Amostral Ltda",
+    "beneficiarioCnpj": "29595310000189",
+    "bancoCodigo": "104",
+    "valorCentavos": 217017,
+    "vencimento": "2027-02-03",
+    "categoriaServico": "manutencao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34196109557837113532407491098369116940000156239",
+    "beneficiarioNome": "Segurança Simulix Ltda",
+    "beneficiarioCnpj": "82300207000147",
+    "bancoCodigo": "341",
+    "valorCentavos": 156239,
+    "vencimento": "2027-01-17",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03394483347018602992547007861033216970000110195",
+    "beneficiarioNome": "Embalagens Rascunhe Ltda",
+    "beneficiarioCnpj": "20191891000119",
+    "bancoCodigo": "033",
+    "valorCentavos": 110195,
+    "vencimento": "2027-01-20",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03399049714882192823002685072197217180000073076",
+    "beneficiarioNome": "Alimentos Ensaiar Ltda",
+    "beneficiarioCnpj": "30339867000138",
+    "bancoCodigo": "033",
+    "valorCentavos": 73076,
+    "vencimento": "2027-02-10",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00193331114246348315838148873623117050000236405",
+    "beneficiarioNome": "Transportes Amostral Ltda",
+    "beneficiarioCnpj": "29670661000107",
+    "bancoCodigo": "001",
+    "valorCentavos": 236405,
+    "vencimento": "2027-01-28",
+    "categoriaServico": "frete"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23796256074877188151206901846805217020000197842",
+    "beneficiarioNome": "Consultoria Testalux Ltda",
+    "beneficiarioCnpj": "30441226000190",
+    "bancoCodigo": "237",
+    "valorCentavos": 197842,
+    "vencimento": "2027-01-25",
+    "categoriaServico": "consultoria"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00194686693630682570892941928399217210000109136",
+    "beneficiarioNome": "Transportes Hipotex Ltda",
+    "beneficiarioCnpj": "23613648000130",
+    "bancoCodigo": "001",
+    "valorCentavos": 109136,
+    "vencimento": "2027-02-13",
+    "categoriaServico": "frete"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34193454126474788598292015474106116990000463398",
+    "beneficiarioNome": "Gráfica Modelar Ltda",
+    "beneficiarioCnpj": "44325461000101",
+    "bancoCodigo": "341",
+    "valorCentavos": 463398,
+    "vencimento": "2027-01-22",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34199906055090555369484457115313817160000237454",
+    "beneficiarioNome": "Informática Testalux Ltda",
+    "beneficiarioCnpj": "03777649000102",
+    "bancoCodigo": "341",
+    "valorCentavos": 237454,
+    "vencimento": "2027-02-08",
+    "categoriaServico": "tecnologia"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03390059363495594615626585507010117190000101348",
+    "beneficiarioNome": "Gráfica Fictalia Ltda",
+    "beneficiarioCnpj": "33757399000100",
+    "bancoCodigo": "033",
+    "valorCentavos": 101348,
+    "vencimento": "2027-02-11",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10490970722359976823373259201793117100000130817",
+    "beneficiarioNome": "Gráfica Exemplar Ltda",
+    "beneficiarioCnpj": "41983640000147",
+    "bancoCodigo": "104",
+    "valorCentavos": 130817,
+    "vencimento": "2027-02-02",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00198978267650449191146790227741417140000463398",
+    "beneficiarioNome": "Papelaria Simulix Ltda",
+    "beneficiarioCnpj": "75985152000191",
+    "bancoCodigo": "001",
+    "valorCentavos": 463398,
+    "vencimento": "2027-02-06",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03395276570646009117383911545495416820000073633",
+    "beneficiarioNome": "Alimentos Ensaiar Ltda",
+    "beneficiarioCnpj": "30339867000138",
+    "bancoCodigo": "033",
+    "valorCentavos": 73633,
+    "vencimento": "2027-01-05",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03393576348377091091398051611980516810000129181",
+    "beneficiarioNome": "Segurança Amostral Ltda",
+    "beneficiarioCnpj": "57226097000173",
+    "bancoCodigo": "033",
+    "valorCentavos": 129181,
+    "vencimento": "2027-01-04",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03397143960865271490116105705384216810000104923",
+    "beneficiarioNome": "Alimentos Testalux Ltda",
+    "beneficiarioCnpj": "91963179000139",
+    "bancoCodigo": "033",
+    "valorCentavos": 104923,
+    "vencimento": "2027-01-04",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23797610149609989095422517128553616980000110377",
+    "beneficiarioNome": "Limpeza Amostral Ltda",
+    "beneficiarioCnpj": "94457719000109",
+    "bancoCodigo": "237",
+    "valorCentavos": 110377,
+    "vencimento": "2027-01-21",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10495923383794237672623025534803117170000063275",
+    "beneficiarioNome": "Gráfica Provanza Ltda",
+    "beneficiarioCnpj": "41811874000107",
+    "bancoCodigo": "104",
+    "valorCentavos": 63275,
+    "vencimento": "2027-02-09",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34191631202514478413625188150657616850000122408",
+    "beneficiarioNome": "Manutenção Simulix Ltda",
+    "beneficiarioCnpj": "68319602000141",
+    "bancoCodigo": "341",
+    "valorCentavos": 122408,
+    "vencimento": "2027-01-08",
+    "categoriaServico": "manutencao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00198976106502457590773684994624516930000103090",
+    "beneficiarioNome": "Embalagens Rascunhe Ltda",
+    "beneficiarioCnpj": "20191891000119",
+    "bancoCodigo": "001",
+    "valorCentavos": 103090,
+    "vencimento": "2027-01-16",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00192633263174595769101733788242716820000423856",
+    "beneficiarioNome": "Papelaria Simulix Ltda",
+    "beneficiarioCnpj": "75985152000191",
+    "bancoCodigo": "001",
+    "valorCentavos": 423856,
+    "vencimento": "2027-01-05",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03399992940349749205220665106868117080000095733",
+    "beneficiarioNome": "Segurança Rascunhe Ltda",
+    "beneficiarioCnpj": "43442854000131",
+    "bancoCodigo": "033",
+    "valorCentavos": 95733,
+    "vencimento": "2027-01-31",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00195978148959764752123692983796716810000072854",
+    "beneficiarioNome": "Alimentos Provanza Ltda",
+    "beneficiarioCnpj": "89235974000169",
+    "bancoCodigo": "001",
+    "valorCentavos": 72854,
+    "vencimento": "2027-01-04",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34195920055501194197229624137930417210000084171",
+    "beneficiarioNome": "Informática Hipotex Ltda",
+    "beneficiarioCnpj": "10498237000107",
+    "bancoCodigo": "341",
+    "valorCentavos": 84171,
+    "vencimento": "2027-02-13",
+    "categoriaServico": "tecnologia"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10495838320826151715875287255253717130000107340",
+    "beneficiarioNome": "Papelaria Modelar Ltda",
+    "beneficiarioCnpj": "11030640000161",
+    "bancoCodigo": "104",
+    "valorCentavos": 107340,
+    "vencimento": "2027-02-05",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00194667131600942619418667593257116990000181761",
+    "beneficiarioNome": "Segurança Simulix Ltda",
+    "beneficiarioCnpj": "82300207000147",
+    "bancoCodigo": "001",
+    "valorCentavos": 181761,
+    "vencimento": "2027-01-22",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34198049883756917929657351037775416960000086910",
+    "beneficiarioNome": "Gráfica Ensaiar Ltda",
+    "beneficiarioCnpj": "28987123000188",
+    "bancoCodigo": "341",
+    "valorCentavos": 86910,
+    "vencimento": "2027-01-19",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03396172193646076842166624914223416900000108236",
+    "beneficiarioNome": "Gráfica Fictalia Ltda",
+    "beneficiarioCnpj": "33757399000100",
+    "bancoCodigo": "033",
+    "valorCentavos": 108236,
+    "vencimento": "2027-01-13",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00199670667715407089837989374915216980000101773",
+    "beneficiarioNome": "Limpeza Amostral Ltda",
+    "beneficiarioCnpj": "94457719000109",
+    "bancoCodigo": "001",
+    "valorCentavos": 101773,
+    "vencimento": "2027-01-21",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00199278392341629854789565695304216960000044465",
+    "beneficiarioNome": "Alimentos Fictalia Ltda",
+    "beneficiarioCnpj": "21692554000178",
+    "bancoCodigo": "001",
+    "valorCentavos": 44465,
+    "vencimento": "2027-01-19",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10491842500740156664623885091084416900000050374",
+    "beneficiarioNome": "Limpeza Hipotex Ltda",
+    "beneficiarioCnpj": "13490424000124",
+    "bancoCodigo": "104",
+    "valorCentavos": 50374,
+    "vencimento": "2027-01-13",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00194832057359438596298209150881916840000077611",
+    "beneficiarioNome": "Alimentos Provanza Ltda",
+    "beneficiarioCnpj": "89235974000169",
+    "bancoCodigo": "001",
+    "valorCentavos": 77611,
+    "vencimento": "2027-01-07",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03393517107253899378215101786307816890000110627",
+    "beneficiarioNome": "Papelaria Fictalia Ltda",
+    "beneficiarioCnpj": "33416300000106",
+    "bancoCodigo": "033",
+    "valorCentavos": 110627,
+    "vencimento": "2027-01-12",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34197053426485478341845835942504917060000054987",
+    "beneficiarioNome": "Papelaria Exemplar Ltda",
+    "beneficiarioCnpj": "34122708000138",
+    "bancoCodigo": "341",
+    "valorCentavos": 54987,
+    "vencimento": "2027-01-29",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10495551940402994185588722908261817020000126785",
+    "beneficiarioNome": "Gráfica Exemplar Ltda",
+    "beneficiarioCnpj": "41983640000147",
+    "bancoCodigo": "104",
+    "valorCentavos": 126785,
+    "vencimento": "2027-01-25",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34195893160994625536231061541467316910000069501",
+    "beneficiarioNome": "Gráfica Amostral Ltda",
+    "beneficiarioCnpj": "15214151000111",
+    "bancoCodigo": "341",
+    "valorCentavos": 69501,
+    "vencimento": "2027-01-14",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03396088614119945799972089161607517070000130598",
+    "beneficiarioNome": "Embalagens Ensaiar Ltda",
+    "beneficiarioCnpj": "77912961000106",
+    "bancoCodigo": "033",
+    "valorCentavos": 130598,
+    "vencimento": "2027-01-30",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23797525266079411912737634185583116920000162955",
+    "beneficiarioNome": "Embalagens Exemplar Ltda",
+    "beneficiarioCnpj": "36101910000109",
+    "bancoCodigo": "237",
+    "valorCentavos": 162955,
+    "vencimento": "2027-01-15",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03398961933519105252795589391333216920000124120",
+    "beneficiarioNome": "Segurança Fictalia Ltda",
+    "beneficiarioCnpj": "04248347000100",
+    "bancoCodigo": "033",
+    "valorCentavos": 124120,
+    "vencimento": "2027-01-15",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10492180417741033710772819499277117030000047824",
+    "beneficiarioNome": "Limpeza Ensaiar Ltda",
+    "beneficiarioCnpj": "36043028000154",
+    "bancoCodigo": "104",
+    "valorCentavos": 47824,
+    "vencimento": "2027-01-26",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03398082144118721821346996019744416900000140116",
+    "beneficiarioNome": "Segurança Amostral Ltda",
+    "beneficiarioCnpj": "57226097000173",
+    "bancoCodigo": "033",
+    "valorCentavos": 140116,
+    "vencimento": "2027-01-13",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10490659139805639864129869535707217150000141024",
+    "beneficiarioNome": "Gráfica Exemplar Ltda",
+    "beneficiarioCnpj": "41983640000147",
+    "bancoCodigo": "104",
+    "valorCentavos": 141024,
+    "vencimento": "2027-02-07",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34194323840341231706121107386639116900000428311",
+    "beneficiarioNome": "Papelaria Rascunhe Ltda",
+    "beneficiarioCnpj": "09513958000151",
+    "bancoCodigo": "341",
+    "valorCentavos": 428311,
+    "vencimento": "2027-01-13",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00194214372003115598761703732737217180000298551",
+    "beneficiarioNome": "Limpeza Simulix Ltda",
+    "beneficiarioCnpj": "37780025000166",
+    "bancoCodigo": "001",
+    "valorCentavos": 298551,
+    "vencimento": "2027-02-10",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00191626193029359196997047100959117200000129349",
+    "beneficiarioNome": "Limpeza Fictalia Ltda",
+    "beneficiarioCnpj": "73044357000146",
+    "bancoCodigo": "001",
+    "valorCentavos": 129349,
+    "vencimento": "2027-02-12",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10497918158988595833322163048402116830000216907",
+    "beneficiarioNome": "Consultoria Exemplar Ltda",
+    "beneficiarioCnpj": "81529621000160",
+    "bancoCodigo": "104",
+    "valorCentavos": 216907,
+    "vencimento": "2027-01-06",
+    "categoriaServico": "consultoria"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00192421302144034687811663735824917110000042520",
+    "beneficiarioNome": "Alimentos Fictalia Ltda",
+    "beneficiarioCnpj": "21692554000178",
+    "bancoCodigo": "001",
+    "valorCentavos": 42520,
+    "vencimento": "2027-02-03",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10498334278313511221359964288357116990000046474",
+    "beneficiarioNome": "Limpeza Provanza Ltda",
+    "beneficiarioCnpj": "87250518000162",
+    "bancoCodigo": "104",
+    "valorCentavos": 46474,
+    "vencimento": "2027-01-22",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00195047602497732809591571800555616930000070174",
+    "beneficiarioNome": "Limpeza Rascunhe Ltda",
+    "beneficiarioCnpj": "90301777000180",
+    "bancoCodigo": "001",
+    "valorCentavos": 70174,
+    "vencimento": "2027-01-16",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10499439528533664016519438273096217140000110580",
+    "beneficiarioNome": "Papelaria Fictalia Ltda",
+    "beneficiarioCnpj": "33416300000106",
+    "bancoCodigo": "104",
+    "valorCentavos": 110580,
+    "vencimento": "2027-02-06",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10499535638920493985700974957920317210000138545",
+    "beneficiarioNome": "Embalagens Testalux Ltda",
+    "beneficiarioCnpj": "73933315000166",
+    "bancoCodigo": "104",
+    "valorCentavos": 138545,
+    "vencimento": "2027-02-13",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10494410315118837386735975666211517090000100137",
+    "beneficiarioNome": "Consultoria Amostral Ltda",
+    "beneficiarioCnpj": "28872724000145",
+    "bancoCodigo": "104",
+    "valorCentavos": 100137,
+    "vencimento": "2027-02-01",
+    "categoriaServico": "consultoria"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10499697262767059918572014226681717030000471434",
+    "beneficiarioNome": "Gráfica Modelar Ltda",
+    "beneficiarioCnpj": "44325461000101",
+    "bancoCodigo": "104",
+    "valorCentavos": 471434,
+    "vencimento": "2027-01-26",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03398839771466974820577351678816216800000201221",
+    "beneficiarioNome": "Papelaria Provanza Ltda",
+    "beneficiarioCnpj": "45969575000156",
+    "bancoCodigo": "033",
+    "valorCentavos": 201221,
+    "vencimento": "2027-01-03",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10498654039550446797845397394847116990000124515",
+    "beneficiarioNome": "Papelaria Hipotex Ltda",
+    "beneficiarioCnpj": "04345583000144",
+    "bancoCodigo": "104",
+    "valorCentavos": 124515,
+    "vencimento": "2027-01-22",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34193229576098653903331175644579117090000100092",
+    "beneficiarioNome": "Manutenção Rascunhe Ltda",
+    "beneficiarioCnpj": "68897194000104",
+    "bancoCodigo": "341",
+    "valorCentavos": 100092,
+    "vencimento": "2027-02-01",
+    "categoriaServico": "manutencao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03398299620221243400158418673347116890000171971",
+    "beneficiarioNome": "Manutenção Fictalia Ltda",
+    "beneficiarioCnpj": "90516622000161",
+    "bancoCodigo": "033",
+    "valorCentavos": 171971,
+    "vencimento": "2027-01-12",
+    "categoriaServico": "manutencao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10494077847002725583862507890614116800000060949",
+    "beneficiarioNome": "Gráfica Provanza Ltda",
+    "beneficiarioCnpj": "41811874000107",
+    "bancoCodigo": "104",
+    "valorCentavos": 60949,
+    "vencimento": "2027-01-03",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34197638124643379149151938196618517080000068453",
+    "beneficiarioNome": "Gráfica Amostral Ltda",
+    "beneficiarioCnpj": "15214151000111",
+    "bancoCodigo": "341",
+    "valorCentavos": 68453,
+    "vencimento": "2027-01-31",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03391876841879740151297238879510117110000111522",
+    "beneficiarioNome": "Manutenção Hipotex Ltda",
+    "beneficiarioCnpj": "77348919000104",
+    "bancoCodigo": "033",
+    "valorCentavos": 111522,
+    "vencimento": "2027-02-03",
+    "categoriaServico": "manutencao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10495403861685511027285609756532116790000061347",
+    "beneficiarioNome": "Gráfica Provanza Ltda",
+    "beneficiarioCnpj": "41811874000107",
+    "bancoCodigo": "104",
+    "valorCentavos": 61347,
+    "vencimento": "2027-01-02",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34196821867010507567868751268084117030000128890",
+    "beneficiarioNome": "Segurança Ensaiar Ltda",
+    "beneficiarioCnpj": "12651544000101",
+    "bancoCodigo": "341",
+    "valorCentavos": 128890,
+    "vencimento": "2027-01-26",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23792271073192873071768348192623417200000224949",
+    "beneficiarioNome": "Embalagens Hipotex Ltda",
+    "beneficiarioCnpj": "78637717000137",
+    "bancoCodigo": "237",
+    "valorCentavos": 224949,
+    "vencimento": "2027-02-12",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00196319361964253585082764958292116850000048941",
+    "beneficiarioNome": "Limpeza Provanza Ltda",
+    "beneficiarioCnpj": "87250518000162",
+    "bancoCodigo": "001",
+    "valorCentavos": 48941,
+    "vencimento": "2027-01-08",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00198430442427645409737028573568117100000045167",
+    "beneficiarioNome": "Alimentos Fictalia Ltda",
+    "beneficiarioCnpj": "21692554000178",
+    "bancoCodigo": "001",
+    "valorCentavos": 45167,
+    "vencimento": "2027-02-02",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00192492758612992588837378645917417110000469398",
+    "beneficiarioNome": "Papelaria Simulix Ltda",
+    "beneficiarioCnpj": "75985152000191",
+    "bancoCodigo": "001",
+    "valorCentavos": 469398,
+    "vencimento": "2027-02-03",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03396553002201037004141043087620517030000099138",
+    "beneficiarioNome": "Segurança Rascunhe Ltda",
+    "beneficiarioCnpj": "43442854000131",
+    "bancoCodigo": "033",
+    "valorCentavos": 99138,
+    "vencimento": "2027-01-26",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34192019122247345805119568454011717140000055914",
+    "beneficiarioNome": "Papelaria Exemplar Ltda",
+    "beneficiarioCnpj": "34122708000138",
+    "bancoCodigo": "341",
+    "valorCentavos": 55914,
+    "vencimento": "2027-02-06",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00191327294551382640979626775955717160000114534",
+    "beneficiarioNome": "Embalagens Rascunhe Ltda",
+    "beneficiarioCnpj": "20191891000119",
+    "bancoCodigo": "001",
+    "valorCentavos": 114534,
+    "vencimento": "2027-02-08",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23795651340847945902972649971693117210000228943",
+    "beneficiarioNome": "Alimentos Amostral Ltda",
+    "beneficiarioCnpj": "61066574000158",
+    "bancoCodigo": "237",
+    "valorCentavos": 228943,
+    "vencimento": "2027-02-13",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10493183389868982891516189484807816860000133858",
+    "beneficiarioNome": "Informática Amostral Ltda",
+    "beneficiarioCnpj": "51155883000141",
+    "bancoCodigo": "104",
+    "valorCentavos": 133858,
+    "vencimento": "2027-01-09",
+    "categoriaServico": "tecnologia"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03391716397603564267725905622376617120000090928",
+    "beneficiarioNome": "Informática Hipotex Ltda",
+    "beneficiarioCnpj": "10498237000107",
+    "bancoCodigo": "033",
+    "valorCentavos": 90928,
+    "vencimento": "2027-02-04",
+    "categoriaServico": "tecnologia"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10490783795039496055813852091001516900000138452",
+    "beneficiarioNome": "Papelaria Fictalia Ltda",
+    "beneficiarioCnpj": "33416300000106",
+    "bancoCodigo": "104",
+    "valorCentavos": 138452,
+    "vencimento": "2027-01-13",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10494747196111787912448808714892616840000106167",
+    "beneficiarioNome": "Papelaria Fictalia Ltda",
+    "beneficiarioCnpj": "33416300000106",
+    "bancoCodigo": "104",
+    "valorCentavos": 106167,
+    "vencimento": "2027-01-07",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03393633275284095681821351321290816960000137667",
+    "beneficiarioNome": "Segurança Amostral Ltda",
+    "beneficiarioCnpj": "57226097000173",
+    "bancoCodigo": "033",
+    "valorCentavos": 137667,
+    "vencimento": "2027-01-19",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03398535900968403648757278938089216800000085924",
+    "beneficiarioNome": "Segurança Rascunhe Ltda",
+    "beneficiarioCnpj": "43442854000131",
+    "bancoCodigo": "033",
+    "valorCentavos": 85924,
+    "vencimento": "2027-01-03",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03396455583640783555690720473652116940001364986",
+    "beneficiarioNome": "Transportes Modelar Ltda",
+    "beneficiarioCnpj": "36696565000101",
+    "bancoCodigo": "033",
+    "valorCentavos": 1364986,
+    "vencimento": "2027-01-17",
+    "categoriaServico": "frete"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34195805470116774244285754461706417140000467337",
+    "beneficiarioNome": "Segurança Testalux Ltda",
+    "beneficiarioCnpj": "93499858000124",
+    "bancoCodigo": "341",
+    "valorCentavos": 467337,
+    "vencimento": "2027-02-06",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00191742427089350143027894477218417110000180303",
+    "beneficiarioNome": "Limpeza Fictalia Ltda",
+    "beneficiarioCnpj": "73044357000146",
+    "bancoCodigo": "001",
+    "valorCentavos": 180303,
+    "vencimento": "2027-02-03",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03394934138592279524190530059667917210000310389",
+    "beneficiarioNome": "Alimentos Rascunhe Ltda",
+    "beneficiarioCnpj": "97477605000101",
+    "bancoCodigo": "033",
+    "valorCentavos": 310389,
+    "vencimento": "2027-02-13",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00195219135135846766337190830002117060000066286",
+    "beneficiarioNome": "Limpeza Rascunhe Ltda",
+    "beneficiarioCnpj": "90301777000180",
+    "bancoCodigo": "001",
+    "valorCentavos": 66286,
+    "vencimento": "2027-01-29",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10495357905601923320691915048242116810000142556",
+    "beneficiarioNome": "Limpeza Exemplar Ltda",
+    "beneficiarioCnpj": "85467134000171",
+    "bancoCodigo": "104",
+    "valorCentavos": 142556,
+    "vencimento": "2027-01-04",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34193460481956141744575088883568617090000463398",
+    "beneficiarioNome": "Papelaria Rascunhe Ltda",
+    "beneficiarioCnpj": "09513958000151",
+    "bancoCodigo": "341",
+    "valorCentavos": 463398,
+    "vencimento": "2027-02-01",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23798159435807703341188771116733116860000154206",
+    "beneficiarioNome": "Consultoria Ensaiar Ltda",
+    "beneficiarioCnpj": "74077878000162",
+    "bancoCodigo": "237",
+    "valorCentavos": 154206,
+    "vencimento": "2027-01-09",
+    "categoriaServico": "consultoria"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23790950337542712103529376039979317190000207208",
+    "beneficiarioNome": "Consultoria Modelar Ltda",
+    "beneficiarioCnpj": "05575417000105",
+    "bancoCodigo": "237",
+    "valorCentavos": 207208,
+    "vencimento": "2027-02-11",
+    "categoriaServico": "consultoria"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34198488524968297068387431030987116940000190267",
+    "beneficiarioNome": "Informática Fictalia Ltda",
+    "beneficiarioCnpj": "27585337000165",
+    "bancoCodigo": "341",
+    "valorCentavos": 190267,
+    "vencimento": "2027-01-17",
+    "categoriaServico": "tecnologia"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23797787293314746028234402497258217170000154426",
+    "beneficiarioNome": "Embalagens Exemplar Ltda",
+    "beneficiarioCnpj": "36101910000109",
+    "bancoCodigo": "237",
+    "valorCentavos": 154426,
+    "vencimento": "2027-02-09",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03396979069075831038807288846244117110000295903",
+    "beneficiarioNome": "Manutenção Ensaiar Ltda",
+    "beneficiarioCnpj": "95555793000112",
+    "bancoCodigo": "033",
+    "valorCentavos": 295903,
+    "vencimento": "2027-02-03",
+    "categoriaServico": "manutencao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00192323397944136087626060883860917200000216397",
+    "beneficiarioNome": "Transportes Amostral Ltda",
+    "beneficiarioCnpj": "29670661000107",
+    "bancoCodigo": "001",
+    "valorCentavos": 216397,
+    "vencimento": "2027-02-12",
+    "categoriaServico": "frete"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34190371263711196752901391460597117180000111761",
+    "beneficiarioNome": "Manutenção Rascunhe Ltda",
+    "beneficiarioCnpj": "68897194000104",
+    "bancoCodigo": "341",
+    "valorCentavos": 111761,
+    "vencimento": "2027-02-10",
+    "categoriaServico": "manutencao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03392956022765248147748076716116816860000080600",
+    "beneficiarioNome": "Alimentos Ensaiar Ltda",
+    "beneficiarioCnpj": "30339867000138",
+    "bancoCodigo": "033",
+    "valorCentavos": 80600,
+    "vencimento": "2027-01-09",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03390581585713067932701591324734416920000135248",
+    "beneficiarioNome": "Embalagens Ensaiar Ltda",
+    "beneficiarioCnpj": "77912961000106",
+    "bancoCodigo": "033",
+    "valorCentavos": 135248,
+    "vencimento": "2027-01-15",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23798589846420139888664552467793516950000129457",
+    "beneficiarioNome": "Informática Provanza Ltda",
+    "beneficiarioCnpj": "47746564000132",
+    "bancoCodigo": "237",
+    "valorCentavos": 129457,
+    "vencimento": "2027-01-18",
+    "categoriaServico": "tecnologia"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03392570161601595516063973299603317030000081712",
+    "beneficiarioNome": "Alimentos Exemplar Ltda",
+    "beneficiarioCnpj": "99330982000148",
+    "bancoCodigo": "033",
+    "valorCentavos": 81712,
+    "vencimento": "2027-01-26",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10498609336595461633394987064154816950000046887",
+    "beneficiarioNome": "Limpeza Ensaiar Ltda",
+    "beneficiarioCnpj": "36043028000154",
+    "bancoCodigo": "104",
+    "valorCentavos": 46887,
+    "vencimento": "2027-01-18",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23794494618699453357777406710002116940000191351",
+    "beneficiarioNome": "Consultoria Testalux Ltda",
+    "beneficiarioCnpj": "30441226000190",
+    "bancoCodigo": "237",
+    "valorCentavos": 191351,
+    "vencimento": "2027-01-17",
+    "categoriaServico": "consultoria"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23796939779306213750538234624328617050000278584",
+    "beneficiarioNome": "Alimentos Hipotex Ltda",
+    "beneficiarioCnpj": "80832521000145",
+    "bancoCodigo": "237",
+    "valorCentavos": 278584,
+    "vencimento": "2027-01-28",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34191191976194411211149306379063516820000436999",
+    "beneficiarioNome": "Segurança Testalux Ltda",
+    "beneficiarioCnpj": "93499858000124",
+    "bancoCodigo": "341",
+    "valorCentavos": 436999,
+    "vencimento": "2027-01-05",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23795410281890363830475049858279416920000221663",
+    "beneficiarioNome": "Embalagens Hipotex Ltda",
+    "beneficiarioCnpj": "78637717000137",
+    "bancoCodigo": "237",
+    "valorCentavos": 221663,
+    "vencimento": "2027-01-15",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23796621397449086207065487104310517150000051721",
+    "beneficiarioNome": "Alimentos Modelar Ltda",
+    "beneficiarioCnpj": "22057376000176",
+    "bancoCodigo": "237",
+    "valorCentavos": 51721,
+    "vencimento": "2027-02-07",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34199322353151365042916780890923117210000536162",
+    "beneficiarioNome": "Segurança Hipotex Ltda",
+    "beneficiarioCnpj": "41066435000117",
+    "bancoCodigo": "341",
+    "valorCentavos": 536162,
+    "vencimento": "2027-02-13",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10497995522749650688550005898049316910000077881",
+    "beneficiarioNome": "Alimentos Ensaiar Ltda",
+    "beneficiarioCnpj": "30339867000138",
+    "bancoCodigo": "104",
+    "valorCentavos": 77881,
+    "vencimento": "2027-01-14",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23794852264729819850930809191932417090000131620",
+    "beneficiarioNome": "Informática Provanza Ltda",
+    "beneficiarioCnpj": "47746564000132",
+    "bancoCodigo": "237",
+    "valorCentavos": 131620,
+    "vencimento": "2027-02-01",
+    "categoriaServico": "tecnologia"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00190797971277997583356022874798816880000098671",
+    "beneficiarioNome": "Limpeza Amostral Ltda",
+    "beneficiarioCnpj": "94457719000109",
+    "bancoCodigo": "001",
+    "valorCentavos": 98671,
+    "vencimento": "2027-01-11",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03399119502783432842253402486673616980000284524",
+    "beneficiarioNome": "Manutenção Ensaiar Ltda",
+    "beneficiarioCnpj": "95555793000112",
+    "bancoCodigo": "033",
+    "valorCentavos": 284524,
+    "vencimento": "2027-01-21",
+    "categoriaServico": "manutencao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23796096191505198842431187347609416990000118697",
+    "beneficiarioNome": "Papelaria Testalux Ltda",
+    "beneficiarioCnpj": "99981819000145",
+    "bancoCodigo": "237",
+    "valorCentavos": 118697,
+    "vencimento": "2027-01-22",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34196096847507904334765262022752416920000451431",
+    "beneficiarioNome": "Segurança Testalux Ltda",
+    "beneficiarioCnpj": "93499858000124",
+    "bancoCodigo": "341",
+    "valorCentavos": 451431,
+    "vencimento": "2027-01-15",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23791384377778027573917412158325916960000218847",
+    "beneficiarioNome": "Consultoria Testalux Ltda",
+    "beneficiarioCnpj": "30441226000190",
+    "bancoCodigo": "237",
+    "valorCentavos": 218847,
+    "vencimento": "2027-01-19",
+    "categoriaServico": "consultoria"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23797610712827789597682613280377117040000169705",
+    "beneficiarioNome": "Papelaria Amostral Ltda",
+    "beneficiarioCnpj": "01807660000142",
+    "bancoCodigo": "237",
+    "valorCentavos": 169705,
+    "vencimento": "2027-01-27",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03396697155358398086662175659382917060000140576",
+    "beneficiarioNome": "Segurança Exemplar Ltda",
+    "beneficiarioCnpj": "53068358000113",
+    "bancoCodigo": "033",
+    "valorCentavos": 140576,
+    "vencimento": "2027-01-29",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03390606830568177488098375699364117100000099884",
+    "beneficiarioNome": "Transportes Hipotex Ltda",
+    "beneficiarioCnpj": "23613648000130",
+    "bancoCodigo": "033",
+    "valorCentavos": 99884,
+    "vencimento": "2027-02-02",
+    "categoriaServico": "frete"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03392602260020502892148878708733717070000139436",
+    "beneficiarioNome": "Segurança Exemplar Ltda",
+    "beneficiarioCnpj": "53068358000113",
+    "bancoCodigo": "033",
+    "valorCentavos": 139436,
+    "vencimento": "2027-01-30",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03395204058413033976924389246034116800000307685",
+    "beneficiarioNome": "Alimentos Rascunhe Ltda",
+    "beneficiarioCnpj": "97477605000101",
+    "bancoCodigo": "033",
+    "valorCentavos": 307685,
+    "vencimento": "2027-01-03",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03394405701115233024492114418509316910000248398",
+    "beneficiarioNome": "Segurança Exemplar Ltda",
+    "beneficiarioCnpj": "53068358000113",
+    "bancoCodigo": "033",
+    "valorCentavos": 248398,
+    "vencimento": "2027-01-14",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00191181659848145292234351953228617200000173725",
+    "beneficiarioNome": "Embalagens Rascunhe Ltda",
+    "beneficiarioCnpj": "20191891000119",
+    "bancoCodigo": "001",
+    "valorCentavos": 173725,
+    "vencimento": "2027-02-12",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10496075408215704710956566163699916880000121939",
+    "beneficiarioNome": "Embalagens Testalux Ltda",
+    "beneficiarioCnpj": "73933315000166",
+    "bancoCodigo": "104",
+    "valorCentavos": 121939,
+    "vencimento": "2027-01-11",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10495079067082028978665197798559916930000171373",
+    "beneficiarioNome": "Segurança Modelar Ltda",
+    "beneficiarioCnpj": "57995913000103",
+    "bancoCodigo": "104",
+    "valorCentavos": 171373,
+    "vencimento": "2027-01-16",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23794847812497869869427544183661817130000173331",
+    "beneficiarioNome": "Embalagens Exemplar Ltda",
+    "beneficiarioCnpj": "36101910000109",
+    "bancoCodigo": "237",
+    "valorCentavos": 173331,
+    "vencimento": "2027-02-05",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03399480440200386455630510217034417030001085372",
+    "beneficiarioNome": "Informática Modelar Ltda",
+    "beneficiarioCnpj": "47489636000103",
+    "bancoCodigo": "033",
+    "valorCentavos": 1085372,
+    "vencimento": "2027-01-26",
+    "categoriaServico": "tecnologia"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00197200446130388737825281598810717130000129093",
+    "beneficiarioNome": "Limpeza Fictalia Ltda",
+    "beneficiarioCnpj": "73044357000146",
+    "bancoCodigo": "001",
+    "valorCentavos": 129093,
+    "vencimento": "2027-02-05",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03390930312949205742626336597419316990000113597",
+    "beneficiarioNome": "Alimentos Testalux Ltda",
+    "beneficiarioCnpj": "91963179000139",
+    "bancoCodigo": "033",
+    "valorCentavos": 113597,
+    "vencimento": "2027-01-22",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34194071622923611680122824662567317100000056771",
+    "beneficiarioNome": "Papelaria Exemplar Ltda",
+    "beneficiarioCnpj": "34122708000138",
+    "bancoCodigo": "341",
+    "valorCentavos": 56771,
+    "vencimento": "2027-02-02",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10494431854001155955278236654394916930000083720",
+    "beneficiarioNome": "Transportes Ensaiar Ltda",
+    "beneficiarioCnpj": "90205593000116",
+    "bancoCodigo": "104",
+    "valorCentavos": 83720,
+    "vencimento": "2027-01-16",
+    "categoriaServico": "frete"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10494000116963712781750731613290117190000098834",
+    "beneficiarioNome": "Informática Amostral Ltda",
+    "beneficiarioCnpj": "51155883000141",
+    "bancoCodigo": "104",
+    "valorCentavos": 98834,
+    "vencimento": "2027-02-11",
+    "categoriaServico": "tecnologia"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34199620002607771311841839076431916990000459762",
+    "beneficiarioNome": "Papelaria Rascunhe Ltda",
+    "beneficiarioCnpj": "09513958000151",
+    "bancoCodigo": "341",
+    "valorCentavos": 459762,
+    "vencimento": "2027-01-22",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03394901955921233804612443070854616900000082594",
+    "beneficiarioNome": "Alimentos Exemplar Ltda",
+    "beneficiarioCnpj": "99330982000148",
+    "bancoCodigo": "033",
+    "valorCentavos": 82594,
+    "vencimento": "2027-01-13",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23796419357528612170442058516107117180000215860",
+    "beneficiarioNome": "Embalagens Hipotex Ltda",
+    "beneficiarioCnpj": "78637717000137",
+    "bancoCodigo": "237",
+    "valorCentavos": 215860,
+    "vencimento": "2027-02-10",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03397327783552588620220068388030116860000191639",
+    "beneficiarioNome": "Manutenção Fictalia Ltda",
+    "beneficiarioCnpj": "90516622000161",
+    "bancoCodigo": "033",
+    "valorCentavos": 191639,
+    "vencimento": "2027-01-09",
+    "categoriaServico": "manutencao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00191153281439404625547775632129516940000111709",
+    "beneficiarioNome": "Limpeza Amostral Ltda",
+    "beneficiarioCnpj": "94457719000109",
+    "bancoCodigo": "001",
+    "valorCentavos": 111709,
+    "vencimento": "2027-01-17",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10493113259176574420581121583561816970000149495",
+    "beneficiarioNome": "Limpeza Exemplar Ltda",
+    "beneficiarioCnpj": "85467134000171",
+    "bancoCodigo": "104",
+    "valorCentavos": 149495,
+    "vencimento": "2027-01-20",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03393504647274480927729083271683216890000142197",
+    "beneficiarioNome": "Embalagens Ensaiar Ltda",
+    "beneficiarioCnpj": "77912961000106",
+    "bancoCodigo": "033",
+    "valorCentavos": 142197,
+    "vencimento": "2027-01-12",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03399232298382283127314730021939116820000125907",
+    "beneficiarioNome": "Consultoria Simulix Ltda",
+    "beneficiarioCnpj": "47869353000197",
+    "bancoCodigo": "033",
+    "valorCentavos": 125907,
+    "vencimento": "2027-01-05",
+    "categoriaServico": "consultoria"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03396934181894668218644378851545117080000304504",
+    "beneficiarioNome": "Manutenção Ensaiar Ltda",
+    "beneficiarioCnpj": "95555793000112",
+    "bancoCodigo": "033",
+    "valorCentavos": 304504,
+    "vencimento": "2027-01-31",
+    "categoriaServico": "manutencao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34193816567156404928734824385636316800000101773",
+    "beneficiarioNome": "Embalagens Provanza Ltda",
+    "beneficiarioCnpj": "31040728000171",
+    "bancoCodigo": "341",
+    "valorCentavos": 101773,
+    "vencimento": "2027-01-03",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00190782781753172966775600766622116790000068903",
+    "beneficiarioNome": "Alimentos Provanza Ltda",
+    "beneficiarioCnpj": "89235974000169",
+    "bancoCodigo": "001",
+    "valorCentavos": 68903,
+    "vencimento": "2027-01-02",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10490490572967286883296942747609616990001354700",
+    "beneficiarioNome": "Gráfica Testalux Ltda",
+    "beneficiarioCnpj": "59546901000127",
+    "bancoCodigo": "104",
+    "valorCentavos": 1354700,
+    "vencimento": "2027-01-22",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00195780461233245790719387241417116850000211181",
+    "beneficiarioNome": "Consultoria Testalux Ltda",
+    "beneficiarioCnpj": "30441226000190",
+    "bancoCodigo": "001",
+    "valorCentavos": 211181,
+    "vencimento": "2027-01-08",
+    "categoriaServico": "consultoria"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10498896680565738644692642140021816960000158034",
+    "beneficiarioNome": "Limpeza Exemplar Ltda",
+    "beneficiarioCnpj": "85467134000171",
+    "bancoCodigo": "104",
+    "valorCentavos": 158034,
+    "vencimento": "2027-01-19",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34192669642320561881414479069321417030000092505",
+    "beneficiarioNome": "Informática Hipotex Ltda",
+    "beneficiarioCnpj": "10498237000107",
+    "bancoCodigo": "341",
+    "valorCentavos": 92505,
+    "vencimento": "2027-01-26",
+    "categoriaServico": "tecnologia"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03393042717462185983910119713427117110000098992",
+    "beneficiarioNome": "Gráfica Fictalia Ltda",
+    "beneficiarioCnpj": "33757399000100",
+    "bancoCodigo": "033",
+    "valorCentavos": 98992,
+    "vencimento": "2027-02-03",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03397587819295718613011974427608316850000106376",
+    "beneficiarioNome": "Alimentos Testalux Ltda",
+    "beneficiarioCnpj": "91963179000139",
+    "bancoCodigo": "033",
+    "valorCentavos": 106376,
+    "vencimento": "2027-01-08",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00198382590881399121666016829310516840000441258",
+    "beneficiarioNome": "Papelaria Simulix Ltda",
+    "beneficiarioCnpj": "75985152000191",
+    "bancoCodigo": "001",
+    "valorCentavos": 441258,
+    "vencimento": "2027-01-07",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34190859190632285972637259261271117140000069419",
+    "beneficiarioNome": "Gráfica Amostral Ltda",
+    "beneficiarioCnpj": "15214151000111",
+    "bancoCodigo": "341",
+    "valorCentavos": 69419,
+    "vencimento": "2027-02-06",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00195056272161241013048584862519316960000090220",
+    "beneficiarioNome": "Papelaria Simulix Ltda",
+    "beneficiarioCnpj": "75985152000191",
+    "bancoCodigo": "001",
+    "valorCentavos": 90220,
+    "vencimento": "2027-01-19",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10492857437407924761072677078429116950000171154",
+    "beneficiarioNome": "Embalagens Exemplar Ltda",
+    "beneficiarioCnpj": "36101910000109",
+    "bancoCodigo": "104",
+    "valorCentavos": 171154,
+    "vencimento": "2027-01-18",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34193766157483580365634459255286116950000469898",
+    "beneficiarioNome": "Papelaria Rascunhe Ltda",
+    "beneficiarioCnpj": "09513958000151",
+    "bancoCodigo": "341",
+    "valorCentavos": 469898,
+    "vencimento": "2027-01-18",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03393420321235917039133053072824217100000109423",
+    "beneficiarioNome": "Transportes Hipotex Ltda",
+    "beneficiarioCnpj": "23613648000130",
+    "bancoCodigo": "033",
+    "valorCentavos": 109423,
+    "vencimento": "2027-02-02",
+    "categoriaServico": "frete"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10497375292838478424649184440052117210000095905",
+    "beneficiarioNome": "Segurança Rascunhe Ltda",
+    "beneficiarioCnpj": "43442854000131",
+    "bancoCodigo": "104",
+    "valorCentavos": 95905,
+    "vencimento": "2027-02-13",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00190154117932561298897771186521917030000222612",
+    "beneficiarioNome": "Transportes Amostral Ltda",
+    "beneficiarioCnpj": "29670661000107",
+    "bancoCodigo": "001",
+    "valorCentavos": 222612,
+    "vencimento": "2027-01-26",
+    "categoriaServico": "frete"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10490921722446366702204343769420917080000223537",
+    "beneficiarioNome": "Manutenção Amostral Ltda",
+    "beneficiarioCnpj": "29595310000189",
+    "bancoCodigo": "104",
+    "valorCentavos": 223537,
+    "vencimento": "2027-01-31",
+    "categoriaServico": "manutencao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23796385439727286932800881652895716800000239615",
+    "beneficiarioNome": "Gráfica Simulix Ltda",
+    "beneficiarioCnpj": "04795484000164",
+    "bancoCodigo": "237",
+    "valorCentavos": 239615,
+    "vencimento": "2027-01-03",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03393853790136159703091488921445817090000240390",
+    "beneficiarioNome": "Transportes Amostral Ltda",
+    "beneficiarioCnpj": "29670661000107",
+    "bancoCodigo": "033",
+    "valorCentavos": 240390,
+    "vencimento": "2027-02-01",
+    "categoriaServico": "frete"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10496259893725306670003988010462116990000085431",
+    "beneficiarioNome": "Transportes Ensaiar Ltda",
+    "beneficiarioCnpj": "90205593000116",
+    "bancoCodigo": "104",
+    "valorCentavos": 85431,
+    "vencimento": "2027-01-22",
+    "categoriaServico": "frete"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34194593610719227966473168598750116920000177005",
+    "beneficiarioNome": "Segurança Simulix Ltda",
+    "beneficiarioCnpj": "82300207000147",
+    "bancoCodigo": "341",
+    "valorCentavos": 177005,
+    "vencimento": "2027-01-15",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10496911630644767506436507016446516950000119547",
+    "beneficiarioNome": "Embalagens Testalux Ltda",
+    "beneficiarioCnpj": "73933315000166",
+    "bancoCodigo": "104",
+    "valorCentavos": 119547,
+    "vencimento": "2027-01-18",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03392347917174258229070148367512316820000137633",
+    "beneficiarioNome": "Segurança Exemplar Ltda",
+    "beneficiarioCnpj": "53068358000113",
+    "bancoCodigo": "033",
+    "valorCentavos": 137633,
+    "vencimento": "2027-01-05",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00193526574307075753951376301548517120000120545",
+    "beneficiarioNome": "Limpeza Fictalia Ltda",
+    "beneficiarioCnpj": "73044357000146",
+    "bancoCodigo": "001",
+    "valorCentavos": 120545,
+    "vencimento": "2027-02-04",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00195691773157625928216533451619116810000136812",
+    "beneficiarioNome": "Embalagens Ensaiar Ltda",
+    "beneficiarioCnpj": "77912961000106",
+    "bancoCodigo": "001",
+    "valorCentavos": 136812,
+    "vencimento": "2027-01-04",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00196428264780887544868987238059717080000083801",
+    "beneficiarioNome": "Alimentos Exemplar Ltda",
+    "beneficiarioCnpj": "99330982000148",
+    "bancoCodigo": "001",
+    "valorCentavos": 83801,
+    "vencimento": "2027-01-31",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34192770292476763920674220767052116890000180059",
+    "beneficiarioNome": "Segurança Simulix Ltda",
+    "beneficiarioCnpj": "82300207000147",
+    "bancoCodigo": "341",
+    "valorCentavos": 180059,
+    "vencimento": "2027-01-12",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23792169851415205601759000407102116820000136037",
+    "beneficiarioNome": "Consultoria Ensaiar Ltda",
+    "beneficiarioCnpj": "74077878000162",
+    "bancoCodigo": "237",
+    "valorCentavos": 136037,
+    "vencimento": "2027-01-05",
+    "categoriaServico": "consultoria"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23797382855179447592451690961704116850000269497",
+    "beneficiarioNome": "Consultoria Provanza Ltda",
+    "beneficiarioCnpj": "72700972000109",
+    "bancoCodigo": "237",
+    "valorCentavos": 269497,
+    "vencimento": "2027-01-08",
+    "categoriaServico": "consultoria"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00190962709275732428748502345290716910000110896",
+    "beneficiarioNome": "Embalagens Rascunhe Ltda",
+    "beneficiarioCnpj": "20191891000119",
+    "bancoCodigo": "001",
+    "valorCentavos": 110896,
+    "vencimento": "2027-01-14",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10491221850087537336714209782326117150000139556",
+    "beneficiarioNome": "Limpeza Ensaiar Ltda",
+    "beneficiarioCnpj": "36043028000154",
+    "bancoCodigo": "104",
+    "valorCentavos": 139556,
+    "vencimento": "2027-02-07",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10490707987969903997481702481821617190000101967",
+    "beneficiarioNome": "Papelaria Ensaiar Ltda",
+    "beneficiarioCnpj": "48905728000190",
+    "bancoCodigo": "104",
+    "valorCentavos": 101967,
+    "vencimento": "2027-02-11",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34199366406298414589610009874362217170000090295",
+    "beneficiarioNome": "Informática Hipotex Ltda",
+    "beneficiarioCnpj": "10498237000107",
+    "bancoCodigo": "341",
+    "valorCentavos": 90295,
+    "vencimento": "2027-02-09",
+    "categoriaServico": "tecnologia"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03392324986101458100595117509380716930000097438",
+    "beneficiarioNome": "Transportes Hipotex Ltda",
+    "beneficiarioCnpj": "23613648000130",
+    "bancoCodigo": "033",
+    "valorCentavos": 97438,
+    "vencimento": "2027-01-16",
+    "categoriaServico": "frete"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34195997032226047876715732888431117070000110647",
+    "beneficiarioNome": "Embalagens Provanza Ltda",
+    "beneficiarioCnpj": "31040728000171",
+    "bancoCodigo": "341",
+    "valorCentavos": 110647,
+    "vencimento": "2027-01-30",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10497066072885732608771411853782216830000126691",
+    "beneficiarioNome": "Papelaria Hipotex Ltda",
+    "beneficiarioCnpj": "04345583000144",
+    "bancoCodigo": "104",
+    "valorCentavos": 126691,
+    "vencimento": "2027-01-06",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10494985369877147179829581250171317150000478711",
+    "beneficiarioNome": "Gráfica Modelar Ltda",
+    "beneficiarioCnpj": "44325461000101",
+    "bancoCodigo": "104",
+    "valorCentavos": 478711,
+    "vencimento": "2027-02-07",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34193011006022897279404854905629116830000152751",
+    "beneficiarioNome": "Segurança Exemplar Ltda",
+    "beneficiarioCnpj": "53068358000113",
+    "bancoCodigo": "341",
+    "valorCentavos": 152751,
+    "vencimento": "2027-01-06",
+    "categoriaServico": "seguranca"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03392411687916000879755240452668617010000077533",
+    "beneficiarioNome": "Alimentos Exemplar Ltda",
+    "beneficiarioCnpj": "99330982000148",
+    "bancoCodigo": "033",
+    "valorCentavos": 77533,
+    "vencimento": "2027-01-24",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23790194888955970815470276898338917150000140873",
+    "beneficiarioNome": "Consultoria Ensaiar Ltda",
+    "beneficiarioCnpj": "74077878000162",
+    "bancoCodigo": "237",
+    "valorCentavos": 140873,
+    "vencimento": "2027-02-07",
+    "categoriaServico": "consultoria"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10491254109819710241559417181373116890000215061",
+    "beneficiarioNome": "Manutenção Amostral Ltda",
+    "beneficiarioCnpj": "29595310000189",
+    "bancoCodigo": "104",
+    "valorCentavos": 215061,
+    "vencimento": "2027-01-12",
+    "categoriaServico": "manutencao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34196515614123210024271471197682917190000096608",
+    "beneficiarioNome": "Gráfica Ensaiar Ltda",
+    "beneficiarioCnpj": "28987123000188",
+    "bancoCodigo": "341",
+    "valorCentavos": 96608,
+    "vencimento": "2027-02-11",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00197946506266499999233816223425616940000061162",
+    "beneficiarioNome": "Transportes Rascunhe Ltda",
+    "beneficiarioCnpj": "98798323000178",
+    "bancoCodigo": "001",
+    "valorCentavos": 61162,
+    "vencimento": "2027-01-17",
+    "categoriaServico": "frete"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34195638653093830662531426982950617050000104724",
+    "beneficiarioNome": "Embalagens Provanza Ltda",
+    "beneficiarioCnpj": "31040728000171",
+    "bancoCodigo": "341",
+    "valorCentavos": 104724,
+    "vencimento": "2027-01-28",
+    "categoriaServico": "embalagens"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10494283686107314629424825961162416800000101307",
+    "beneficiarioNome": "Papelaria Modelar Ltda",
+    "beneficiarioCnpj": "11030640000161",
+    "bancoCodigo": "104",
+    "valorCentavos": 101307,
+    "vencimento": "2027-01-03",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00194387462068439672286071769920117060000066872",
+    "beneficiarioNome": "Gráfica Amostral Ltda",
+    "beneficiarioCnpj": "15214151000111",
+    "bancoCodigo": "001",
+    "valorCentavos": 66872,
+    "vencimento": "2027-01-29",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23792148083153893490741169091935116840000233997",
+    "beneficiarioNome": "Gráfica Simulix Ltda",
+    "beneficiarioCnpj": "04795484000164",
+    "bancoCodigo": "237",
+    "valorCentavos": 233997,
+    "vencimento": "2027-01-07",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10499922983974841499077847293584116940000415349",
+    "beneficiarioNome": "Gráfica Modelar Ltda",
+    "beneficiarioCnpj": "44325461000101",
+    "bancoCodigo": "104",
+    "valorCentavos": 415349,
+    "vencimento": "2027-01-17",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23799025196050634339555939619171116960000125046",
+    "beneficiarioNome": "Informática Provanza Ltda",
+    "beneficiarioCnpj": "47746564000132",
+    "bancoCodigo": "237",
+    "valorCentavos": 125046,
+    "vencimento": "2027-01-19",
+    "categoriaServico": "tecnologia"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10497449134394723715200171801178516860000092105",
+    "beneficiarioNome": "Informática Amostral Ltda",
+    "beneficiarioCnpj": "51155883000141",
+    "bancoCodigo": "104",
+    "valorCentavos": 92105,
+    "vencimento": "2027-01-09",
+    "categoriaServico": "tecnologia"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10498403802545063790298930392745116840000117464",
+    "beneficiarioNome": "Papelaria Hipotex Ltda",
+    "beneficiarioCnpj": "04345583000144",
+    "bancoCodigo": "104",
+    "valorCentavos": 117464,
+    "vencimento": "2027-01-07",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34197644481033965158969241404230216930000110121",
+    "beneficiarioNome": "Manutenção Rascunhe Ltda",
+    "beneficiarioCnpj": "68897194000104",
+    "bancoCodigo": "341",
+    "valorCentavos": 110121,
+    "vencimento": "2027-01-16",
+    "categoriaServico": "manutencao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "23794440580037980566653745169085216970000219577",
+    "beneficiarioNome": "Gráfica Simulix Ltda",
+    "beneficiarioCnpj": "04795484000164",
+    "bancoCodigo": "237",
+    "valorCentavos": 219577,
+    "vencimento": "2027-01-20",
+    "categoriaServico": "grafica"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "10491778821081480720109769106130116910000103247",
+    "beneficiarioNome": "Papelaria Fictalia Ltda",
+    "beneficiarioCnpj": "33416300000106",
+    "bancoCodigo": "104",
+    "valorCentavos": 103247,
+    "vencimento": "2027-01-14",
+    "categoriaServico": "material-escritorio"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "00196659009180457923227213904256317060000065914",
+    "beneficiarioNome": "Limpeza Rascunhe Ltda",
+    "beneficiarioCnpj": "90301777000180",
+    "bancoCodigo": "001",
+    "valorCentavos": 65914,
+    "vencimento": "2027-01-29",
+    "categoriaServico": "limpeza"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "03395790968836937104797656087893616790000303672",
+    "beneficiarioNome": "Alimentos Rascunhe Ltda",
+    "beneficiarioCnpj": "97477605000101",
+    "bancoCodigo": "033",
+    "valorCentavos": 303672,
+    "vencimento": "2027-01-02",
+    "categoriaServico": "alimentacao"
+  },
+  {
+    "source": "ERP",
+    "linhaDigitavel": "34191162279817061067388091392030117010000089760",
+    "beneficiarioNome": "Gráfica Ensaiar Ltda",
+    "beneficiarioCnpj": "28987123000188",
+    "bancoCodigo": "341",
+    "valorCentavos": 89760,
+    "vencimento": "2027-01-24",
+    "categoriaServico": "grafica"
+  }
+]

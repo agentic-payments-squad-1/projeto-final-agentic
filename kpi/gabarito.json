@@ -1,0 +1,1002 @@
+[
+  {
+    "linhaDigitavel": "10498060439779998241478371154499717170000050881",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10495564575291492347056002404285516800000044190",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03394254076253118784782077191177916840000179193",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10498562127507693391252788687292316900000090236",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10498891147292627707947190492877416870000098528",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10499788750296872119711148569616516830000051765",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00197322628492869360924236604906817210000124592",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34196936629658177407059390864870216870000170864",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10493864003958314978443768124224216860000077649",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03394546479865091307685278962734916800000141240",
+    "golpe": true,
+    "grupo": "empresa-laranja"
+  },
+  {
+    "linhaDigitavel": "34196882821625846652912161909754617050000185914",
+    "golpe": false,
+    "grupo": "legitimo-suspeito"
+  },
+  {
+    "linhaDigitavel": "10496581880335925795758063727356617110000217017",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34196109557837113532407491098369116940000156239",
+    "golpe": true,
+    "grupo": "cobranca-indevida"
+  },
+  {
+    "linhaDigitavel": "03394483347018602992547007861033216970000110195",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "03399049714882192823002685072197217180000073076",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00193331114246348315838148873623117050000236405",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23796256074877188151206901846805217020000197842",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00194686693630682570892941928399217210000109136",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "34193454126474788598292015474106116990000463398",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "34199906055090555369484457115313817160000237454",
+    "golpe": true,
+    "grupo": "empresa-laranja"
+  },
+  {
+    "linhaDigitavel": "03390059363495594615626585507010117190000101348",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10490970722359976823373259201793117100000130817",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00198978267650449191146790227741417140000463398",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "03395276570646009117383911545495416820000073633",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03393576348377091091398051611980516810000129181",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03397143960865271490116105705384216810000104923",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23797610149609989095422517128553616980000110377",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "10495923383794237672623025534803117170000063275",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34191631202514478413625188150657616850000122408",
+    "golpe": true,
+    "grupo": "empresa-laranja"
+  },
+  {
+    "linhaDigitavel": "00198976106502457590773684994624516930000103090",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00192633263174595769101733788242716820000423856",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03399992940349749205220665106868117080000095733",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00195978148959764752123692983796716810000072854",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34195920055501194197229624137930417210000084171",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10495838320826151715875287255253717130000107340",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00194667131600942619418667593257116990000181761",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "34198049883756917929657351037775416960000086910",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03396172193646076842166624914223416900000108236",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00199670667715407089837989374915216980000101773",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00199278392341629854789565695304216960000044465",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10491842500740156664623885091084416900000050374",
+    "golpe": true,
+    "grupo": "empresa-laranja"
+  },
+  {
+    "linhaDigitavel": "00194832057359438596298209150881916840000077611",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03393517107253899378215101786307816890000110627",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "34197053426485478341845835942504917060000054987",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10495551940402994185588722908261817020000126785",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34195893160994625536231061541467316910000069501",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03396088614119945799972089161607517070000130598",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23797525266079411912737634185583116920000162955",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03398961933519105252795589391333216920000124120",
+    "golpe": true,
+    "grupo": "empresa-laranja"
+  },
+  {
+    "linhaDigitavel": "10492180417741033710772819499277117030000047824",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03398082144118721821346996019744416900000140116",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10490659139805639864129869535707217150000141024",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34194323840341231706121107386639116900000428311",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00194214372003115598761703732737217180000298551",
+    "golpe": true,
+    "grupo": "empresa-laranja"
+  },
+  {
+    "linhaDigitavel": "00191626193029359196997047100959117200000129349",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10497918158988595833322163048402116830000216907",
+    "golpe": false,
+    "grupo": "legitimo-suspeito"
+  },
+  {
+    "linhaDigitavel": "00192421302144034687811663735824917110000042520",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10498334278313511221359964288357116990000046474",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00195047602497732809591571800555616930000070174",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10499439528533664016519438273096217140000110580",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10499535638920493985700974957920317210000138545",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10494410315118837386735975666211517090000100137",
+    "golpe": true,
+    "grupo": "empresa-laranja"
+  },
+  {
+    "linhaDigitavel": "10499697262767059918572014226681717030000471434",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03398839771466974820577351678816216800000201221",
+    "golpe": false,
+    "grupo": "legitimo-suspeito"
+  },
+  {
+    "linhaDigitavel": "10498654039550446797845397394847116990000124515",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34193229576098653903331175644579117090000100092",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03398299620221243400158418673347116890000171971",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10494077847002725583862507890614116800000060949",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34197638124643379149151938196618517080000068453",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03391876841879740151297238879510117110000111522",
+    "golpe": true,
+    "grupo": "empresa-laranja"
+  },
+  {
+    "linhaDigitavel": "10495403861685511027285609756532116790000061347",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34196821867010507567868751268084117030000128890",
+    "golpe": false,
+    "grupo": "legitimo-suspeito"
+  },
+  {
+    "linhaDigitavel": "23792271073192873071768348192623417200000224949",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00196319361964253585082764958292116850000048941",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "00198430442427645409737028573568117100000045167",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00192492758612992588837378645917417110000469398",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03396553002201037004141043087620517030000099138",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34192019122247345805119568454011717140000055914",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00191327294551382640979626775955717160000114534",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23795651340847945902972649971693117210000228943",
+    "golpe": false,
+    "grupo": "legitimo-suspeito"
+  },
+  {
+    "linhaDigitavel": "10493183389868982891516189484807816860000133858",
+    "golpe": false,
+    "grupo": "legitimo-suspeito"
+  },
+  {
+    "linhaDigitavel": "03391716397603564267725905622376617120000090928",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "10490783795039496055813852091001516900000138452",
+    "golpe": true,
+    "grupo": "cobranca-indevida"
+  },
+  {
+    "linhaDigitavel": "10494747196111787912448808714892616840000106167",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03393633275284095681821351321290816960000137667",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03398535900968403648757278938089216800000085924",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03396455583640783555690720473652116940001364986",
+    "golpe": false,
+    "grupo": "legitimo-suspeito"
+  },
+  {
+    "linhaDigitavel": "34195805470116774244285754461706417140000467337",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00191742427089350143027894477218417110000180303",
+    "golpe": false,
+    "grupo": "legitimo-suspeito"
+  },
+  {
+    "linhaDigitavel": "03394934138592279524190530059667917210000310389",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00195219135135846766337190830002117060000066286",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10495357905601923320691915048242116810000142556",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34193460481956141744575088883568617090000463398",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "23798159435807703341188771116733116860000154206",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23790950337542712103529376039979317190000207208",
+    "golpe": true,
+    "grupo": "empresa-laranja"
+  },
+  {
+    "linhaDigitavel": "34198488524968297068387431030987116940000190267",
+    "golpe": false,
+    "grupo": "legitimo-suspeito"
+  },
+  {
+    "linhaDigitavel": "23797787293314746028234402497258217170000154426",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03396979069075831038807288846244117110000295903",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00192323397944136087626060883860917200000216397",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34190371263711196752901391460597117180000111761",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03392956022765248147748076716116816860000080600",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03390581585713067932701591324734416920000135248",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23798589846420139888664552467793516950000129457",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03392570161601595516063973299603317030000081712",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10498609336595461633394987064154816950000046887",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23794494618699453357777406710002116940000191351",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23796939779306213750538234624328617050000278584",
+    "golpe": true,
+    "grupo": "empresa-laranja"
+  },
+  {
+    "linhaDigitavel": "34191191976194411211149306379063516820000436999",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23795410281890363830475049858279416920000221663",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23796621397449086207065487104310517150000051721",
+    "golpe": false,
+    "grupo": "legitimo-suspeito"
+  },
+  {
+    "linhaDigitavel": "34199322353151365042916780890923117210000536162",
+    "golpe": true,
+    "grupo": "cobranca-indevida"
+  },
+  {
+    "linhaDigitavel": "10497995522749650688550005898049316910000077881",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "23794852264729819850930809191932417090000131620",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00190797971277997583356022874798816880000098671",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03399119502783432842253402486673616980000284524",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23796096191505198842431187347609416990000118697",
+    "golpe": true,
+    "grupo": "cobranca-indevida"
+  },
+  {
+    "linhaDigitavel": "34196096847507904334765262022752416920000451431",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23791384377778027573917412158325916960000218847",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23797610712827789597682613280377117040000169705",
+    "golpe": true,
+    "grupo": "empresa-laranja"
+  },
+  {
+    "linhaDigitavel": "03396697155358398086662175659382917060000140576",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03390606830568177488098375699364117100000099884",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03392602260020502892148878708733717070000139436",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03395204058413033976924389246034116800000307685",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03394405701115233024492114418509316910000248398",
+    "golpe": false,
+    "grupo": "legitimo-suspeito"
+  },
+  {
+    "linhaDigitavel": "00191181659848145292234351953228617200000173725",
+    "golpe": false,
+    "grupo": "legitimo-suspeito"
+  },
+  {
+    "linhaDigitavel": "10496075408215704710956566163699916880000121939",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10495079067082028978665197798559916930000171373",
+    "golpe": false,
+    "grupo": "legitimo-suspeito"
+  },
+  {
+    "linhaDigitavel": "23794847812497869869427544183661817130000173331",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03399480440200386455630510217034417030001085372",
+    "golpe": false,
+    "grupo": "legitimo-suspeito"
+  },
+  {
+    "linhaDigitavel": "00197200446130388737825281598810717130000129093",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "03390930312949205742626336597419316990000113597",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34194071622923611680122824662567317100000056771",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10494431854001155955278236654394916930000083720",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10494000116963712781750731613290117190000098834",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34199620002607771311841839076431916990000459762",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03394901955921233804612443070854616900000082594",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23796419357528612170442058516107117180000215860",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03397327783552588620220068388030116860000191639",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00191153281439404625547775632129516940000111709",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10493113259176574420581121583561816970000149495",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03393504647274480927729083271683216890000142197",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03399232298382283127314730021939116820000125907",
+    "golpe": true,
+    "grupo": "cobranca-indevida"
+  },
+  {
+    "linhaDigitavel": "03396934181894668218644378851545117080000304504",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34193816567156404928734824385636316800000101773",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00190782781753172966775600766622116790000068903",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10490490572967286883296942747609616990001354700",
+    "golpe": false,
+    "grupo": "legitimo-suspeito"
+  },
+  {
+    "linhaDigitavel": "00195780461233245790719387241417116850000211181",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "10498896680565738644692642140021816960000158034",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34192669642320561881414479069321417030000092505",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03393042717462185983910119713427117110000098992",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03397587819295718613011974427608316850000106376",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00198382590881399121666016829310516840000441258",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34190859190632285972637259261271117140000069419",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00195056272161241013048584862519316960000090220",
+    "golpe": true,
+    "grupo": "cobranca-indevida"
+  },
+  {
+    "linhaDigitavel": "10492857437407924761072677078429116950000171154",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "34193766157483580365634459255286116950000469898",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03393420321235917039133053072824217100000109423",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10497375292838478424649184440052117210000095905",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "00190154117932561298897771186521917030000222612",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10490921722446366702204343769420917080000223537",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23796385439727286932800881652895716800000239615",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03393853790136159703091488921445817090000240390",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "10496259893725306670003988010462116990000085431",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34194593610719227966473168598750116920000177005",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10496911630644767506436507016446516950000119547",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03392347917174258229070148367512316820000137633",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00193526574307075753951376301548517120000120545",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00195691773157625928216533451619116810000136812",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "00196428264780887544868987238059717080000083801",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "34192770292476763920674220767052116890000180059",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23792169851415205601759000407102116820000136037",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23797382855179447592451690961704116850000269497",
+    "golpe": true,
+    "grupo": "empresa-laranja"
+  },
+  {
+    "linhaDigitavel": "00190962709275732428748502345290716910000110896",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10491221850087537336714209782326117150000139556",
+    "golpe": true,
+    "grupo": "cobranca-indevida"
+  },
+  {
+    "linhaDigitavel": "10490707987969903997481702481821617190000101967",
+    "golpe": true,
+    "grupo": "cobranca-indevida"
+  },
+  {
+    "linhaDigitavel": "34199366406298414589610009874362217170000090295",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03392324986101458100595117509380716930000097438",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34195997032226047876715732888431117070000110647",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10497066072885732608771411853782216830000126691",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10494985369877147179829581250171317150000478711",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34193011006022897279404854905629116830000152751",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "03392411687916000879755240452668617010000077533",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23790194888955970815470276898338917150000140873",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10491254109819710241559417181373116890000215061",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34196515614123210024271471197682917190000096608",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00197946506266499999233816223425616940000061162",
+    "golpe": false,
+    "grupo": "legitimo-suspeito"
+  },
+  {
+    "linhaDigitavel": "34195638653093830662531426982950617050000104724",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10494283686107314629424825961162416800000101307",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00194387462068439672286071769920117060000066872",
+    "golpe": true,
+    "grupo": "beneficiario-trocado"
+  },
+  {
+    "linhaDigitavel": "23792148083153893490741169091935116840000233997",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10499922983974841499077847293584116940000415349",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23799025196050634339555939619171116960000125046",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10497449134394723715200171801178516860000092105",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10498403802545063790298930392745116840000117464",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34197644481033965158969241404230216930000110121",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "23794440580037980566653745169085216970000219577",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "10491778821081480720109769106130116910000103247",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "00196659009180457923227213904256317060000065914",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "03395790968836937104797656087893616790000303672",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  },
+  {
+    "linhaDigitavel": "34191162279817061067388091392030117010000089760",
+    "golpe": false,
+    "grupo": "legitimo-normal"
+  }
+]
