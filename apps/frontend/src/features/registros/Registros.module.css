@@ -1,0 +1,440 @@
+.lista {
+  scroll-margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fraco {
+  color: var(--tinta-3);
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 16px;
+}
+
+.titulo {
+  flex: 1 1 280px;
+}
+
+.titulo h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.titulo h1 + span {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.titulo h2 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.titulo span {
+  color: var(--tinta-3);
+}
+
+.busca {
+  flex: 0 1 400px;
+  display: flex;
+  gap: 8px;
+}
+
+.campoDeBusca {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.campoDeBusca svg {
+  position: absolute;
+  left: 12px;
+  top: 13px;
+  color: var(--tinta-3);
+}
+
+.campoDeBusca input {
+  padding-left: 40px;
+  border-color: var(--linha-forte);
+}
+
+.filtrar {
+  flex: none;
+  position: relative;
+}
+
+.quantos {
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--tinta);
+  color: var(--superficie);
+  font-size: 13px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+}
+
+.painel {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  z-index: 4;
+  width: min(480px, 88vw);
+  padding: 18px;
+  border: 1px solid var(--linha-media);
+  border-radius: var(--raio-cartao);
+  background: var(--superficie);
+  box-shadow: var(--sombra-menu);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.grupo b {
+  font-weight: 600;
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.opcao {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #cfcfcf;
+  border-radius: 18px;
+  background: var(--superficie);
+  font-size: 14px;
+}
+
+.opcao:hover {
+  background: var(--cinza-2);
+}
+
+.opcao[aria-pressed='true'] {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--superficie);
+}
+
+.datas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fim {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fim > :first-child {
+  padding-left: 0;
+}
+
+.marcas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.marca {
+  min-height: 36px;
+  padding: 0 10px 0 14px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--cinza-3);
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.marca:hover {
+  background: var(--linha-media);
+}
+
+.vazio {
+  padding: 28px 20px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+  background: var(--superficie);
+  color: var(--tinta-3);
+}
+
+.mes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mes > h2 {
+  padding: 6px 21px 0;
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mes > h2 span {
+  font-weight: 400;
+  color: var(--tinta-3);
+}
+
+.item + .item {
+  border-top: 1px solid var(--linha-suave);
+}
+
+.linha {
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 20px;
+  border: 0;
+  background: none;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+button.linha:hover {
+  background: #f7f7f7;
+}
+
+.quando {
+  flex: 0 0 100px;
+  white-space: nowrap;
+}
+
+.quando .fraco {
+  font-size: 14px;
+}
+
+.texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.texto > b {
+  display: block;
+  font-weight: 600;
+}
+
+.detalhe {
+  display: block;
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+
+.forte {
+  display: block;
+  font-size: 14px;
+}
+
+.etiqueta {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--tom-fundo);
+  color: var(--tom);
+}
+
+.quem {
+  flex: 0 0 104px;
+}
+
+.achou {
+  flex: 0 0 230px;
+}
+
+.resultado {
+  flex: 0 0 150px;
+}
+
+.valor {
+  flex: 0 0 100px;
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.seta {
+  flex: none;
+  width: 20px;
+  color: var(--tinta-3);
+}
+
+[aria-expanded='true'] .seta {
+  transform: rotate(180deg);
+}
+
+.texto > .soEstreito,
+.soEstreito {
+  display: none;
+}
+
+.seloEData {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+
+.aberto {
+  padding: 16px 20px;
+  border-top: 1px solid var(--linha-suave);
+  background: var(--superficie-2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.boletos {
+  max-height: 320px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.boletos button {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 0;
+  background: none;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.boletos button + button {
+  border-top: 1px solid #f0f0f0;
+}
+
+.boletos button:hover {
+  background: #f7f7f7;
+}
+
+.boletos span {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.boletos b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.boletos svg {
+  color: #8a8a8a;
+}
+
+.paginacao {
+  padding-left: 21px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.numeros,
+.soLargo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.numeros button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--raio);
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.numeros button:hover:not(:disabled) {
+  background: var(--cinza-3);
+}
+
+.numeros button:disabled {
+  color: #6a6a6a;
+}
+
+.numeros button[aria-current] {
+  background: var(--tinta);
+  color: var(--superficie);
+}
+
+.intervalo {
+  min-width: 28px;
+  text-align: center;
+  color: var(--tinta-3);
+}
+
+/* Sem espaço para tudo em colunas, os dados descem para baixo do título. */
+@container pagina (max-width: 800px) {
+  .quem,
+  .achou,
+  .resultado,
+  .quando,
+  .soLargo,
+  .soEmColunas {
+    display: none;
+  }
+
+  .linha .soEstreito {
+    display: block;
+  }
+
+  .linha .seloEData {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+  }
+
+  .valor {
+    flex-basis: auto;
+  }
+
+  .busca {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 959.98px) {
+  .titulo h1 {
+    font-size: 24px;
+  }
+}
