@@ -122,6 +122,13 @@
   gap: 8px;
 }
 
+/* Dividem a largura do cartão; sem espaço, um fica embaixo do outro. */
+.lado button {
+  flex: 1 1 200px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
 .mudar {
   border-color: var(--tinta);
 }

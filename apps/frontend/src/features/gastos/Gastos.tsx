@@ -96,9 +96,11 @@ function Limite({ resumo: { limite }, mudando, mudar }: { resumo: ResumoDeGastos
       </dl>
       {limite.pausado && <p className={css.pausa}>Compras pausadas. Boletos com dúvida ficam em Confirmar antes.</p>}
       {!mudando && (
-        <div className={css.acoes}>
-          <Botao onClick={mudar}>Mudar limite</Botao>
-          <Botao tipo="link" disabled={pausar.isPending} onClick={() => pausar.mutate(!limite.pausado)}>{limite.pausado ? 'Permitir compras de novo' : 'Pausar compras'}</Botao>
+        <div className={`${css.acoes} ${css.lado}`}>
+          <Botao icone="lapis" onClick={mudar}>Mudar limite</Botao>
+          <Botao icone={limite.pausado ? 'continuar' : 'pausar'} disabled={pausar.isPending} onClick={() => pausar.mutate(!limite.pausado)}>
+            {limite.pausado ? 'Permitir compras de novo' : 'Pausar compras'}
+          </Botao>
         </div>
       )}
     </Cartao>

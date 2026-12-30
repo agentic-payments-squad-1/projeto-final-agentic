@@ -31,6 +31,9 @@ const DESENHOS = {
   esquerda: 'M19 12H5M11 6l-6 6 6 6',
   sair: 'M10 4H5v16h5M9 12h11M16 8l4 4-4 4',
   acima: 'M12 19V5M6 11l6-6 6 6',
+  lapis: 'M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19zM14 6.5l3.5 3.5',
+  pausar: 'M8.5 5v14M15.5 5v14',
+  continuar: 'M8 5l11 7-11 7z',
 } as const;
 
 export type NomeDoIcone = keyof typeof DESENHOS;
