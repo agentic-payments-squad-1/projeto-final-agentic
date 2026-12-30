@@ -46,7 +46,8 @@
   font-size: 14px;
 }
 
-.fechar:hover {
+/* Vence o fundo claro do hover padrão do BotaoDeIcone. */
+.aviso .fechar:hover {
   background: rgb(255 255 255 / 15%);
 }
 
