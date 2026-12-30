@@ -1,3 +1,5 @@
+import type { Comparison, TriageDecision, VerificationInfo } from '../triage/types';
+
 export type Classification = 'Pode pagar' | 'Confirmar antes' | 'Não pagar';
 
 export interface AnalyzeBoletoInput {
@@ -51,11 +53,12 @@ export interface AnalyzeBoletoResponse {
   parsed: ParsedLinhaDigitavel;
   cnpjQueRecebe: string | null;
   paid: PaidBoletoInfo;
-  /**
-   * Preenchido apenas quando a fundação determinística já consegue classificar
-   * como "Não pagar" (linha inválida ou boleto já pago). A triagem completa
-   * (RN01-RN03, RF07/RF11/RF12/RF14) fica para a issue #15.
-   */
-  classification: Classification | null;
+  /** Decisão final da triagem (REQUISITOS §6), mantida por compatibilidade. */
+  classification: Classification;
+  /** Códigos determinísticos de conferência (linha inválida, boleto já pago). */
   reasons: string[];
+  decisao: TriageDecision;
+  motivo: string;
+  comparacao: Comparison;
+  verificacaoPaga: VerificationInfo;
 }

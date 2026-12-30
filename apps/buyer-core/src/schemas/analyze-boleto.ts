@@ -42,7 +42,7 @@ export const AnalyzeBoletoRequestSchema = z
       .trim()
       .regex(/^\d{3}$/, 'bancoCodigo deve ter 3 dígitos')
       .optional(),
-    valorCentavos: z.number().int().nonnegative().optional(),
+    valorCentavos: z.number().int().positive().safe().optional(),
     vencimento: isoDateSchema.optional(),
   })
   .strict();

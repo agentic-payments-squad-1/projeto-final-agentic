@@ -69,7 +69,9 @@ describe('HTTP Buyer Core - convivência com PR #36', () => {
       });
     expect(analyze.status).toBe(200);
     expect(analyze.body.boleto.linhaDigitavel).toBe(seedLines.ALPHA_OPEN_LINE_1);
-    expect(analyze.body.classification).toBeNull();
+    expect(analyze.body.classification).toBe('Confirmar antes');
+    expect(analyze.body.decisao).toBe('Confirmar antes');
+    expect(analyze.body.verificacaoPaga.necessaria).toBe(true);
   });
 
   it('exige tenant do middleware do #36 (x-company-id) e não aceita tenant no corpo', async () => {
