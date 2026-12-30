@@ -2,6 +2,7 @@ import type { NextFunction, Request, Response } from 'express';
 
 export interface TenantContext {
   companyId: string;
+  actorId?: string;
 }
 
 /**
@@ -24,7 +25,11 @@ export function createTenantMiddleware(resolver: TenantResolver) {
         return;
       }
 
-      res.locals.tenant = { companyId } satisfies TenantContext;
+      const actorId = tenant?.actorId?.trim();
+      res.locals.tenant = {
+        companyId,
+        ...(actorId ? { actorId } : {}),
+      } satisfies TenantContext;
       next();
     } catch (error) {
       next(error);
@@ -45,4 +50,8 @@ export function createHeaderTenantResolver(headerName = 'x-company-id'): TenantR
     }
     return { companyId: raw.trim() };
   };
+}
+
+export function getTenant(res: Response): TenantContext {
+  return res.locals.tenant as TenantContext;
 }
