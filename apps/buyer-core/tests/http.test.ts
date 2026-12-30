@@ -32,6 +32,7 @@ const createSignedViaHttp = async (app: ReturnType<typeof buildTestApp>) => {
   const created = await request(app)
     .post('/v1/mandates')
     .set('x-company-id', HEADER_A)
+    .set('x-actor-role', 'ADMIN')
     .send({
       maxPerQueryCentavos: 1500,
       monthlyCapCentavos: 50000,
@@ -42,6 +43,7 @@ const createSignedViaHttp = async (app: ReturnType<typeof buildTestApp>) => {
   const signed = await request(app)
     .post(`/v1/mandates/${created.body.id}/sign`)
     .set('x-company-id', HEADER_A)
+    .set('x-actor-role', 'ADMIN')
     .send({});
   expect(signed.status).toBe(200);
   return signed.body as { id: string; signedMandate: { digest: string } };
@@ -123,6 +125,7 @@ describe('HTTP /v1/mandates', () => {
     const created = await request(app)
       .post('/v1/mandates')
       .set('x-company-id', HEADER_A)
+      .set('x-actor-role', 'ADMIN')
       .send({ allowedProviders: [PROVIDER], validUntil: VALID_UNTIL });
     expect(created.status).toBe(201);
     expect(created.body).toMatchObject({
@@ -136,6 +139,7 @@ describe('HTTP /v1/mandates', () => {
     const signed = await request(app)
       .post(`/v1/mandates/${created.body.id}/sign`)
       .set('x-company-id', HEADER_A)
+      .set('x-actor-role', 'ADMIN')
       .send({});
     expect(signed.status).toBe(200);
     expect(signed.body.status).toBe('ACTIVE');
@@ -163,6 +167,7 @@ describe('HTTP /v1/mandates', () => {
     const revoke = await request(app)
       .post(`/v1/mandates/${created.body.id}/revoke`)
       .set('x-company-id', HEADER_A)
+      .set('x-actor-role', 'ADMIN')
       .send({ reason: 'revogação imediata' });
     expect(revoke.status).toBe(200);
     expect(revoke.body.status).toBe('REVOKED');
@@ -197,6 +202,7 @@ describe('HTTP /v1/mandates', () => {
     const signAgain = await request(app)
       .post(`/v1/mandates/${created.body.id}/sign`)
       .set('x-company-id', HEADER_A)
+      .set('x-actor-role', 'ADMIN')
       .send({});
     expect(signAgain.status).toBe(409);
     expect(signAgain.body.error.code).toBe('MANDATE_REVOKED');
@@ -209,6 +215,7 @@ describe('HTTP /v1/mandates', () => {
     const invalid = await request(app)
       .post('/v1/mandates')
       .set('x-company-id', HEADER_A)
+      .set('x-actor-role', 'ADMIN')
       .send({ allowedProviders: [], validUntil: 'invalid' });
     expect(invalid.status).toBe(400);
     expect(invalid.body.error.code).toBe('VALIDATION_ERROR');
@@ -216,6 +223,7 @@ describe('HTTP /v1/mandates', () => {
     const created = await request(app)
       .post('/v1/mandates')
       .set('x-company-id', HEADER_A)
+      .set('x-actor-role', 'ADMIN')
       .send({ allowedProviders: [PROVIDER], validUntil: VALID_UNTIL });
     const usage = await request(app)
       .get(`/v1/mandates/${created.body.id}/ledger?month=2026-12`)
@@ -444,9 +452,24 @@ describe('HTTP /v1/ledger + auditoria', () => {
     expect(badJson.body).toEqual({ error: 'JSON_INVALIDO' });
   });
 
-  it('exige papel ADMIN para mutações de mandato', async () => {
+  it('exige papel ADMIN para mutações de mandato e usa ANALYST como padrão', async () => {
     const core = createTestCore(new FixedClock());
     const app = buildTestApp(core);
+
+    const missingRole = await request(app)
+      .post('/v1/mandates')
+      .set('x-company-id', HEADER_A)
+      .send({ allowedProviders: [PROVIDER], validUntil: VALID_UNTIL });
+    expect(missingRole.status).toBe(403);
+    expect(missingRole.body.error.code).toBe('ADMIN_REQUIRED');
+
+    const invalidRole = await request(app)
+      .post('/v1/mandates')
+      .set('x-company-id', HEADER_A)
+      .set('x-actor-role', 'ROOT')
+      .send({ allowedProviders: [PROVIDER], validUntil: VALID_UNTIL });
+    expect(invalidRole.status).toBe(403);
+    expect(invalidRole.body.error.code).toBe('ADMIN_REQUIRED');
 
     const denied = await request(app)
       .post('/v1/mandates')

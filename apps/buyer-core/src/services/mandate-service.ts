@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import {
   effectiveMandateStatus,
+  signedPayloadMatchesMandate,
   toMandateView,
   type Ap2MandatePayload,
   type Mandate,
@@ -152,6 +153,13 @@ export class MandateService {
         return toMandateView(mandate, now);
       }
 
+      const month = monthKey(now);
+      const ledgerBefore = await this.ledger.getUsage(
+        ctx.companyId,
+        month,
+        mandate.monthlyCapCentavos,
+      );
+
       const payload: Ap2MandatePayload = {
         typ: 'ap2.mandate',
         version: '1',
@@ -173,6 +181,13 @@ export class MandateService {
       const signature = await this.signer.sign(
         payload as unknown as Record<string, unknown>,
       );
+      const verification = await this.signer.verify(signature.jws);
+      if (!verification.valid || !signedPayloadMatchesMandate(verification.payload, mandate)) {
+        throw new ConflictError(
+          'MANDATE_SIGNATURE_INVALID',
+          'Assinatura AP2 do mandato não pôde ser verificada.',
+        );
+      }
       const signedMandate: SignedMandate = {
         format: 'ap2-mandate-jws',
         jws: signature.jws,
@@ -205,29 +220,44 @@ export class MandateService {
         throw error;
       }
 
-      await this.ledger.applyMonthlyCap(
-        ctx.companyId,
-        monthKey(now),
-        updated.monthlyCapCentavos,
-        now,
-      );
+      try {
+        await this.ledger.applyMonthlyCap(
+          ctx.companyId,
+          month,
+          updated.monthlyCapCentavos,
+          now,
+        );
 
-      await this.audit.append({
-        id: randomUUID(),
-        companyId: ctx.companyId,
-        type: 'MANDATE_SIGNED',
-        outcome: 'SIGNED',
-        actorId: this.actorOf(ctx),
-        createdAt: nowIso,
-        mandateId: updated.id,
-        mandateDigest: signedMandate.digest,
-        metadata: {
-          algorithm: signedMandate.algorithm,
-          kid: signedMandate.kid,
-          nonce: payload.nonce,
-          validUntil: payload.validUntil,
-        },
-      });
+        await this.audit.append({
+          id: randomUUID(),
+          companyId: ctx.companyId,
+          type: 'MANDATE_SIGNED',
+          outcome: 'SIGNED',
+          actorId: this.actorOf(ctx),
+          createdAt: nowIso,
+          mandateId: updated.id,
+          mandateDigest: signedMandate.digest,
+          metadata: {
+            algorithm: signedMandate.algorithm,
+            kid: signedMandate.kid,
+            nonce: payload.nonce,
+            validUntil: payload.validUntil,
+          },
+        });
+      } catch (error) {
+        if (ledgerBefore.updatedAt) {
+          await this.ledger
+            .applyMonthlyCap(
+              ctx.companyId,
+              month,
+              ledgerBefore.monthlyCapCentavos,
+              now,
+            )
+            .catch(() => undefined);
+        }
+        await this.rollbackSignedMandate(ctx, updated, nowIso);
+        throw error;
+      }
 
       return toMandateView(updated, now);
     }
@@ -371,6 +401,21 @@ export class MandateService {
 
   private actorOf(ctx: TenantContext): string {
     return ctx.actorId ?? 'local-user';
+  }
+
+  private async rollbackSignedMandate(
+    ctx: TenantContext,
+    signed: Mandate,
+    nowIso: string,
+  ): Promise<void> {
+    const { signedMandate: _signedMandate, signedAt: _signedAt, ...base } = signed;
+    const reverted: Mandate = {
+      ...base,
+      status: 'DRAFT',
+      updatedAt: nowIso,
+      version: signed.version + 1,
+    };
+    await this.mandates.save(reverted).catch(() => undefined);
   }
 
   private normalizeProviders(providers: string[]): string[] {

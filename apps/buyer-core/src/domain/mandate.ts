@@ -81,3 +81,48 @@ export const toMandateView = (mandate: Mandate, now: Date): MandateView => ({
   allowedProviders: [...mandate.allowedProviders],
   status: effectiveMandateStatus(mandate, now),
 });
+
+export const signedPayloadMatchesMandate = (
+  payload: unknown,
+  mandate: Pick<
+    Mandate,
+    | 'id'
+    | 'companyId'
+    | 'maxPerQueryCentavos'
+    | 'monthlyCapCentavos'
+    | 'allowedProviders'
+    | 'validUntil'
+  >,
+): boolean => {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return false;
+  }
+  const record = payload as Record<string, unknown>;
+  if (record.typ !== 'ap2.mandate' || record.version !== '1') {
+    return false;
+  }
+  if (record.mandateId !== mandate.id || record.companyId !== mandate.companyId) {
+    return false;
+  }
+  if (record.validUntil !== mandate.validUntil) {
+    return false;
+  }
+  const limits = record.limits as Record<string, unknown> | undefined;
+  if (
+    !limits ||
+    typeof limits !== 'object' ||
+    limits.maxPerQueryCentavos !== mandate.maxPerQueryCentavos ||
+    limits.monthlyCapCentavos !== mandate.monthlyCapCentavos
+  ) {
+    return false;
+  }
+  if (!Array.isArray(record.allowedProviders)) {
+    return false;
+  }
+  return (
+    record.allowedProviders.length === mandate.allowedProviders.length &&
+    record.allowedProviders.every(
+      (provider, index) => provider === mandate.allowedProviders[index],
+    )
+  );
+};

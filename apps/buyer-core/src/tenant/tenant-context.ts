@@ -55,12 +55,7 @@ export function createHeaderTenantResolver(headerName = 'x-company-id'): TenantR
     }
     const actorId = req.header('x-actor-id')?.trim();
     const rawRole = req.header('x-actor-role')?.trim().toUpperCase();
-    const role: UserRole | undefined =
-      rawRole === 'ADMIN' || rawRole === 'ANALYST'
-        ? rawRole
-        : rawRole
-          ? undefined
-          : 'ADMIN';
+    const role: UserRole = rawRole === 'ADMIN' ? 'ADMIN' : 'ANALYST';
     return {
       companyId: raw.trim(),
       ...(actorId ? { actorId } : {}),

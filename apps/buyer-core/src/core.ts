@@ -40,6 +40,7 @@ export const createBuyerCore = (input: CreateBuyerCoreInput): BuyerCore => {
       input.mandateRepository,
       input.ledgerRepository,
       input.auditRepository,
+      input.signer,
       clock,
     ),
     auditRepository: input.auditRepository,

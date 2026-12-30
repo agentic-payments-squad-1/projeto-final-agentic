@@ -263,30 +263,101 @@ describe('DynamoLedgerRepository (escritas condicionais / ConditionExpression)',
     });
   });
 
-  it('applyMonthlyCap atualiza o teto do bucket empresa+mês e ignora bucket ausente', async () => {
-    const client = new FakeDocumentClient(() => ({}));
+  it('applyMonthlyCap calcula o saldo no código e grava com condição de concorrência', async () => {
+    const bucketItem = {
+      pk: 'COMPANY#company-a',
+      sk: 'LEDGER#2026-12',
+      entityType: 'LEDGER',
+      companyId: 'company-a',
+      month: '2026-12',
+      monthlyCapCentavos: 50000,
+      reservedCentavos: 1000,
+      settledCentavos: 2000,
+      remainingCentavos: 47000,
+      updatedAt: NOW.toISOString(),
+    };
+    const client = new FakeDocumentClient(
+      () => ({ Item: bucketItem }),
+      () => ({}),
+    );
     const repo = new DynamoLedgerRepository(client, 'buyer-table');
-    await repo.applyMonthlyCap('company-a', '2026-12', 3000, NOW);
+    await repo.applyMonthlyCap('company-a', '2026-12', 30000, NOW);
 
-    expect(client.calls).toHaveLength(1);
-    expect(client.calls[0].name).toBe('UpdateCommand');
-    expect(client.calls[0].input.Key).toEqual({
+    expect(client.calls.map((call) => call.name)).toEqual(['GetCommand', 'UpdateCommand']);
+    expect(client.calls[0].input.ConsistentRead).toBe(true);
+    expect(client.calls[1].input.Key).toEqual({
       pk: 'COMPANY#company-a',
       sk: 'LEDGER#2026-12',
     });
-    expect(client.calls[0].input.ConditionExpression).toBe('attribute_exists(pk)');
-    expect(client.calls[0].input.UpdateExpression).toContain('monthlyCapCentavos = :cap');
-    expect(client.calls[0].input.UpdateExpression).toContain(
-      'remainingCentavos = :cap - reservedCentavos - settledCentavos',
+    expect(client.calls[1].input.UpdateExpression).toBe(
+      'SET monthlyCapCentavos = :cap, remainingCentavos = :remaining, updatedAt = :now',
     );
-
-    const missingClient = new FakeDocumentClient(() => {
-      throw conditionalCheckFailed();
+    expect(client.calls[1].input.ConditionExpression).toBe(
+      'attribute_exists(pk) AND reservedCentavos = :reserved AND settledCentavos = :settled',
+    );
+    expect(client.calls[1].input.ExpressionAttributeValues).toMatchObject({
+      ':cap': 30000,
+      ':remaining': 27000,
+      ':reserved': 1000,
+      ':settled': 2000,
     });
+
+    const missingClient = new FakeDocumentClient(() => ({ Item: undefined }));
     const missingRepo = new DynamoLedgerRepository(missingClient, 'buyer-table');
     await expect(
       missingRepo.applyMonthlyCap('company-a', '2026-12', 3000, NOW),
     ).resolves.toBeUndefined();
+    expect(missingClient.calls.map((call) => call.name)).toEqual(['GetCommand']);
+  });
+
+  it('applyMonthlyCap tenta novamente em conflito e falha após três tentativas', async () => {
+    const bucketItem = {
+      pk: 'COMPANY#company-a',
+      sk: 'LEDGER#2026-12',
+      entityType: 'LEDGER',
+      companyId: 'company-a',
+      month: '2026-12',
+      monthlyCapCentavos: 50000,
+      reservedCentavos: 1000,
+      settledCentavos: 2000,
+      remainingCentavos: 47000,
+      updatedAt: NOW.toISOString(),
+    };
+    const retryClient = new FakeDocumentClient(
+      () => ({ Item: bucketItem }),
+      () => {
+        throw conditionalCheckFailed();
+      },
+      () => ({ Item: bucketItem }),
+      () => ({}),
+    );
+    const retryRepo = new DynamoLedgerRepository(retryClient, 'buyer-table');
+    await expect(retryRepo.applyMonthlyCap('company-a', '2026-12', 30000, NOW)).resolves.toBeUndefined();
+    expect(retryClient.calls.map((call) => call.name)).toEqual([
+      'GetCommand',
+      'UpdateCommand',
+      'GetCommand',
+      'UpdateCommand',
+    ]);
+
+    const conflictClient = new FakeDocumentClient(
+      () => ({ Item: bucketItem }),
+      () => {
+        throw conditionalCheckFailed();
+      },
+      () => ({ Item: bucketItem }),
+      () => {
+        throw conditionalCheckFailed();
+      },
+      () => ({ Item: bucketItem }),
+      () => {
+        throw conditionalCheckFailed();
+      },
+    );
+    const conflictRepo = new DynamoLedgerRepository(conflictClient, 'buyer-table');
+    await expect(
+      conflictRepo.applyMonthlyCap('company-a', '2026-12', 30000, NOW),
+    ).rejects.toBeInstanceOf(ConflictError);
   });
 
   it('mapeia getUsage existente e sintetiza bucket vazio', async () => {

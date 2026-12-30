@@ -4,18 +4,19 @@ import { NotFoundError, ValidationError } from '../domain/errors';
 import {
   isMonthKey,
   monthKey,
+  sameReservationTerms,
   type MonthUsage,
   type ReleaseReason,
   type Reservation,
 } from '../domain/ledger';
-import type { Mandate } from '../domain/mandate';
-import { effectiveMandateStatus } from '../domain/mandate';
+import { effectiveMandateStatus, signedPayloadMatchesMandate, type Mandate } from '../domain/mandate';
 import { isPositiveCentavos } from '../domain/money';
 import type { AuditEvent } from '../domain/audit';
 import type { AuditRepository } from '../ports/audit-repository';
 import type { Clock } from '../ports/clock';
 import type { LedgerRepository, ReservationFilter } from '../ports/ledger-repository';
 import type { MandateRepository } from '../ports/mandate-repository';
+import type { MandateSigner } from '../ports/signer';
 import type { TenantContext } from '../tenant/tenant-context';
 
 export interface AuthorizeInput {
@@ -131,6 +132,7 @@ export class LedgerService {
     private readonly mandates: MandateRepository,
     private readonly ledger: LedgerRepository,
     private readonly audit: AuditRepository,
+    private readonly signer: MandateSigner,
     private readonly clock: Clock,
   ) {}
 
@@ -188,6 +190,33 @@ export class LedgerService {
 
   async reserve(ctx: TenantContext, input: ReserveInput): Promise<ReserveResult> {
     const now = this.clock.now();
+    const existing = await this.ledger.getReservation(
+      ctx.companyId,
+      input.taskId,
+      input.toolUseId,
+    );
+    if (existing) {
+      const existingMandate = await this.mandates.get(ctx.companyId, existing.mandateId);
+      if (!sameReservationTerms(existing, input)) {
+        const usage = await this.ledger.getUsage(
+          ctx.companyId,
+          existing.month,
+          existingMandate?.monthlyCapCentavos ?? 0,
+        );
+        const evaluation: Evaluation = {
+          allowed: false,
+          month: existing.month,
+          reason: 'IDEMPOTENCY_CONFLICT',
+          mandate: existingMandate,
+          usage,
+        };
+        return this.blockReserve(ctx, now, input, 'IDEMPOTENCY_CONFLICT', evaluation, existing);
+      }
+      if (existing.state === 'RESERVED' || existing.state === 'SETTLED') {
+        return this.idempotentReserve(ctx, now, existing, existingMandate);
+      }
+    }
+
     const evaluation = await this.evaluate(ctx, input, now);
     if (!evaluation.allowed || !evaluation.mandate || !evaluation.usage) {
       return this.blockReserve(
@@ -233,32 +262,15 @@ export class LedgerService {
     }
 
     const reservation = ledgerResult.reservation;
+    if (ledgerResult.outcome === 'idempotent') {
+      return this.idempotentReserve(ctx, now, reservation, mandate);
+    }
+
     const usage = await this.ledger.getUsage(
       ctx.companyId,
       evaluation.month,
       mandate.monthlyCapCentavos,
     );
-
-    if (ledgerResult.outcome === 'idempotent') {
-      await this.record(ctx, now, {
-        type: 'RESERVATION_IDEMPOTENT',
-        outcome: 'IDEMPOTENT',
-        mandateId: reservation.mandateId,
-        mandateDigest: mandate.signedMandate?.digest,
-        taskId: reservation.taskId,
-        toolUseId: reservation.toolUseId,
-        providerId: reservation.providerId,
-        amountCentavos: reservation.amountCentavos,
-        reservationId: reservation.id,
-        state: reservation.state,
-        metadata: {
-          month: reservation.month,
-          attempts: reservation.attempts,
-          remainingCentavos: usage.remainingCentavos,
-        },
-      });
-      return { status: 'idempotent', idempotent: true, reservation, usage };
-    }
 
     await this.record(ctx, now, {
       type: 'RESERVATION_CREATED',
@@ -487,6 +499,9 @@ export class LedgerService {
     if (mandate.status !== 'ACTIVE' || !mandate.signedMandate) {
       return { ...base, reason: 'MANDATE_NOT_SIGNED' };
     }
+    if (!(await this.hasValidMandateSignature(mandate))) {
+      return { ...base, reason: 'MANDATE_SIGNATURE_INVALID' };
+    }
     if (new Date(mandate.validUntil).getTime() <= now.getTime()) {
       return { ...base, reason: 'MANDATE_EXPIRED' };
     }
@@ -528,6 +543,54 @@ export class LedgerService {
       monthlyCapCentavos: mandate?.monthlyCapCentavos,
       maxPerQueryCentavos: mandate?.maxPerQueryCentavos,
     };
+  }
+
+  private async idempotentReserve(
+    ctx: TenantContext,
+    now: Date,
+    reservation: Reservation,
+    mandate?: Mandate,
+  ): Promise<ReserveResult> {
+    const resolvedMandate =
+      mandate && mandate.id === reservation.mandateId
+        ? mandate
+        : await this.mandates.get(ctx.companyId, reservation.mandateId);
+    const usage = await this.ledger.getUsage(
+      ctx.companyId,
+      reservation.month,
+      resolvedMandate?.monthlyCapCentavos ?? 0,
+    );
+    await this.record(ctx, now, {
+      type: 'RESERVATION_IDEMPOTENT',
+      outcome: 'IDEMPOTENT',
+      mandateId: reservation.mandateId,
+      mandateDigest: resolvedMandate?.signedMandate?.digest,
+      taskId: reservation.taskId,
+      toolUseId: reservation.toolUseId,
+      providerId: reservation.providerId,
+      amountCentavos: reservation.amountCentavos,
+      reservationId: reservation.id,
+      state: reservation.state,
+      metadata: {
+        month: reservation.month,
+        attempts: reservation.attempts,
+        remainingCentavos: usage.remainingCentavos,
+      },
+    });
+    return { status: 'idempotent', idempotent: true, reservation, usage };
+  }
+
+  private async hasValidMandateSignature(mandate: Mandate): Promise<boolean> {
+    const signed = mandate.signedMandate;
+    if (!signed || !signedPayloadMatchesMandate(signed.payload, mandate)) {
+      return false;
+    }
+    try {
+      const verification = await this.signer.verify(signed.jws);
+      return verification.valid && signedPayloadMatchesMandate(verification.payload, mandate);
+    } catch {
+      return false;
+    }
   }
 
   private async blockReserve(

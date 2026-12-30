@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { InMemoryAuditRepository } from '../src/adapters/in-memory/audit-repository';
+import { InMemoryLedgerRepository } from '../src/adapters/in-memory/ledger-repository';
+import { InMemoryMandateRepository } from '../src/adapters/in-memory/mandate-repository';
+import { createBuyerCore } from '../src/core';
 import { NotFoundError, ValidationError } from '../src/domain/errors';
 import {
   FixedClock,
@@ -9,6 +13,7 @@ import {
   VALID_UNTIL,
   createSignedMandate,
   createTestCore,
+  testSigner,
 } from './helpers';
 
 const inputFor = (mandateId: string, overrides: Record<string, unknown> = {}) => ({
@@ -221,6 +226,56 @@ describe('LedgerService.authorize', () => {
     const decision = await core.ledgerService.authorize(TENANT_A, inputFor('mand_unknown'));
     expect(decision).toMatchObject({ allowed: false, reason: 'MANDATE_NOT_FOUND' });
   });
+
+  it('bloqueia mandato com assinatura AP2 adulterada ou divergente', async () => {
+    const mandates = new InMemoryMandateRepository();
+    const core = createBuyerCore({
+      mandateRepository: mandates,
+      ledgerRepository: new InMemoryLedgerRepository(),
+      auditRepository: new InMemoryAuditRepository(),
+      signer: testSigner(),
+      clock: new FixedClock(),
+    });
+    const signed = await createSignedMandate(core);
+    const stored = await mandates.get(TENANT_A.companyId, signed.id);
+    if (!stored?.signedMandate) {
+      throw new Error('missing signed mandate');
+    }
+    await mandates.save({
+      ...stored,
+      version: stored.version + 1,
+      signedMandate: { ...stored.signedMandate, jws: 'tampered.jws.signature' },
+    });
+
+    const decision = await core.ledgerService.authorize(TENANT_A, inputFor(signed.id));
+    expect(decision).toMatchObject({ allowed: false, reason: 'MANDATE_SIGNATURE_INVALID' });
+    const reserve = await core.ledgerService.reserve(TENANT_A, inputFor(signed.id));
+    expect(reserve).toMatchObject({ status: 'blocked', reason: 'MANDATE_SIGNATURE_INVALID' });
+  });
+
+  it('bloqueia mandato cujos limites foram alterados fora da assinatura', async () => {
+    const mandates = new InMemoryMandateRepository();
+    const core = createBuyerCore({
+      mandateRepository: mandates,
+      ledgerRepository: new InMemoryLedgerRepository(),
+      auditRepository: new InMemoryAuditRepository(),
+      signer: testSigner(),
+      clock: new FixedClock(),
+    });
+    const signed = await createSignedMandate(core);
+    const stored = await mandates.get(TENANT_A.companyId, signed.id);
+    if (!stored) {
+      throw new Error('missing signed mandate');
+    }
+    await mandates.save({
+      ...stored,
+      version: stored.version + 1,
+      monthlyCapCentavos: stored.monthlyCapCentavos + 1000,
+    });
+
+    const decision = await core.ledgerService.authorize(TENANT_A, inputFor(signed.id));
+    expect(decision).toMatchObject({ allowed: false, reason: 'MANDATE_SIGNATURE_INVALID' });
+  });
 });
 
 describe('LedgerService.reserve / settle / release', () => {
@@ -357,6 +412,47 @@ describe('LedgerService.reserve / settle / release', () => {
     const usage = await core.ledgerService.getUsage(TENANT_A, mandate.id);
     expect(usage.reservedCentavos).toBe(1000);
     expect(usage.remainingCentavos).toBe(49000);
+  });
+
+  it('idempotência vence teto cheio, revogação e conflito de parâmetros', async () => {
+    const clock = new FixedClock();
+    const core = createTestCore(clock);
+    const mandate = await createSignedMandate(core, TENANT_A, {
+      maxPerQueryCentavos: 1000,
+      monthlyCapCentavos: 1000,
+    });
+    const input = inputFor(mandate.id, { amountCentavos: 1000 });
+
+    const first = await core.ledgerService.reserve(TENANT_A, input);
+    expect(first.status).toBe('reserved');
+
+    const replayFull = await core.ledgerService.reserve(TENANT_A, input);
+    expect(replayFull.status).toBe('idempotent');
+    if (replayFull.status === 'idempotent') {
+      expect(replayFull.usage.remainingCentavos).toBe(0);
+    }
+
+    await core.mandateService.revoke(TENANT_A, mandate.id, 'troca');
+    const replayRevoked = await core.ledgerService.reserve(TENANT_A, input);
+    expect(replayRevoked.status).toBe('idempotent');
+    if (replayRevoked.status === 'idempotent') {
+      expect(replayRevoked.reservation.mandateId).toBe(mandate.id);
+    }
+
+    const newTask = await core.ledgerService.reserve(
+      TENANT_A,
+      inputFor(mandate.id, { taskId: 'task-2', toolUseId: 'tool-2', amountCentavos: 1001 }),
+    );
+    expect(newTask).toMatchObject({ status: 'blocked', reason: 'MANDATE_REVOKED' });
+
+    const conflictReplay = await core.ledgerService.reserve(
+      TENANT_A,
+      inputFor(mandate.id, { amountCentavos: 900 }),
+    );
+    expect(conflictReplay).toMatchObject({
+      status: 'blocked',
+      reason: 'IDEMPOTENCY_CONFLICT',
+    });
   });
 
   it('libera reserva (timeout/cancel), restaura o saldo e permite nova tentativa', async () => {

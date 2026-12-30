@@ -3,6 +3,7 @@ export type BlockReason =
   | 'MANDATE_REVOKED'
   | 'MANDATE_NOT_SIGNED'
   | 'MANDATE_EXPIRED'
+  | 'MANDATE_SIGNATURE_INVALID'
   | 'PROVIDER_NOT_ALLOWED'
   | 'INVALID_AMOUNT'
   | 'OVER_PER_QUERY_CAP'
@@ -17,6 +18,7 @@ export const BLOCK_MESSAGES: Record<BlockReason, string> = {
   MANDATE_REVOKED: 'Mandato revogado; novas autorizações estão bloqueadas.',
   MANDATE_NOT_SIGNED: 'Mandato ainda não assinado como mandato AP2.',
   MANDATE_EXPIRED: 'Mandato expirado.',
+  MANDATE_SIGNATURE_INVALID: 'Assinatura AP2 do mandato inválida.',
   PROVIDER_NOT_ALLOWED: 'Fornecedor não permitido pelo mandato.',
   INVALID_AMOUNT: 'Valor da consulta deve ser um inteiro positivo em centavos.',
   OVER_PER_QUERY_CAP: 'Valor acima do teto por consulta do mandato.',

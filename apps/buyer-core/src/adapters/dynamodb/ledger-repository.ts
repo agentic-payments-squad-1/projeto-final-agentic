@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { GetCommand, QueryCommand, TransactWriteCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
+import { ConflictError } from '../../domain/errors';
 import {
   CLOSED_MANDATE_TTL_MS,
   emptyMonthUsage,
@@ -352,30 +353,55 @@ export class DynamoLedgerRepository implements LedgerRepository {
     monthlyCapCentavos: number,
     now: Date,
   ): Promise<void> {
-    try {
-      await this.client.send(
-        new UpdateCommand({
+    const key = { pk: companyPk(companyId), sk: ledgerSk(month) };
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const result = (await this.client.send(
+        new GetCommand({
           TableName: this.tableName,
-          Key: {
-            pk: companyPk(companyId),
-            sk: ledgerSk(month),
-          },
-          UpdateExpression:
-            'SET monthlyCapCentavos = :cap, ' +
-            'remainingCentavos = :cap - reservedCentavos - settledCentavos, updatedAt = :now',
-          ConditionExpression: 'attribute_exists(pk)',
-          ExpressionAttributeValues: {
-            ':cap': monthlyCapCentavos,
-            ':now': now.toISOString(),
-          },
+          Key: key,
+          ConsistentRead: true,
         }),
-      );
-    } catch (error) {
-      if (isConditionalCheckFailed(error)) {
+      )) as { Item?: Record<string, unknown> };
+      if (!result.Item) {
         return;
       }
-      throw error;
+
+      const bucket = bucketFromItem(result.Item);
+      const remainingCentavos = Math.max(
+        0,
+        monthlyCapCentavos - bucket.reservedCentavos - bucket.settledCentavos,
+      );
+
+      try {
+        await this.client.send(
+          new UpdateCommand({
+            TableName: this.tableName,
+            Key: key,
+            UpdateExpression:
+              'SET monthlyCapCentavos = :cap, remainingCentavos = :remaining, updatedAt = :now',
+            ConditionExpression:
+              'attribute_exists(pk) AND reservedCentavos = :reserved AND settledCentavos = :settled',
+            ExpressionAttributeValues: {
+              ':cap': monthlyCapCentavos,
+              ':remaining': remainingCentavos,
+              ':now': now.toISOString(),
+              ':reserved': bucket.reservedCentavos,
+              ':settled': bucket.settledCentavos,
+            },
+          }),
+        );
+        return;
+      } catch (error) {
+        if (!isConditionalCheckFailed(error)) {
+          throw error;
+        }
+        continue;
+      }
     }
+    throw new ConflictError(
+      'LEDGER_VERSION_CONFLICT',
+      'Ledger foi alterado concorrentemente; tente novamente.',
+    );
   }
 
   private async reconcileSettle(

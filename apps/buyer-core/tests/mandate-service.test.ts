@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { InMemoryAuditRepository } from '../src/adapters/in-memory/audit-repository';
+import { InMemoryLedgerRepository } from '../src/adapters/in-memory/ledger-repository';
+import { InMemoryMandateRepository } from '../src/adapters/in-memory/mandate-repository';
+import { createBuyerCore } from '../src/core';
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '../src/domain/errors';
+import type { LedgerRepository } from '../src/ports/ledger-repository';
+import type { MandateSigner } from '../src/ports/signer';
 import { DEFAULT_MAX_PER_QUERY_CENTAVOS, DEFAULT_MONTHLY_CAP_CENTAVOS } from '../src/domain/money';
 import {
   FixedClock,
@@ -424,5 +430,74 @@ describe('MandateService', () => {
     );
     expect(await core.mandateService.list(TENANT_B)).toEqual([]);
     expect(await core.mandateService.list(TENANT_A)).toHaveLength(1);
+  });
+
+  it('não persiste mandato ACTIVE se a assinatura AP2 não for verificável', async () => {
+    const mandates = new InMemoryMandateRepository();
+    const signer: MandateSigner = {
+      algorithm: 'HS256',
+      kid: 'broken-kid',
+      sign: async (payload) => testSigner().sign(payload),
+      verify: async () => ({ valid: false, reason: 'INVALID_SIGNATURE' }),
+    };
+    const core = createBuyerCore({
+      mandateRepository: mandates,
+      ledgerRepository: new InMemoryLedgerRepository(),
+      auditRepository: new InMemoryAuditRepository(),
+      signer,
+      clock: new FixedClock(),
+    });
+    const draft = await core.mandateService.create(TENANT_A, {
+      allowedProviders: [PROVIDER],
+      validUntil: VALID_UNTIL,
+    });
+
+    await expect(core.mandateService.sign(TENANT_A, draft.id)).rejects.toMatchObject({
+      code: 'MANDATE_SIGNATURE_INVALID',
+    });
+    const stored = await mandates.get(TENANT_A.companyId, draft.id);
+    expect(stored?.status).toBe('DRAFT');
+    expect(stored?.signedMandate).toBeUndefined();
+    expect(
+      await core.auditRepository.list(TENANT_A.companyId, { type: 'MANDATE_SIGNED' }),
+    ).toHaveLength(0);
+  });
+
+  it('volta o mandato para DRAFT se a sincronização do teto mensal falhar', async () => {
+    const mandates = new InMemoryMandateRepository();
+    const ledgerBase = new InMemoryLedgerRepository();
+    const ledger: LedgerRepository = {
+      reserve: (input) => ledgerBase.reserve(input),
+      settle: (input) => ledgerBase.settle(input),
+      release: (input) => ledgerBase.release(input),
+      getReservation: (companyId, taskId, toolUseId) =>
+        ledgerBase.getReservation(companyId, taskId, toolUseId),
+      listReservations: (companyId, filter) => ledgerBase.listReservations(companyId, filter),
+      getUsage: (companyId, month, cap) => ledgerBase.getUsage(companyId, month, cap),
+      applyMonthlyCap: async () => {
+        throw new ConflictError('LEDGER_VERSION_CONFLICT', 'conflito');
+      },
+    };
+    const core = createBuyerCore({
+      mandateRepository: mandates,
+      ledgerRepository: ledger,
+      auditRepository: new InMemoryAuditRepository(),
+      signer: testSigner(),
+      clock: new FixedClock(),
+    });
+    const draft = await core.mandateService.create(TENANT_A, {
+      allowedProviders: [PROVIDER],
+      validUntil: VALID_UNTIL,
+    });
+
+    await expect(core.mandateService.sign(TENANT_A, draft.id)).rejects.toMatchObject({
+      code: 'LEDGER_VERSION_CONFLICT',
+    });
+    const stored = await mandates.get(TENANT_A.companyId, draft.id);
+    expect(stored?.status).toBe('DRAFT');
+    expect(stored?.signedMandate).toBeUndefined();
+    expect(
+      await core.auditRepository.list(TENANT_A.companyId, { type: 'MANDATE_SIGNED' }),
+    ).toHaveLength(0);
   });
 });

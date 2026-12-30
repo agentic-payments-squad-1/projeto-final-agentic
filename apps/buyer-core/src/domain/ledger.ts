@@ -101,6 +101,14 @@ export const parseValidUntil = (value: string): Date | undefined => {
   return parsed;
 };
 
+export const sameReservationTerms = (
+  reservation: Reservation,
+  input: { mandateId: string; providerId: string; amountCentavos: Centavos },
+): boolean =>
+  reservation.mandateId === input.mandateId &&
+  reservation.providerId === input.providerId &&
+  reservation.amountCentavos === input.amountCentavos;
+
 export const toMonthUsage = (bucket: LedgerBucket): MonthUsage => ({
   companyId: bucket.companyId,
   month: bucket.month,
