@@ -1,8 +1,10 @@
+/* Filha direta da tela: dentro do resumo, ela sumiria junto com ele ao rolar. */
 .decisao {
   position: sticky;
   top: -28px;
   z-index: 2;
-  margin-top: -1px;
+  /* Desfaz o espaço de 16px da tela e encosta no resumo. */
+  margin-top: -17px;
   padding: 16px 24px;
   border: 1px solid var(--linha);
   border-radius: 0 0 var(--raio-cartao) var(--raio-cartao);

@@ -55,13 +55,11 @@ export function BoletoAberto() {
       )}
       {boleto && !boleto.andamento && (
         <>
-          <div>
-            <div className={`${css.resumo} ${boleto.decisao ? '' : css.comDecisao}`}>
-              {boleto.decisao ? <JaDecidido boleto={boleto} decisao={boleto.decisao} /> : <Recomendacao boleto={boleto} />}
-              <Dados boleto={boleto} />
-            </div>
-            {!boleto.decisao && <SuaDecisao boleto={boleto} />}
+          <div className={`${css.resumo} ${boleto.decisao ? '' : css.comDecisao}`}>
+            {boleto.decisao ? <JaDecidido boleto={boleto} decisao={boleto.decisao} /> : <Recomendacao boleto={boleto} />}
+            <Dados boleto={boleto} />
           </div>
+          {!boleto.decisao && <SuaDecisao boleto={boleto} />}
           <PapelDoBoleto boleto={boleto} />
           <Verificacoes boleto={boleto} verComprovante={setComprovante} />
         </>
