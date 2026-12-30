@@ -192,14 +192,6 @@
   align-self: center;
 }
 
-.rodape {
-  padding-top: 16px;
-  border-top: 1px solid var(--linha-suave);
-  font-size: 14px;
-  color: var(--tinta-3);
-  text-align: center;
-}
-
 @keyframes acompanhar {
   0%, 28% { transform: translate(16.5px, -16.5px); }
   34%, 61% { transform: translate(22px, 0); }

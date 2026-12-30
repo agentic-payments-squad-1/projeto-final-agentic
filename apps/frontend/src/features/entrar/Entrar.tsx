@@ -127,7 +127,6 @@ export function Entrar() {
       <main className={css.lado}>
         <div className={css.caixa}>
           {formulario}
-          <p className={css.rodape}>Isto é um protótipo. Não use uma senha de verdade.</p>
         </div>
       </main>
     </div>
