@@ -25,3 +25,24 @@ rules:
       - metavariable-regex:
           metavariable: $VAR
           regex: (?i).*(private_?key|mnemonic|seed_?phrase)$
+
+  - id: carteira-chave-em-variavel
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Chave privada guardada em variável ou objeto. Leia do Secrets Manager e troque a chave exposta.
+    metadata:
+      category: security
+      cwe: 'CWE-798: Use of Hard-coded Credentials'
+    patterns:
+      - pattern-either:
+          - pattern: $NOME = "$VALOR"
+          - pattern: $NOME = "$VALOR" as $TIPO
+          - pattern: $OBJ.$NOME = "$VALOR"
+          - pattern: "{..., $NOME: \"$VALOR\", ...}"
+      - metavariable-regex:
+          metavariable: $NOME
+          regex: (?i).*(private_?key|chave_?privada)$
+      # Exige também o formato da chave: 64 caracteres hexadecimais.
+      - metavariable-regex:
+          metavariable: $VALOR
+          regex: ^(0x)?[0-9a-fA-F]{64}$

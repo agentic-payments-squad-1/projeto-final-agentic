@@ -13,3 +13,18 @@ lerSegredo(process.env.BUYER_PRIVATE_KEY);
 
 // ok: carteira-chave-em-variavel-de-ambiente
 lerSegredo(process.env.BUYER_PRIVATE_KEY_SECRET_NAME);
+
+// ruleid: carteira-chave-em-variavel
+const BUYER_PRIVATE_KEY = "0x0000000000000000000000000000000000000000000000000000000000000001";
+
+// ruleid: carteira-chave-em-variavel
+const chavePrivada = "0x0000000000000000000000000000000000000000000000000000000000000001" as `0x${string}`;
+
+// ruleid: carteira-chave-em-variavel
+const config = { rede: "base-sepolia", privateKey: "0x0000000000000000000000000000000000000000000000000000000000000001" };
+
+// ok: carteira-chave-em-variavel
+const txHash = "0x0000000000000000000000000000000000000000000000000000000000000001";
+
+// ok: carteira-chave-em-variavel
+const privateKey = lerSegredo("confere/buyer");
