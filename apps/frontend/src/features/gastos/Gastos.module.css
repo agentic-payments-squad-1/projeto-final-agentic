@@ -85,9 +85,12 @@
   white-space: nowrap;
 }
 
+/* Ocupa a altura do cartão ao lado, para os botões ficarem no rodapé. */
 .limite {
+  flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 6px;
 }
 
