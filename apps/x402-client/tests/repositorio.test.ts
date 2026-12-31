@@ -59,6 +59,7 @@ const registro = (mudancas: Partial<AutorizacaoAssinada> = {}): AutorizacaoAssin
     validBefore: '2',
     nonce: `0x${'ab'.repeat(32)}`,
   },
+  cobranca: '{}',
   assinatura: '0x1234',
   assinadaEm: '2026-12-31T15:00:00.000Z',
   estado: 'AWAITING_PAYMENT',

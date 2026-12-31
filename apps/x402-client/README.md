@@ -59,4 +59,22 @@ Cada oferta do manifesto inclui `precoReferenciaCentavos`, usado pelo Buyer para
 
 As autorizações ficam na tabela do Buyer (`src/repositorio-dynamo.ts`), com `pk` = `COMPANY#<empresa>` e `sk` = `PAYMENT#<taskId>#<toolUseId>`. Quem grava precisa só de `dynamodb:GetItem` e `dynamodb:PutItem`. A versão em memória é para testes.
 
-Ainda falta o cliente HTTP do seller (`ClienteDoVendedor`), que depende do formato do `402`.
+## Contrato com o seller (proposta)
+
+`src/compra.ts` faz a compra inteira e `src/cliente-seller.ts` conversa com o seller pelo [x402 v2](https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/http.md). **Falta o seller implementar esta parte:**
+
+1. Cada oferta do manifesto traz `precoReferenciaCentavos` (inteiro, em centavos).
+2. O pedido é `POST /v1/risk-dossier` com `cnpj` (sem pontuação), `ofertaId` (o `offerId` do manifesto) e `idempotencyKey`.
+
+| Situação | Resposta do seller |
+| --- | --- |
+| Sem pagamento | `402` com `PAYMENT-REQUIRED`. O `accepts` traz a oferta pedida, com valor e `payTo` do manifesto e `maxTimeoutSeconds` de até 600 |
+| Com `PAYMENT-SIGNATURE` válido | `200` com `cnpj`, `riskLevel` (`low` ou `high`) e `summary`, e `PAYMENT-RESPONSE` com a transação |
+| Pagamento recusado | `402` com `PAYMENT-RESPONSE` e `success: false` |
+| Mesma `idempotencyKey`, já paga, com ou sem pagamento | `200` com o mesmo relatório, sem cobrar |
+| Mesma `idempotencyKey`, ainda confirmando | `202` |
+| Mesma `idempotencyKey`, com outro CNPJ ou outra oferta | `409` |
+
+Para validar e liquidar, o seller pode usar o facilitador `https://x402.org/facilitator`, que atende a Base Sepolia e paga o gás.
+
+Se o serviço cair entre reservar o valor e gravar a autorização, `comprar` devolve `em_andamento`. Nada foi pago, mas a reserva fica presa no ledger. Uma nova tentativa precisa de outro `toolUseId`.

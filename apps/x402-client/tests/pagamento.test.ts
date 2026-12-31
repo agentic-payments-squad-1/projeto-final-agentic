@@ -24,6 +24,8 @@ const VALIDADE = 60;
 const ordem = {
   ...chave,
   mandateId: 'm1',
+  idempotencyKey: 'k1',
+  cobranca: '{}',
   cnpj: CNPJ,
   providerId: 'seller',
   offerId: 'dossie-completo',
@@ -297,7 +299,7 @@ describe('respostas ruins do vendedor', () => {
     m.vendedor.enviar.mockResolvedValueOnce({ status: 'recusado', motivo: 'sem saldo' });
     expect(await m.pagamento.pagar(ordem)).toMatchObject({
       status: 'aguardando',
-      registro: { motivo: 'RECUSADO_PELO_VENDEDOR' },
+      registro: { motivo: 'RECUSADO_PELO_VENDEDOR: sem saldo' },
     });
     expect(m.reserva()).toBe('RESERVED');
   });

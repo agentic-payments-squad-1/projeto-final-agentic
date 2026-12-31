@@ -1,4 +1,4 @@
-import { randomBytes, randomUUID } from 'node:crypto';
+import { randomBytes } from 'node:crypto';
 import { isAddressEqual, toHex, type Address, type Hex, type LocalAccount } from 'viem';
 import type { OrdemDePagamento } from './policy-guard';
 import { REDE, USDC } from './rede';
@@ -53,7 +53,6 @@ export interface AutorizacaoAssinada {
   mandateId: string;
   taskId: string;
   toolUseId: string;
-  /** Sorteada uma vez por registro: identifica o pedido no vendedor e não se repete entre empresas. */
   idempotencyKey: string;
   cnpj: string;
   providerId: string;
@@ -63,6 +62,8 @@ export interface AutorizacaoAssinada {
   network: string;
   asset: Address;
   autorizacao: Autorizacao;
+  /** Cobrança aceita, em JSON, para reenviar o pagamento igual ao original. */
+  cobranca: string;
   /** Permite executar a transferência até `validBefore`. Não registrar em log. */
   assinatura: Hex;
   assinadaEm: string;
@@ -97,6 +98,7 @@ export type ContaPagadora = Pick<LocalAccount, 'address' | 'signTypedData'>;
 const conferirMesmaCompra = (registro: AutorizacaoAssinada, ordem: OrdemDePagamento): void => {
   const mesma =
     registro.mandateId === ordem.mandateId &&
+    registro.cnpj === ordem.cnpj &&
     registro.providerId === ordem.providerId &&
     registro.offerId === ordem.offerId &&
     registro.url === ordem.url &&
@@ -151,7 +153,7 @@ export const criarAssinador = (
       mandateId: ordem.mandateId,
       taskId: ordem.taskId,
       toolUseId: ordem.toolUseId,
-      idempotencyKey: randomUUID(),
+      idempotencyKey: ordem.idempotencyKey,
       cnpj: ordem.cnpj,
       providerId: ordem.providerId,
       offerId: ordem.offerId,
@@ -167,6 +169,7 @@ export const criarAssinador = (
         validBefore: mensagem.validBefore.toString(),
         nonce: mensagem.nonce,
       },
+      cobranca: ordem.cobranca,
       assinatura,
       assinadaEm: momento.toISOString(),
       estado: 'AWAITING_PAYMENT',

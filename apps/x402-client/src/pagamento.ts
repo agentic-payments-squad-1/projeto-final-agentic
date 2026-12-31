@@ -157,7 +157,7 @@ export const criarPagamento = ({ assinador, repositorio, vendedor, rede, ledger 
           : falhar(enviado, 'RELATORIO_DE_OUTRO_CNPJ');
       case 'recusado':
         // A reserva continua: o vendedor ainda tem uma assinatura que vale até vencer.
-        return falhar(enviado, 'RECUSADO_PELO_VENDEDOR');
+        return falhar(enviado, `RECUSADO_PELO_VENDEDOR: ${resposta.motivo.slice(0, 200)}`);
       case 'pendente':
         return falhar(enviado, 'CONFIRMACAO_PENDENTE');
       case 'nao_pago':
