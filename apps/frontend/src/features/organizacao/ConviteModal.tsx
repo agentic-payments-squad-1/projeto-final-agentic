@@ -15,8 +15,8 @@ export function ConviteModal({ funcionario, fechar }: { funcionario: Funcionario
       <div className={css.convite}>
         <Olho tamanho={40} />
         <p className={css.ola}>Olá, {funcionario.nome.split(' ')[0]}! Seu acesso ao Confere está pronto.</p>
-        <p>{eu.nome} criou a sua conta na Móveis Aurora. Falta só você criar a sua senha.</p>
-        <Botao tipo="primario" onClick={() => sair({ destino: `/entrar?convite=${funcionario.id}` })}>Criar minha senha</Botao>
+        <p>{eu.nome} criou a sua conta na Móveis Aurora. Entre com o seu e-mail e a senha provisória. No primeiro acesso, você cria a sua.</p>
+        <Botao tipo="primario" onClick={() => sair({ aviso: `Entre com ${funcionario.email}. No protótipo, qualquer senha serve como provisória.` })}>Entrar no Confere</Botao>
       </div>
       <p className={css.dica}>Só no protótipo: este e-mail aparece aqui para você testar como a pessoa entra.</p>
     </Modal>

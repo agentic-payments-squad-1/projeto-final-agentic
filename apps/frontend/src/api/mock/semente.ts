@@ -20,12 +20,13 @@ export interface PessoaDaSemente {
   convitePendente: boolean;
   removida: boolean;
   ultimoAcesso: string | null;
+  empresa: string;
 }
 
 export const criarPessoas = (): PessoaDaSemente[] => [
-  { id: 'mar', nome: 'Marina Costa', iniciais: 'MC', email: 'marina@aurora.exemplo', administrador: false, convitePendente: false, removida: false, ultimoAcesso: 'hoje às 07:52' },
-  { id: 'raf', nome: 'Rafael Lima', iniciais: 'RL', email: 'rafael@aurora.exemplo', administrador: true, convitePendente: false, removida: false, ultimoAcesso: 'hoje às 07:40' },
-  { id: 'jul', nome: 'Júlia Nunes', iniciais: 'JN', email: 'julia@aurora.exemplo', administrador: false, convitePendente: false, removida: false, ultimoAcesso: '30 de novembro às 10:30' },
+  { id: 'mar', nome: 'Marina Costa', iniciais: 'MC', email: 'marina@aurora.exemplo', administrador: false, convitePendente: false, removida: false, empresa: EMPRESA, ultimoAcesso: 'hoje às 07:52' },
+  { id: 'raf', nome: 'Rafael Lima', iniciais: 'RL', email: 'rafael@aurora.exemplo', administrador: true, convitePendente: false, removida: false, empresa: EMPRESA, ultimoAcesso: 'hoje às 07:40' },
+  { id: 'jul', nome: 'Júlia Nunes', iniciais: 'JN', email: 'julia@aurora.exemplo', administrador: false, convitePendente: false, removida: false, empresa: EMPRESA, ultimoAcesso: '30 de novembro às 10:30' },
 ];
 
 export interface CompraDaSemente {

@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import type { Servicos } from '../api';
-import { ProvedorDeSessao, RotaDeAdministrador, RotaProtegida } from '../auth/Sessao';
+import { ProvedorDeSessao, RotaDaOrganizacao, RotaProtegida } from '../auth/Sessao';
 import { BoletoAberto } from '../features/boleto/BoletoAberto';
 import { Boletos } from '../features/boletos/Boletos';
 import { Entrar } from '../features/entrar/Entrar';
@@ -30,7 +30,7 @@ export function App({ servicos }: { servicos: Servicos }) {
                 <Route path="/indicadores" element={<Indicadores />} />
                 <Route path="/gastos" element={<Gastos />} />
                 <Route path="/historico" element={<Historico />} />
-                <Route element={<RotaDeAdministrador />}>
+                <Route element={<RotaDaOrganizacao />}>
                   <Route path="/organizacao" element={<Organizacao />} />
                 </Route>
               </Route>

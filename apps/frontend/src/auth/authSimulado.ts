@@ -12,6 +12,8 @@ const ESPERA_MS = 15 * 60_000;
  */
 export function criarAuthSimulado(servidor: ServidorSimulado, guarda: Storage = sessionStorage): AuthService {
   const erros = new Map<string, { quantos: number; livreEm: number }>();
+  /** Quem usou a senha provisória e ainda não criou a sua. */
+  let convidadoId: string | null = null;
 
   const abrir = (id: string): Usuario => {
     servidor.usuarioId = id;
@@ -21,7 +23,8 @@ export function criarAuthSimulado(servidor: ServidorSimulado, guarda: Storage = 
   const travado = new Error('Foram 5 tentativas erradas. Espere 15 minutos para tentar de novo.');
 
   return {
-    usuarioAtual() {
+    gerenciaEquipe: true,
+    async usuarioAtual() {
       servidor.usuarioId ??= guarda.getItem(CHAVE);
       try {
         return servidor.usuario();
@@ -34,7 +37,7 @@ export function criarAuthSimulado(servidor: ServidorSimulado, guarda: Storage = 
       if (!email || !senha) throw new Error('Preencha o e-mail e a senha.');
       const erro = erros.get(email) ?? { quantos: 0, livreEm: 0 };
       if (erro.livreEm > Date.now()) throw travado;
-      const pessoa = servidor.pessoas.find((p) => p.email === email && !p.removida && !p.convitePendente);
+      const pessoa = servidor.pessoas.find((p) => p.email === email && !p.removida);
       if (!pessoa) {
         const quantos = erro.quantos + 1;
         const travar = quantos >= TENTATIVAS;
@@ -42,20 +45,25 @@ export function criarAuthSimulado(servidor: ServidorSimulado, guarda: Storage = 
         throw travar ? travado : new Error('E-mail ou senha incorretos.');
       }
       erros.delete(email);
-      return abrir(pessoa.id);
+      if (!pessoa.convitePendente) return abrir(pessoa.id);
+      convidadoId = pessoa.id;
+      return 'senha-nova';
     },
-    async pedirNovaSenha(email) {
-      if (!/.+@.+/.test(email)) throw new Error('Escreva o seu e-mail corporativo.');
-    },
-    nomeDoConvite: (convite) => servidor.pessoas.find((p) => p.id === convite && p.convitePendente && !p.removida)?.nome ?? null,
-    async criarSenha(convite, senha) {
-      const pessoa = servidor.pessoas.find((p) => p.id === convite && p.convitePendente && !p.removida);
+    async criarSenha() {
+      const pessoa = servidor.pessoas.find((p) => p.id === convidadoId && !p.removida);
       if (!pessoa) throw new Error('Este convite não vale mais.');
-      if (senha.length < 8) throw new Error('A senha precisa ter pelo menos 8 letras ou números.');
       pessoa.convitePendente = false;
+      convidadoId = null;
       return abrir(pessoa.id);
     },
-    sair() {
+    async pedirCodigo() {},
+    async trocarSenha(_email, codigo) {
+      if (!/^\d{6}$/.test(codigo.trim())) throw new Error('O código tem 6 números.');
+    },
+    async token() {
+      return undefined;
+    },
+    async sair() {
       const pessoa = servidor.pessoas.find((p) => p.id === servidor.usuarioId);
       if (pessoa) pessoa.ultimoAcesso = `hoje às ${servidor.hora()}`;
       servidor.usuarioId = null;
