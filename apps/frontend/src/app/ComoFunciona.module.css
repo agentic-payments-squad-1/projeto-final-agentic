@@ -1,0 +1,49 @@
+.passos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.passos li,
+.resultados li {
+  display: flex;
+  gap: 14px;
+}
+
+.passos li > span + span,
+.resultados li > span + span {
+  flex: 1;
+  color: var(--tinta-2);
+}
+
+.passos b,
+.resultados b {
+  display: block;
+  font-weight: 600;
+  color: var(--tom, var(--tinta));
+}
+
+.resultados {
+  padding-top: 18px;
+  border-top: 1px solid var(--linha-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resultados h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.resultados ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resultados li {
+  align-items: center;
+  gap: 12px;
+}

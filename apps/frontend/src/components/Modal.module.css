@@ -1,0 +1,32 @@
+.modal {
+  width: calc(100% - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--raio-modal);
+  background: var(--superficie);
+  color: inherit;
+}
+
+.modal::backdrop {
+  background: rgb(17 17 17 / 45%);
+}
+
+.corpo {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.titulo {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
