@@ -31,6 +31,7 @@ const montar = (
     mandateId: 'm1',
     taskId: 't1',
     toolUseId: 'u1',
+    cnpj: '11222333000181',
     oferta: {
       providerId: 'confere-seller',
       offerId: 'dossie-completo',
@@ -83,6 +84,7 @@ describe('policy guard: compra aprovada', () => {
         mandateId: 'm1',
         taskId: 't1',
         toolUseId: 'u1',
+        cnpj: '11222333000181',
         providerId: 'confere-seller',
         offerId: 'dossie-completo',
         url: 'https://seller.test/v1/risk-dossier',
@@ -147,6 +149,15 @@ describe('policy guard: compra aprovada', () => {
 });
 
 describe('policy guard: bloqueia sem reservar', () => {
+  it.each(['', '11.222.333/0001-81', '1122233300018', '11222333000181 OR 1=1'])(
+    'CNPJ inválido: %j',
+    async (cnpj) => {
+      const { guard, pedido, reserve } = montar();
+      expect(await guard.autorizar({ ...pedido, cnpj })).toMatchObject({ motivo: 'CNPJ_INVALIDO' });
+      expect(reserve).not.toHaveBeenCalled();
+    },
+  );
+
   const pagamento = (mudancas: Partial<TermosDePagamento>) => ({ pagamento: { ...termos, ...mudancas } });
 
   it.each<[string, Partial<Oferta>, string]>([

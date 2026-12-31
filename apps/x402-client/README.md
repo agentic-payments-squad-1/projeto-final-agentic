@@ -43,4 +43,18 @@ Cada oferta do manifesto inclui `precoReferenciaCentavos`, usado pelo Buyer para
 - Limites fixos: 1 USDC de teste por pagamento e autorização válida por até 10 minutos.
 - A oferta precisa trazer `precoReferenciaCentavos`, porque o mandato limita em reais. Sem esse campo, ela é descartada.
 
-Ainda faltam: enviar o pagamento, guardar o `txHash` e gravar as autorizações no DynamoDB (hoje só há a versão em memória, para testes).
+## Recuperação (issue 18)
+
+`src/pagamento.ts` envia o pagamento e recupera o que ficou sem resposta. Primeiro pergunta ao vendedor pela `idempotencyKey`. Se ele não resolver, `src/nonce.ts` consulta a rede:
+
+| Nonce na rede | O que acontece | Resultado |
+| --- | --- | --- |
+| Usado | Confirma o gasto no ledger e guarda o `txHash` | `pago_sem_relatorio`, até o vendedor entregar |
+| Livre e válido | Reenvia a mesma autorização | `concluido` ou `aguardando` |
+| Livre e vencido | Libera a reserva, 60 s depois do vencimento | `vencido` |
+
+- Uma recusa do vendedor não libera a reserva: ele ainda tem uma assinatura que vale até vencer.
+- Depois de `vencido`, uma nova tentativa precisa de outro `toolUseId`.
+- Estados gravados: `AWAITING_PAYMENT`, `PAYMENT_SENT`, `COMPLETED`, `FAILED_RECOVERABLE` e `BLOCKED`.
+
+Ainda faltam: o cliente HTTP do seller (`ClienteDoVendedor`), que depende do formato do `402`, e gravar as autorizações no DynamoDB (hoje só há a versão em memória, para testes).

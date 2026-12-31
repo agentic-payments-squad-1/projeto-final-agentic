@@ -60,6 +60,8 @@ export interface PedidoDeCompra {
   mandateId: string;
   taskId: string;
   toolUseId: string;
+  /** Quem será consultado, sem pontuação. */
+  cnpj: string;
   oferta: Oferta;
   exigencias: readonly Exigencia[];
 }
@@ -86,6 +88,7 @@ export interface Ledger {
 }
 
 const MENSAGENS = {
+  CNPJ_INVALIDO: 'CNPJ da consulta inválido.',
   FORNECEDOR_NAO_CADASTRADO: 'Fornecedor fora do cadastro de vendedores confiáveis.',
   ORIGEM_NAO_PERMITIDA: 'O endereço da oferta não é o do fornecedor cadastrado.',
   OFERTA_NAO_CADASTRADA: 'A oferta não é de um produto cadastrado deste fornecedor.',
@@ -110,6 +113,7 @@ export interface OrdemDePagamento {
   readonly mandateId: string;
   readonly taskId: string;
   readonly toolUseId: string;
+  readonly cnpj: string;
   readonly providerId: string;
   readonly offerId: string;
   readonly url: string;
@@ -132,6 +136,9 @@ const bloquear = (motivo: MotivoLocal): Decisao => ({
   motivo,
   mensagem: MENSAGENS[motivo],
 });
+
+/** Aceita também o CNPJ alfanumérico, emitido desde julho de 2026. */
+const CNPJ = /^[0-9A-Z]{12}\d{2}$/;
 
 const mesmoEndereco = (recebido: string, esperado: Address): boolean =>
   isAddress(recebido) && isAddressEqual(recebido, esperado);
@@ -172,9 +179,10 @@ export const precoDentroDoCadastro = (
  */
 export const criarPolicyGuard = (fornecedores: readonly FornecedorConfiavel[], ledger: Ledger) => ({
   async autorizar(pedido: PedidoDeCompra): Promise<Decisao> {
-    const { mandateId, taskId, toolUseId } = pedido;
+    const { mandateId, taskId, toolUseId, cnpj } = pedido;
     const { providerId, offerId, url, precoReferenciaCentavos, pagamento } = pedido.oferta;
 
+    if (!CNPJ.test(cnpj)) return bloquear('CNPJ_INVALIDO');
     const fornecedor = fornecedores.find((item) => item.providerId === providerId);
     if (!fornecedor) return bloquear('FORNECEDOR_NAO_CADASTRADO');
     if (origemDe(url) !== new URL(fornecedor.origem).origin) return bloquear('ORIGEM_NAO_PERMITIDA');
@@ -220,6 +228,7 @@ export const criarPolicyGuard = (fornecedores: readonly FornecedorConfiavel[], l
       mandateId,
       taskId,
       toolUseId,
+      cnpj,
       providerId,
       offerId,
       url,

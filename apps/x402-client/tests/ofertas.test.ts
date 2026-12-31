@@ -148,6 +148,7 @@ describe('escolha da oferta', () => {
       mandateId: 'm',
       taskId: 't',
       toolUseId: 'u',
+      cnpj: '11222333000181',
       oferta: oferta!,
       exigencias: [{ ...pagamento, maxTimeoutSeconds: 60 }],
     });

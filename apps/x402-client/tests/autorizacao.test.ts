@@ -51,6 +51,7 @@ const criarOrdem = async (
     mandateId: 'm1',
     taskId,
     toolUseId: 'u1',
+    cnpj: '11222333000181',
     oferta: {
       providerId: 'seller',
       offerId: 'dossie-completo',
