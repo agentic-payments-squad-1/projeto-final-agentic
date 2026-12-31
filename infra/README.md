@@ -80,27 +80,25 @@ Vêm dos grupos do Cognito, na informação `cognito:groups` do token de acesso:
 
 ## Entra depois
 
-| O quê | Depende de | Quem |
-|---|---|---|
-| Primeiro deploy e usuários da demo | Nada | Ana |
-| Código do Buyer no lugar da Lambda provisória, lendo o segredo pelo endereço | PRs #36 a #39 | Ana e Luiz Tosk |
-| Empresa lida do token, no lugar do cabeçalho `x-company-id`. **Sem isso, uma empresa consegue ver a outra** | PRs #36 a #39 | Ana e Luiz Tosk |
-| Decisões e cache de dossiê gravados no DynamoDB, e análise ligada às decisões | PRs #38 e #39 | A decidir |
-| Código do Seller, com `SELLER_PAY_TO`, `SELLER_ASSET` e `SELLER_AMOUNT` | PR #34 | Ana e Alan |
-| Lambda de pagamento, chamada só pelo Buyer e a única a ler a chave da carteira | Código do x402 | Ana e André |
-| Chat com Haiku 4.5 no Bedrock (`us.anthropic.claude-haiku-4-5-20251001-v1:0`), com permissão só para esse modelo e um Guardrail para o escopo. A conta já tem acesso | Código do agente | Ana e Luiz Meneses |
-| Cognito nas telas, `config.json` e envio do site | PR #41 | Ana |
+| O quê | Depende de |
+|---|---|
+| Primeiro deploy e usuários da demo | Nada |
+| Código do Buyer no lugar da Lambda provisória, lendo o segredo pelo endereço | PRs #36 a #39 |
+| Empresa lida do token, no lugar do cabeçalho `x-company-id`. **Sem isso, uma empresa consegue ver a outra** | PRs #36 a #39 |
+| Decisões e cache de dossiê gravados no DynamoDB, e análise ligada às decisões | PRs #38 e #39 |
+| Código do Seller, com `SELLER_PAY_TO`, `SELLER_ASSET` e `SELLER_AMOUNT` | PR #34 |
+| Lambda de pagamento, chamada só pelo Buyer e a única a ler a chave da carteira | Código do x402 |
+| Chat com Haiku 4.5 no Bedrock (`us.anthropic.claude-haiku-4-5-20251001-v1:0`), com permissão só para esse modelo e um Guardrail para o escopo. A conta já tem acesso | Código do agente |
+| Cognito nas telas, `config.json` e envio do site | PR #41 |
 
 ## A decidir
 
-| Pergunta | Quem responde |
-|---|---|
-| Quem escreve a gravação das decisões e do cache no DynamoDB? | Luiz Tosk e Ana |
-| Qual rota lista os boletos do dia? A tela principal precisa dela | Luiz Tosk |
-| O formato `pk` e `sk` serve para o Seller? Mudar as chaves depois do deploy recria a tabela | Alan |
-| O Seller precisa de chave própria ou só do endereço da carteira? | Alan e André |
-| O chat será uma Lambda própria? Sugestão: sim, em TypeScript com Strands, como já funcionou em um projeto anterior da Ana | Luiz Meneses |
-| Administrador e financeiro são perfis separados? O MVP previa um só, e as telas têm dois | Time |
+- Quem escreve a gravação das decisões e do cache no DynamoDB?
+- Qual rota lista os boletos do dia? A tela principal precisa dela
+- O formato `pk` e `sk` serve para o Seller? Mudar as chaves depois do deploy recria a tabela
+- O Seller precisa de chave própria ou só do endereço da carteira?
+- O chat será uma Lambda própria? Sugestão: sim, em TypeScript com Strands
+- Administrador e financeiro são perfis separados? O MVP previa um só, e as telas têm dois
 
 ## Rodar os testes
 
@@ -129,7 +127,7 @@ As duas stacks foram publicadas no [Floci](https://github.com/floci-io/floci) 2.
 
 ## Publicar na AWS
 
-**Só a Ana publica.** Os comandos são para o Git Bash, dentro de `infra/`, com o AWS CLI v2 instalado.
+**Uma pessoa só publica, combinada com o time**, para dois deploys não se atropelarem. Os comandos são para o Git Bash, dentro de `infra/`, com o AWS CLI v2 instalado.
 
 **1. Entrar na conta**
 
