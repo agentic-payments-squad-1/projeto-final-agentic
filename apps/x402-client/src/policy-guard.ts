@@ -1,0 +1,213 @@
+import { isAddress, isAddressEqual, type Address } from 'viem';
+import { REDE_CAIP2, USDC } from './rede';
+
+/**
+ * Teto por pagamento na rede: 1 USDC de teste. O mandato limita o preço de referência em reais;
+ * este teto limita o que sai da carteira, já que os dois valores não têm conversão entre si.
+ */
+export const TETO_USDC_ATOMICO = 1_000_000n;
+
+/** Autorização curta: se a resposta se perder, a reserva não fica presa por muito tempo. */
+export const VALIDADE_MAXIMA_SEGUNDOS = 600;
+
+/** Cadastro mantido por nós. Nunca é preenchido com dados do vendedor ou do chat. */
+export interface FornecedorConfiavel {
+  providerId: string;
+  origem: string;
+  payTo: Address;
+}
+
+export interface TermosDePagamento {
+  scheme: string;
+  network: string;
+  asset: string;
+  payTo: string;
+  /** Unidades atômicas do USDC (6 casas), como no x402. */
+  amount: string;
+}
+
+/** Oferta publicada pelo vendedor na descoberta. */
+export interface Oferta {
+  providerId: string;
+  url: string;
+  precoReferenciaCentavos: number;
+  pagamento: TermosDePagamento;
+}
+
+/** Item de `accepts` da resposta 402. */
+export interface Exigencia extends TermosDePagamento {
+  maxTimeoutSeconds: number;
+}
+
+export interface PedidoDeCompra {
+  mandateId: string;
+  taskId: string;
+  toolUseId: string;
+  oferta: Oferta;
+  exigencias: readonly Exigencia[];
+}
+
+export interface PedidoDeReserva {
+  mandateId: string;
+  taskId: string;
+  toolUseId: string;
+  providerId: string;
+  amountCentavos: number;
+}
+
+export type RespostaDaReserva =
+  | { status: 'reserved' }
+  | { status: 'idempotent'; reservation: { state: string } }
+  | { status: 'blocked'; reason: string; message: string };
+
+/**
+ * Compatível com `LedgerService.reserve` do Buyer Core, já ligado à empresa autenticada.
+ * O ledger valida mandato, assinatura, fornecedor, teto por consulta e saldo mensal.
+ */
+export interface Ledger {
+  reserve(pedido: PedidoDeReserva): Promise<RespostaDaReserva>;
+}
+
+const MENSAGENS = {
+  FORNECEDOR_NAO_CADASTRADO: 'Fornecedor fora do cadastro de vendedores confiáveis.',
+  ORIGEM_NAO_PERMITIDA: 'O endereço da oferta não é o do fornecedor cadastrado.',
+  ESQUEMA_NAO_PERMITIDO: 'Só é aceito o esquema de pagamento "exact".',
+  REDE_NAO_PERMITIDA: 'Só é aceita a rede de teste Base Sepolia.',
+  ATIVO_NAO_PERMITIDO: 'Só é aceito o USDC de teste da Base Sepolia.',
+  DESTINO_NAO_PERMITIDO: 'A carteira de destino não é a do fornecedor cadastrado.',
+  VALOR_INVALIDO: 'Valor do pagamento inválido.',
+  ACIMA_DO_TETO_NA_REDE: 'Valor acima do teto por pagamento em USDC de teste.',
+  COBRANCA_DIFERENTE_DA_OFERTA: 'A cobrança do 402 não corresponde à oferta escolhida.',
+  VALIDADE_INVALIDA: 'Prazo da autorização fora do permitido.',
+} as const;
+
+export type MotivoLocal = keyof typeof MENSAGENS;
+
+declare const aprovada: unique symbol;
+
+/** Só o Policy Guard produz uma ordem. Quem assina deve aceitar apenas este tipo. */
+export interface OrdemDePagamento {
+  readonly [aprovada]: true;
+  readonly mandateId: string;
+  readonly taskId: string;
+  readonly toolUseId: string;
+  readonly providerId: string;
+  readonly url: string;
+  readonly precoReferenciaCentavos: number;
+  readonly network: typeof REDE_CAIP2;
+  readonly asset: Address;
+  readonly payTo: Address;
+  readonly valorAtomico: bigint;
+  readonly validadeSegundos: number;
+}
+
+export type Decisao =
+  | { status: 'aprovado'; ordem: OrdemDePagamento }
+  /** Já houve reserva para esta tarefa: seguir para a recuperação, nunca assinar de novo (RN08). */
+  | { status: 'ja_reservado'; estado: string }
+  | { status: 'bloqueado'; motivo: string; mensagem: string };
+
+const bloquear = (motivo: MotivoLocal): Decisao => ({
+  status: 'bloqueado',
+  motivo,
+  mensagem: MENSAGENS[motivo],
+});
+
+const mesmoEndereco = (recebido: string, esperado: Address): boolean =>
+  isAddress(recebido) && isAddressEqual(recebido, esperado);
+
+const lerValor = (valor: unknown): bigint | undefined =>
+  typeof valor === 'string' && /^[1-9]\d{0,30}$/.test(valor) ? BigInt(valor) : undefined;
+
+const origemDe = (url: string): string | undefined =>
+  URL.canParse(url) ? new URL(url).origin : undefined;
+
+const conferirTermos = (
+  termos: TermosDePagamento,
+  fornecedor: FornecedorConfiavel,
+): MotivoLocal | undefined => {
+  if (termos.scheme !== 'exact') return 'ESQUEMA_NAO_PERMITIDO';
+  if (termos.network !== REDE_CAIP2) return 'REDE_NAO_PERMITIDA';
+  if (!mesmoEndereco(termos.asset, USDC)) return 'ATIVO_NAO_PERMITIDO';
+  if (!mesmoEndereco(termos.payTo, fornecedor.payTo)) return 'DESTINO_NAO_PERMITIDO';
+  const valor = lerValor(termos.amount);
+  if (valor === undefined) return 'VALOR_INVALIDO';
+  if (valor > TETO_USDC_ATOMICO) return 'ACIMA_DO_TETO_NA_REDE';
+  return undefined;
+};
+
+/**
+ * Última barreira antes de assinar (RN06, RN07). Compara a oferta e o 402 com o nosso cadastro e,
+ * se tudo bater, reserva o valor no ledger. Se o ledger falhar, o erro sobe e nada é assinado.
+ */
+export const criarPolicyGuard = (fornecedores: readonly FornecedorConfiavel[], ledger: Ledger) => ({
+  async autorizar(pedido: PedidoDeCompra): Promise<Decisao> {
+    const { mandateId, taskId, toolUseId } = pedido;
+    const { providerId, url, precoReferenciaCentavos, pagamento } = pedido.oferta;
+
+    const fornecedor = fornecedores.find((item) => item.providerId === providerId);
+    if (!fornecedor) return bloquear('FORNECEDOR_NAO_CADASTRADO');
+    if (origemDe(url) !== new URL(fornecedor.origem).origin) return bloquear('ORIGEM_NAO_PERMITIDA');
+    if (!Number.isSafeInteger(precoReferenciaCentavos) || precoReferenciaCentavos <= 0) {
+      return bloquear('VALOR_INVALIDO');
+    }
+
+    const problemaNaOferta = conferirTermos(pagamento, fornecedor);
+    if (problemaNaOferta) return bloquear(problemaNaOferta);
+
+    // Com uma única cobrança, informa o motivo exato (por exemplo, destino trocado).
+    const [unica] = pedido.exigencias;
+    if (unica && pedido.exigencias.length === 1) {
+      const problemaNaCobranca = conferirTermos(unica, fornecedor);
+      if (problemaNaCobranca) return bloquear(problemaNaCobranca);
+    }
+
+    const valorAtomico = BigInt(pagamento.amount);
+    const exigencia = pedido.exigencias.find(
+      (item) => !conferirTermos(item, fornecedor) && BigInt(item.amount) === valorAtomico,
+    );
+    if (!exigencia) return bloquear('COBRANCA_DIFERENTE_DA_OFERTA');
+
+    const validadeSegundos = exigencia.maxTimeoutSeconds;
+    if (
+      !Number.isSafeInteger(validadeSegundos) ||
+      validadeSegundos <= 0 ||
+      validadeSegundos > VALIDADE_MAXIMA_SEGUNDOS
+    ) {
+      return bloquear('VALIDADE_INVALIDA');
+    }
+
+    // Montada antes do await: mudanças posteriores no pedido não alteram o que foi conferido.
+    const ordem = Object.freeze({
+      mandateId,
+      taskId,
+      toolUseId,
+      providerId,
+      url,
+      precoReferenciaCentavos,
+      network: REDE_CAIP2,
+      asset: USDC,
+      payTo: fornecedor.payTo,
+      valorAtomico,
+      validadeSegundos,
+    }) as OrdemDePagamento;
+
+    const reserva = await ledger.reserve({
+      mandateId,
+      taskId,
+      toolUseId,
+      providerId,
+      amountCentavos: precoReferenciaCentavos,
+    });
+    switch (reserva.status) {
+      case 'reserved':
+        return { status: 'aprovado', ordem };
+      case 'idempotent':
+        return { status: 'ja_reservado', estado: reserva.reservation.state };
+      case 'blocked':
+        return { status: 'bloqueado', motivo: reserva.reason, mensagem: reserva.message };
+      default:
+        throw new Error('Resposta desconhecida do ledger.');
+    }
+  },
+});
