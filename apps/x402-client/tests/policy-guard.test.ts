@@ -33,6 +33,7 @@ const montar = (
     toolUseId: 'u1',
     oferta: {
       providerId: 'confere-seller',
+      offerId: 'dossie-completo',
       url: 'https://seller.test/v1/risk-dossier',
       precoReferenciaCentavos: 1_403,
       pagamento: termos,
@@ -63,6 +64,7 @@ describe('policy guard: compra aprovada', () => {
         taskId: 't1',
         toolUseId: 'u1',
         providerId: 'confere-seller',
+        offerId: 'dossie-completo',
         url: 'https://seller.test/v1/risk-dossier',
         precoReferenciaCentavos: 1_403,
         network: REDE_CAIP2,

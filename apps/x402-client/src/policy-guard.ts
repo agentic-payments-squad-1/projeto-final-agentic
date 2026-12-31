@@ -29,6 +29,7 @@ export interface TermosDePagamento {
 /** Oferta publicada pelo vendedor na descoberta. */
 export interface Oferta {
   providerId: string;
+  offerId: string;
   url: string;
   precoReferenciaCentavos: number;
   pagamento: TermosDePagamento;
@@ -92,6 +93,7 @@ export interface OrdemDePagamento {
   readonly taskId: string;
   readonly toolUseId: string;
   readonly providerId: string;
+  readonly offerId: string;
   readonly url: string;
   readonly precoReferenciaCentavos: number;
   readonly network: typeof REDE_CAIP2;
@@ -143,7 +145,7 @@ export const conferirTermos = (
 export const criarPolicyGuard = (fornecedores: readonly FornecedorConfiavel[], ledger: Ledger) => ({
   async autorizar(pedido: PedidoDeCompra): Promise<Decisao> {
     const { mandateId, taskId, toolUseId } = pedido;
-    const { providerId, url, precoReferenciaCentavos, pagamento } = pedido.oferta;
+    const { providerId, offerId, url, precoReferenciaCentavos, pagamento } = pedido.oferta;
 
     const fornecedor = fornecedores.find((item) => item.providerId === providerId);
     if (!fornecedor) return bloquear('FORNECEDOR_NAO_CADASTRADO');
@@ -183,6 +185,7 @@ export const criarPolicyGuard = (fornecedores: readonly FornecedorConfiavel[], l
       taskId,
       toolUseId,
       providerId,
+      offerId,
       url,
       precoReferenciaCentavos,
       network: REDE_CAIP2,

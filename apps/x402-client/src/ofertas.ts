@@ -11,9 +11,17 @@ export const MANIFESTO_MAXIMO_BYTES = 64 * 1024;
 
 export type Produto = 'consulta_basica' | 'dossie_completo';
 
-/** O caminho de cada produto vem do nosso cadastro, nunca da descrição escrita pelo vendedor. */
+export interface Recurso {
+  offerId: string;
+  caminho: string;
+}
+
+/**
+ * O que cada produto é no vendedor vem do nosso cadastro, nunca da descrição escrita por ele.
+ * O caminho sozinho não basta: o seller publica a básica e a completa no mesmo endereço.
+ */
 export interface Vendedor extends FornecedorConfiavel {
-  recursos: Partial<Record<Produto, string>>;
+  recursos: Partial<Record<Produto, Recurso>>;
 }
 
 /** Limites do mandato, lidos do Buyer Core. O ledger confere tudo de novo ao reservar. */
@@ -80,7 +88,7 @@ const buscarServicos = async (origem: string, timeoutMs: number): Promise<unknow
 
 const avaliar = (
   servico: Record<string, unknown>,
-  caminho: string,
+  recurso: Recurso,
   vendedor: Vendedor,
   limites: LimitesDaCompra,
 ): Oferta | MotivoDescarte => {
@@ -102,7 +110,8 @@ const avaliar = (
   if (preco > limites.saldoCentavos) return 'ACIMA_DO_SALDO';
   return {
     providerId: vendedor.providerId,
-    url: new URL(caminho, vendedor.origem).href,
+    offerId: recurso.offerId,
+    url: new URL(recurso.caminho, vendedor.origem).href,
     precoReferenciaCentavos: preco,
     pagamento,
   };
@@ -137,8 +146,8 @@ export const escolherOferta = async (
       if (!limites.fornecedoresPermitidos.includes(providerId)) {
         return [descartar('FORNECEDOR_FORA_DO_MANDATO')];
       }
-      const caminho = vendedor.recursos[produto];
-      if (!caminho) return [descartar('PRODUTO_NAO_OFERECIDO')];
+      const recurso = vendedor.recursos[produto];
+      if (!recurso) return [descartar('PRODUTO_NAO_OFERECIDO')];
 
       let servicos: unknown[];
       try {
@@ -149,11 +158,16 @@ export const escolherOferta = async (
 
       const doProduto = servicos
         .filter(ehObjeto)
-        .filter((servico) => servico.path === caminho && servico.method === 'POST');
+        .filter(
+          (servico) =>
+            servico.offerId === recurso.offerId &&
+            servico.path === recurso.caminho &&
+            servico.method === 'POST',
+        );
       if (doProduto.length === 0) return [descartar('PRODUTO_NAO_OFERECIDO')];
 
       return doProduto.map((servico) => {
-        const avaliada = avaliar(servico, caminho, vendedor, limites);
+        const avaliada = avaliar(servico, recurso, vendedor, limites);
         return typeof avaliada === 'string' ? descartar(avaliada) : avaliada;
       });
     }),

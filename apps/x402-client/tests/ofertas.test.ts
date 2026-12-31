@@ -29,8 +29,9 @@ const pagamento = {
   amount: '10000',
 };
 
-/** Mesmo formato do seller do Alan (PR 34), com o preço em reais que ainda falta combinar. */
+/** Mesmo formato do seller-service, com o preço em reais que ainda falta combinar. */
 const servico = (precoReferenciaCentavos: unknown, mudancas: Record<string, unknown> = {}) => ({
+  offerId: 'dossie-completo',
   method: 'POST',
   path: DOSSIE,
   description: 'Dossiê antifraude',
@@ -58,7 +59,10 @@ const abrir = async (providerId: string, responder: RequestListener): Promise<Ve
     providerId,
     origem: `http://127.0.0.1:${port}`,
     payTo: CARTEIRA,
-    recursos: { dossie_completo: DOSSIE },
+    recursos: {
+      consulta_basica: { offerId: 'consulta-basica', caminho: DOSSIE },
+      dossie_completo: { offerId: 'dossie-completo', caminho: DOSSIE },
+    },
   };
 };
 
@@ -82,6 +86,7 @@ describe('escolha da oferta', () => {
     const { oferta, descartes } = await escolher(vendedores);
     expect(oferta).toEqual({
       providerId: 'b',
+      offerId: 'dossie-completo',
       url: `${vendedores[1]!.origem}${DOSSIE}`,
       precoReferenciaCentavos: 1_200,
       pagamento,
@@ -92,10 +97,20 @@ describe('escolha da oferta', () => {
   it('não troca o dossiê completo pela consulta básica, mesmo mais barata', async () => {
     const vendedor = await vendedorFalso(
       'a',
-      servico(36, { path: '/v1/basic', description: 'Dossiê completo' }),
+      // O seller real publica as duas no mesmo caminho: só o offerId as separa.
+      servico(36, { offerId: 'consulta-basica', description: 'Dossiê completo' }),
       servico(1_403),
     );
-    expect((await escolher([vendedor])).oferta?.precoReferenciaCentavos).toBe(1_403);
+    const completo = await escolherOferta('dossie_completo', [vendedor], limites);
+    const basica = await escolherOferta('consulta_basica', [vendedor], limites);
+    expect(completo.oferta).toMatchObject({
+      offerId: 'dossie-completo',
+      precoReferenciaCentavos: 1_403,
+    });
+    expect(basica.oferta).toMatchObject({
+      offerId: 'consulta-basica',
+      precoReferenciaCentavos: 36,
+    });
   });
 
   it('desempata pelo valor na rede e depois pelo fornecedor, em qualquer ordem', async () => {
@@ -150,7 +165,9 @@ describe('ofertas descartadas', () => {
       'REDE_NAO_PERMITIDA',
     ],
     ['sem dados de pagamento', servico(100, { payment: null }), {}, 'ESQUEMA_NAO_PERMITIDO'],
-    ['de outro produto', servico(100, { path: '/v1/basic' }), {}, 'PRODUTO_NAO_OFERECIDO'],
+    ['de outro produto', servico(1, { offerId: 'consulta-basica' }), {}, 'PRODUTO_NAO_OFERECIDO'],
+    ['em outro caminho', servico(1, { path: '/v1/outro' }), {}, 'PRODUTO_NAO_OFERECIDO'],
+    ['sem offerId', servico(1, { offerId: undefined }), {}, 'PRODUTO_NAO_OFERECIDO'],
     ['com item inválido', null, {}, 'PRODUTO_NAO_OFERECIDO'],
   ])('%s', async (_nome, item, mudancas, motivo) => {
     const vendedor = await vendedorFalso('a', item);

@@ -29,6 +29,7 @@ const criarOrdem = async (taskId = 't1', payTo: `0x${string}` = VENDEDOR) => {
     toolUseId: 'u1',
     oferta: {
       providerId: 'seller',
+      offerId: 'dossie-completo',
       url: 'https://seller.test/v1/risk-dossier',
       precoReferenciaCentavos: 1_403,
       pagamento: termos,
@@ -78,6 +79,7 @@ describe('assinatura', () => {
       taskId: 't1',
       toolUseId: 'u1',
       providerId: 'seller',
+      offerId: 'dossie-completo',
       url: 'https://seller.test/v1/risk-dossier',
       precoReferenciaCentavos: 1_403,
       network: REDE_CAIP2,

@@ -41,6 +41,7 @@ export interface AutorizacaoAssinada {
   taskId: string;
   toolUseId: string;
   providerId: string;
+  offerId: string;
   url: string;
   precoReferenciaCentavos: number;
   network: string;
@@ -105,6 +106,7 @@ export const criarAssinador = (
       taskId: ordem.taskId,
       toolUseId: ordem.toolUseId,
       providerId: ordem.providerId,
+      offerId: ordem.offerId,
       url: ordem.url,
       precoReferenciaCentavos: ordem.precoReferenciaCentavos,
       network: ordem.network,
