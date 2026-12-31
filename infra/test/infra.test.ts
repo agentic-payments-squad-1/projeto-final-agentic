@@ -53,6 +53,18 @@ describe('API do Buyer', () => {
     expect(rotas()).toHaveLength(ROTAS_DO_BUYER.length + 1);
   });
 
+  it.each([
+    'POST /v1/boletos',
+    'GET /v1/boletos',
+    'GET /v1/boletos/{linhaDigitavel}',
+    'GET /v1/decisions',
+    'GET /v1/spending',
+  ])('publica %s com autenticação JWT', (routeKey) => {
+    const route = rotas().find((candidate) => candidate.RouteKey === routeKey);
+    expect(route).toBeDefined();
+    expect(route?.AuthorizationType).toBe('JWT');
+  });
+
   it('não publica as rotas que mexem no controle de gastos', () => {
     const publicadas = rotas().map((r) => r.RouteKey as string);
     expect(publicadas.filter((r) => r.includes('/v1/ledger/'))).toEqual(['GET /v1/ledger/reservations']);

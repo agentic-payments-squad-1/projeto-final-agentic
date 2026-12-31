@@ -86,7 +86,7 @@ Vêm dos grupos do Cognito, na informação `cognito:groups` do token de acesso:
 | Código do Buyer no lugar da Lambda provisória, lendo o segredo pelo endereço | PRs #36 a #39 |
 | Empresa lida do token, no lugar do cabeçalho `x-company-id`. **Sem isso, uma empresa consegue ver a outra** | PRs #36 a #39 |
 | Decisões e cache de dossiê gravados no DynamoDB, e análise ligada às decisões | PRs #38 e #39 |
-| Código do Seller, com `SELLER_PAY_TO`, `SELLER_ASSET` e `SELLER_AMOUNT` | PR #34 |
+| Código do Seller, com `SELLER_PAY_TO`, `SELLER_ASSET`, `SELLER_BASIC_AMOUNT` e `SELLER_FULL_AMOUNT` | PR #34 |
 | Lambda de pagamento, chamada só pelo Buyer e a única a ler a chave da carteira | Código do x402 |
 | Chat com Haiku 4.5 no Bedrock (`us.anthropic.claude-haiku-4-5-20251001-v1:0`), com permissão só para esse modelo e um Guardrail para o escopo. A conta já tem acesso | Código do agente |
 | Cognito nas telas, `config.json` e envio do site | PR #41 |

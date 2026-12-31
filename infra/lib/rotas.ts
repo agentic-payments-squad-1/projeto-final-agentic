@@ -18,6 +18,9 @@ export const ROTA_DE_SAUDE = get('/health');
  */
 export const ROTAS_DO_BUYER: readonly Rota[] = [
   post('/v1/boletos/analyze'),
+  post('/v1/boletos'),
+  get('/v1/boletos'),
+  get('/v1/boletos/{linhaDigitavel}'),
 
   get('/v1/mandates'),
   post('/v1/mandates'),
@@ -30,9 +33,12 @@ export const ROTAS_DO_BUYER: readonly Rota[] = [
   get('/v1/audit'),
 
   post('/v1/decisions/batch-release'),
+  get('/v1/decisions'),
   get('/v1/decisions/{linhaDigitavel}'),
   get('/v1/decisions/{linhaDigitavel}/audit'),
   post('/v1/decisions/{linhaDigitavel}/release'),
   post('/v1/decisions/{linhaDigitavel}/hold'),
   post('/v1/decisions/{linhaDigitavel}/undo'),
+
+  get('/v1/spending'),
 ];
