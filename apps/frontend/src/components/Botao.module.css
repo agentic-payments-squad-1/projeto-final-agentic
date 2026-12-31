@@ -1,0 +1,73 @@
+.botao {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--raio);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.primario {
+  background: var(--tinta);
+  color: var(--superficie);
+  font-weight: 600;
+}
+
+.secundario {
+  border-color: var(--linha-forte);
+  background: var(--superficie);
+  color: var(--tinta);
+  font-weight: 500;
+}
+
+.primario:hover:not(:disabled) {
+  background: #2b2b2b;
+}
+
+.secundario:hover:not(:disabled) {
+  background: var(--cinza-2);
+}
+
+.primario:disabled {
+  background: var(--cinza-3);
+  color: var(--tinta-3);
+}
+
+.link {
+  padding: 0 10px;
+  background: none;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #ababab;
+}
+
+.link:hover {
+  text-decoration-color: var(--tinta);
+}
+
+.quadrado {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--raio);
+  background: none;
+  display: grid;
+  place-items: center;
+}
+
+.quadrado:hover {
+  background: var(--cinza-2);
+}
+
+.comFundo {
+  background: var(--cinza-1);
+}
+
+.comFundo:hover {
+  background: var(--cinza-3);
+}

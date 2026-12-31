@@ -15,6 +15,7 @@ Alinhamento rápido do Dia 1 para destravar as 5 frentes em paralelo:
   - [x] Decisão da Frente 1 (31/12): adotar como baseline do MVP a proposta de descoberta do PR #32, seção 3.1: `/.well-known/x402` e `/.well-known/x402.json`, mesmo manifesto público, declaratório e baseado em `x402Version: 2`.
   - [x] `accepts[]` da resposta `402` é a fonte autoritativa da cobrança; divergência com manifesto ou mandato bloqueia a compra. AgentCard A2A completo e Bazaar obrigatório ficam fora do MVP.
   - [ ] André (Frente 3) deve revisar a compatibilidade do baseline com o SDK x402 e com o consumo pelo Buyer; a implementação segue enquanto não houver incompatibilidade concreta.
+  - Referência: [proposta de descoberta mergeada no PR #32](proposta-well-known-x402.md); a Frente 1 adotou-a como baseline do MVP.
 - [x] Combinar fluxo de branches, PRs e revisão entre colegas (`RNF08`).
   - PR #30 aprovado por todos
 - [x] Atribuir os 5 integrantes às frentes neste Kanban.

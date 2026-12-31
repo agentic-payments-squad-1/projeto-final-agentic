@@ -1,0 +1,172 @@
+.fraco {
+  color: var(--tinta-3);
+}
+
+.cartoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.cartoes > * {
+  flex: 1 1 340px;
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.numero {
+  color: var(--tinta-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.numero b {
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--tinta);
+}
+
+.pausa {
+  font-weight: 600;
+  color: var(--confirmar);
+}
+
+.trilho {
+  height: 10px;
+  border-radius: 5px;
+  background: #e6e6e6;
+  overflow: hidden;
+}
+
+.trilho div {
+  height: 10px;
+  background: var(--tinta);
+}
+
+.pessoas {
+  margin: 4px -20px -12px;
+  padding-top: 4px;
+  border-top: 1px solid var(--linha-suave);
+}
+
+.pessoas button {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 20px;
+  border: 0;
+  background: none;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pessoas button:hover {
+  background: #f7f7f7;
+}
+
+.pessoas span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.pessoas b {
+  min-width: 72px;
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Ocupa a altura do cartão ao lado, para os botões ficarem no rodapé. */
+.limite {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.limite div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.limite dt {
+  color: var(--tinta-3);
+}
+
+.limite dd {
+  text-align: right;
+  font-weight: 600;
+}
+
+.limite dd span {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--tinta-3);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Dividem a largura do cartão; sem espaço, um fica embaixo do outro. */
+.lado button {
+  flex: 1 1 200px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+.mudar {
+  border-color: var(--tinta);
+}
+
+.mudar form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 24px 40px;
+}
+
+.campos label {
+  font-weight: 400;
+}
+
+.faixa {
+  display: flex;
+  justify-content: space-between;
+}
+
+.faixa b {
+  font-weight: 600;
+}
+
+.campos .deslizar {
+  min-height: 0;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--tinta);
+}
+
+.campos .data {
+  max-width: 220px;
+}
