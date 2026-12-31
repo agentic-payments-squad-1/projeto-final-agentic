@@ -88,7 +88,7 @@ Vêm dos grupos do Cognito, na informação `cognito:groups` do token de acesso:
 | Decisões e cache de dossiê gravados no DynamoDB, e análise ligada às decisões | PRs #38 e #39 | A decidir |
 | Código do Seller, com `SELLER_PAY_TO`, `SELLER_ASSET` e `SELLER_AMOUNT` | PR #34 | Ana e Alan |
 | Lambda de pagamento, chamada só pelo Buyer e a única a ler a chave da carteira | Código do x402 | Ana e André |
-| Chat com Haiku 4.5 no Bedrock | Código do agente | Ana e Luiz Meneses |
+| Chat com Haiku 4.5 no Bedrock (`us.anthropic.claude-haiku-4-5-20251001-v1:0`), com permissão só para esse modelo e um Guardrail para o escopo. A conta já tem acesso | Código do agente | Ana e Luiz Meneses |
 | Cognito nas telas, `config.json` e envio do site | PR #41 | Ana |
 
 ## A decidir
@@ -99,8 +99,7 @@ Vêm dos grupos do Cognito, na informação `cognito:groups` do token de acesso:
 | Qual rota lista os boletos do dia? A tela principal precisa dela | Luiz Tosk |
 | O formato `pk` e `sk` serve para o Seller? Mudar as chaves depois do deploy recria a tabela | Alan |
 | O Seller precisa de chave própria ou só do endereço da carteira? | Alan e André |
-| O chat será uma Lambda própria? Em qual linguagem? | Luiz Meneses |
-| A conta tem acesso ao Haiku 4.5 no Bedrock? | Ana |
+| O chat será uma Lambda própria? Sugestão: sim, em TypeScript com Strands, como já funcionou em um projeto anterior da Ana | Luiz Meneses |
 | Administrador e financeiro são perfis separados? O MVP previa um só, e as telas têm dois | Time |
 
 ## Rodar os testes
