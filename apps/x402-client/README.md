@@ -57,4 +57,6 @@ Cada oferta do manifesto inclui `precoReferenciaCentavos`, usado pelo Buyer para
 - Depois de `vencido`, uma nova tentativa precisa de outro `toolUseId`.
 - Estados gravados: `AWAITING_PAYMENT`, `PAYMENT_SENT`, `COMPLETED`, `FAILED_RECOVERABLE` e `BLOCKED`.
 
-Ainda faltam: o cliente HTTP do seller (`ClienteDoVendedor`), que depende do formato do `402`, e gravar as autorizações no DynamoDB (hoje só há a versão em memória, para testes).
+As autorizações ficam na tabela do Buyer (`src/repositorio-dynamo.ts`), com `pk` = `COMPANY#<empresa>` e `sk` = `PAYMENT#<taskId>#<toolUseId>`. Quem grava precisa só de `dynamodb:GetItem` e `dynamodb:PutItem`. A versão em memória é para testes.
+
+Ainda falta o cliente HTTP do seller (`ClienteDoVendedor`), que depende do formato do `402`.
