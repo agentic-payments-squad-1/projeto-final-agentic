@@ -66,6 +66,10 @@ export class InMemoryTriageLookup implements TriageLookupPort {
     });
   }
 
+  async save(result: TriageResult): Promise<void> {
+    this.set(result);
+  }
+
   async get(companyId: string, linhaDigitavel: string): Promise<TriageResult | null> {
     if (!isNonEmptyString(companyId)) {
       return null;
@@ -150,6 +154,16 @@ export class InMemoryDecisionAuditStore implements DecisionAuditStorePort {
       .filter(
         (event) => event.companyId === companyId && event.linhaDigitavel === identifier,
       )
+      .map(cloneEvent);
+  }
+
+  async listByCompany(companyId: string): Promise<DecisionAuditEvent[]> {
+    if (!isNonEmptyString(companyId)) {
+      return [];
+    }
+    return this.events
+      .filter((event) => event.companyId === companyId)
+      .sort((a, b) => a.occurredAt.localeCompare(b.occurredAt) || a.id.localeCompare(b.id))
       .map(cloneEvent);
   }
 }

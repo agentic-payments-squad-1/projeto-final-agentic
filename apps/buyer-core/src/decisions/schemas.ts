@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { normalizeLinhaDigitavel } from '../parser/febraban';
 import { validationError } from './errors';
+import { DECISION_ACTIONS, TRIAGE_STATUSES } from './types';
 
 export const MAX_LINHA_DIGITAVEL_LENGTH = 100;
 
@@ -51,6 +52,17 @@ export const UndoBodySchema = z
     idempotencyKey: IdempotencyKeySchema.optional(),
   })
   .strict();
+
+export const DecisionHistoryQuerySchema = z.object({
+  from: z.string().trim().min(1).max(64).optional(),
+  to: z.string().trim().min(1).max(64).optional(),
+  actorId: z.string().trim().min(1).max(200).optional(),
+  action: z.enum(DECISION_ACTIONS).optional(),
+  result: z.enum(TRIAGE_STATUSES).optional(),
+  search: z.string().trim().max(300).optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(20),
+});
 
 export const parseBodySchema = <T extends z.ZodTypeAny>(schema: T, body: unknown): z.infer<T> => {
   const parsed = schema.safeParse(body);

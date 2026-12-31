@@ -1,14 +1,21 @@
 import express, { type ErrorRequestHandler, type Express } from 'express';
+import { BoletosService } from './boletos/service';
+import { InMemoryBoletoRepository } from './boletos/adapters/in-memory';
+import { createBoletosRouter } from './boletos/routes';
 import { createInMemoryBuyerCore, type BuyerCore } from './core';
 import {
   createDecisionsRouter,
   createInMemoryDecisionSystem,
+  InMemoryDecisionAuditStore,
+  InMemoryDecisionRepository,
+  InMemoryTriageLookup,
   type DecisionService,
 } from './decisions';
 import { DomainError } from './domain/errors';
 import { createAuditRouter } from './http/routes/audit';
 import { createLedgerRouter } from './http/routes/ledger';
 import { createMandatesRouter } from './http/routes/mandates';
+import { createSpendingRouter } from './http/routes/spending';
 import type { BuyerRepository, RecipientLookup } from './ports/buyer-repository';
 import { systemClock, type Clock } from './ports/clock';
 import type { MandateSigner } from './ports/signer';
@@ -37,6 +44,8 @@ export interface AppDependencies {
   paidVerification?: PaidVerificationPort;
   dossierCache?: DossierCache;
   decisionService?: DecisionService;
+  boletosService?: BoletosService;
+  boletoRepository?: InMemoryBoletoRepository;
 }
 
 export function createApp(deps: AppDependencies): Express {
@@ -45,12 +54,27 @@ export function createApp(deps: AppDependencies): Express {
 
   const tenantResolver = deps.tenantResolver ?? createHeaderTenantResolver();
   const tenantMiddleware = createTenantMiddleware(tenantResolver);
+  const decisionSystem = deps.decisionService
+    ? null
+    : createInMemoryDecisionSystem({ now: deps.clock });
+  const decisionService = deps.decisionService ?? decisionSystem!.service;
+  const boletosService =
+    deps.boletosService ??
+    new BoletosService({
+      repository: deps.boletoRepository ?? new InMemoryBoletoRepository(),
+      decisionRepository: decisionSystem?.repository ?? new InMemoryDecisionRepository(),
+      decisionAuditStore: decisionSystem?.audit ?? new InMemoryDecisionAuditStore(),
+      triageStore: decisionSystem?.triage ?? new InMemoryTriageLookup(),
+      now: deps.clock ?? (() => new Date()),
+    });
   const analyzeService = createAnalyzeBoletoService({
     repository: deps.repository,
     recipientLookup: deps.recipientLookup,
     clock: deps.clock,
     paidVerification: deps.paidVerification,
     dossierCache: deps.dossierCache,
+    recordAnalysis: (companyId, response) =>
+      boletosService.recordAnalysis(companyId, response),
   });
   const buyerClock: Clock = deps.clock ? { now: () => deps.clock!() } : systemClock;
   const buyerCore =
@@ -60,9 +84,6 @@ export function createApp(deps: AppDependencies): Express {
       clock: buyerClock,
       defaults: deps.mandateDefaults,
     });
-  const decisionService =
-    deps.decisionService ??
-    createInMemoryDecisionSystem({ now: deps.clock }).service;
 
   app.get('/health', health);
   app.post(
@@ -70,9 +91,11 @@ export function createApp(deps: AppDependencies): Express {
     tenantMiddleware,
     analyzeBoletoRoute(analyzeService),
   );
+  app.use('/v1/boletos', tenantMiddleware, createBoletosRouter(boletosService));
   app.use('/v1/mandates', tenantMiddleware, createMandatesRouter(buyerCore));
   app.use('/v1/ledger', tenantMiddleware, createLedgerRouter(buyerCore));
   app.use('/v1/audit', tenantMiddleware, createAuditRouter(buyerCore));
+  app.use('/v1/spending', tenantMiddleware, createSpendingRouter(buyerCore));
   app.use(
     '/v1/decisions',
     tenantMiddleware,
@@ -108,6 +131,7 @@ export interface CreateDefaultAppOptions {
   paidVerification?: PaidVerificationPort;
   dossierCache?: DossierCache;
   decisionService?: DecisionService;
+  boletosService?: BoletosService;
 }
 
 export function createDefaultApp(options: CreateDefaultAppOptions = {}): Express {
@@ -125,5 +149,6 @@ export function createDefaultApp(options: CreateDefaultAppOptions = {}): Express
     paidVerification: options.paidVerification,
     dossierCache: options.dossierCache,
     decisionService: options.decisionService,
+    boletosService: options.boletosService,
   });
 }

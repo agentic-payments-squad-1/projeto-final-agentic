@@ -9,10 +9,12 @@ import type { MandateRepository } from './ports/mandate-repository';
 import type { MandateSigner } from './ports/signer';
 import { LedgerService } from './services/ledger-service';
 import { MandateService, type MandateDefaults } from './services/mandate-service';
+import { SpendingService } from './services/spending-service';
 
 export interface BuyerCore {
   mandateService: MandateService;
   ledgerService: LedgerService;
+  spendingService: SpendingService;
   auditRepository: AuditRepository;
 }
 
@@ -43,6 +45,12 @@ export const createBuyerCore = (input: CreateBuyerCoreInput): BuyerCore => {
       input.signer,
       clock,
     ),
+    spendingService: new SpendingService({
+      mandateRepository: input.mandateRepository,
+      ledgerRepository: input.ledgerRepository,
+      auditRepository: input.auditRepository,
+      clock,
+    }),
     auditRepository: input.auditRepository,
   };
 };

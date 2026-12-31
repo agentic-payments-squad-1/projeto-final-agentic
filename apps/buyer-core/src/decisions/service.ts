@@ -6,6 +6,8 @@ import type {
   BoletoDecisionState,
   DecisionAuditEvent,
   DecisionContext,
+  DecisionHistoryPage,
+  DecisionHistoryQuery,
   DecisionSnapshot,
   DecisionStatus,
   TriageResult,
@@ -597,6 +599,76 @@ export class DecisionService {
     };
   }
 
+  async listHistory(
+    context: DecisionContext,
+    input: DecisionHistoryQuery = {},
+  ): Promise<DecisionHistoryPage> {
+    assertContext(context);
+    const page = Math.max(1, Math.trunc(input.page ?? 1));
+    const pageSize = Math.min(100, Math.max(1, Math.trunc(input.pageSize ?? 20)));
+    const events = await this.auditStore.listByCompany(context.companyId);
+    const fromMs = parseHistoryBound(input.from, 'from', false);
+    const toMs = parseHistoryBound(input.to, 'to', true);
+    if (fromMs !== null && toMs !== null && fromMs > toMs) {
+      throw validationError('Periodo invalido: from deve ser anterior a to');
+    }
+    const normalizedSearch = input.search?.trim().toLowerCase();
+    const filtered = events
+      .filter((event) => {
+        const occurredAt = Date.parse(event.occurredAt);
+        if (fromMs !== null && occurredAt < fromMs) {
+          return false;
+        }
+        if (toMs !== null && occurredAt > toMs) {
+          return false;
+        }
+        if (input.actorId !== undefined && event.actorId !== input.actorId) {
+          return false;
+        }
+        if (input.action !== undefined && event.action !== input.action) {
+          return false;
+        }
+        if (input.result !== undefined && event.triageStatus !== input.result) {
+          return false;
+        }
+        if (normalizedSearch) {
+          const haystack = [
+            event.linhaDigitavel,
+            event.actorId,
+            event.action,
+            event.reason ?? '',
+            event.newSnapshot.justification ?? '',
+            event.previousSnapshot.justification ?? '',
+            event.triageStatus,
+          ]
+            .join(' ')
+            .toLowerCase();
+          if (!haystack.includes(normalizedSearch)) {
+            return false;
+          }
+        }
+        return true;
+      })
+      .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt) || b.id.localeCompare(a.id));
+
+    const totals: Record<string, number> = { RELEASE: 0, HOLD: 0, UNDO: 0 };
+    for (const event of filtered) {
+      totals[event.action] = (totals[event.action] ?? 0) + 1;
+    }
+    const actors = Array.from(new Set(filtered.map((event) => event.actorId))).sort();
+    const start = (page - 1) * pageSize;
+    return {
+      companyId: context.companyId,
+      events: filtered.slice(start, start + pageSize),
+      total: filtered.length,
+      page,
+      pageSize,
+      pages: Math.max(1, Math.ceil(filtered.length / pageSize)),
+      actors,
+      totals: totals as DecisionHistoryPage['totals'],
+    };
+  }
+
   async getAudit(context: DecisionContext, linhaDigitavel: string): Promise<AuditView> {
     assertContext(context);
     const identifier = normalizeIdentifier(linhaDigitavel);
@@ -718,3 +790,22 @@ export class DecisionService {
 }
 
 export { DecisionError };
+
+const parseHistoryBound = (
+  value: string | undefined,
+  field: string,
+  endOfDay: boolean,
+): number | null => {
+  if (value === undefined) {
+    return null;
+  }
+  const trimmed = value.trim();
+  const candidate = /^\d{4}-\d{2}-\d{2}$/.test(trimmed)
+    ? `${trimmed}T${endOfDay ? '23:59:59.999' : '00:00:00.000'}Z`
+    : trimmed;
+  const timestamp = Date.parse(candidate);
+  if (Number.isNaN(timestamp)) {
+    throw validationError(`${field} invalido: use YYYY-MM-DD ou ISO-8601`);
+  }
+  return timestamp;
+};

@@ -114,5 +114,27 @@ export interface BoletoDecisionResult {
   idempotentReplay: boolean;
 }
 
+export interface DecisionHistoryQuery {
+  from?: string;
+  to?: string;
+  actorId?: string;
+  action?: DecisionAction;
+  result?: TriageStatus;
+  search?: string;
+  page?: number;
+  pageSize?: number;
+}
+
+export interface DecisionHistoryPage {
+  companyId: string;
+  events: DecisionAuditEvent[];
+  total: number;
+  page: number;
+  pageSize: number;
+  pages: number;
+  actors: string[];
+  totals: Record<DecisionAction, number>;
+}
+
 export const isTriageStatus = (value: unknown): value is TriageStatus =>
   typeof value === 'string' && (TRIAGE_STATUSES as readonly string[]).includes(value);
