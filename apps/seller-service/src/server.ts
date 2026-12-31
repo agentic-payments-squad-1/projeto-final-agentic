@@ -1,9 +1,12 @@
 import express from 'express';
 import { health } from './routes/health';
-import { discovery } from './routes/discovery';
+import { createDiscoveryHandler } from './routes/discovery';
+import { loadConfig } from './config';
+import { buildDiscoveryManifest } from './offer';
 
 const app = express();
 const PORT = Number(process.env.PORT ?? 3000);
+const discovery = createDiscoveryHandler(buildDiscoveryManifest(loadConfig()));
 
 app.use(express.json());
 
