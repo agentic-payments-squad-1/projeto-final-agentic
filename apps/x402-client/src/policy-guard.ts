@@ -122,7 +122,7 @@ const lerValor = (valor: unknown): bigint | undefined =>
 const origemDe = (url: string): string | undefined =>
   URL.canParse(url) ? new URL(url).origin : undefined;
 
-const conferirTermos = (
+export const conferirTermos = (
   termos: TermosDePagamento,
   fornecedor: FornecedorConfiavel,
 ): MotivoLocal | undefined => {
