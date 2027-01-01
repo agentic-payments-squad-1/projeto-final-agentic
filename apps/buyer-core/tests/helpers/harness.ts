@@ -1,6 +1,7 @@
 import {
   type AnalyzeBoletoDependencies,
   type CachedDossier,
+  type DossierQueryType,
   type NormalizedBoleto,
   type PaidDossierResult,
   type PaidVerificationRequest,
@@ -32,6 +33,7 @@ export interface HarnessOptions {
     cnpj: string;
     dossier: PaidDossierResult;
     cachedAt: string;
+    queryType?: DossierQueryType;
   }>;
   paidVerification?:
     | PaidVerificationResult
@@ -122,6 +124,7 @@ export const createHarness = (options: HarnessOptions = {}): Harness => {
     cache.set(tenantKey(item.tenantId, normalizeCnpj(item.cnpj)), {
       dossier: item.dossier,
       cachedAt: item.cachedAt,
+      queryType: item.queryType ?? 'full',
     });
   }
 

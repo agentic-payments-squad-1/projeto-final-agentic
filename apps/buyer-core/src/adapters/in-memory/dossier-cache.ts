@@ -10,13 +10,20 @@ export class InMemoryDossierCache implements DossierCache {
 
   async get(tenantId: string, cnpj: string): Promise<CachedDossier | null> {
     const entry = this.entries.get(cacheKey(tenantId, cnpj));
-    return entry ? { dossier: { ...entry.dossier }, cachedAt: entry.cachedAt } : null;
+    return entry
+      ? {
+          dossier: { ...entry.dossier },
+          cachedAt: entry.cachedAt,
+          queryType: entry.queryType,
+        }
+      : null;
   }
 
   async set(tenantId: string, cnpj: string, entry: CachedDossier): Promise<void> {
     this.entries.set(cacheKey(tenantId, cnpj), {
       dossier: { ...entry.dossier },
       cachedAt: entry.cachedAt,
+      queryType: entry.queryType,
     });
   }
 }

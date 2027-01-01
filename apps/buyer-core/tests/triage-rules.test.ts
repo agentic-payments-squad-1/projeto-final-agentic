@@ -154,6 +154,7 @@ describe('§6 tabela de resultado', () => {
     });
     expect(result.verificacaoPaga.custoCentavos).toBe(1500);
     expect(harness.state.paidVerificationCalls).toHaveLength(1);
+    expect(harness.state.paidVerificationCalls[0]?.queryType).toBe('full');
     expect(harness.state.cacheSetCalls).toHaveLength(1);
   });
 
@@ -208,6 +209,7 @@ describe('§6 tabela de resultado', () => {
     expect(result.comparacao.fornecedor.conhecido).toBe(false);
     expect(result.comparacao.divergencias[0]?.campo).toBe('fornecedor');
     expect(harness.state.paidVerificationCalls).toHaveLength(1);
+    expect(harness.state.paidVerificationCalls[0]?.queryType).toBe('basic');
   });
 
   it('o dossiê indica risco alto -> Não pagar', async () => {
@@ -321,6 +323,68 @@ describe('§6 tabela de resultado', () => {
     expect(result.verificacaoPaga.motivoNaoComprar).toMatch(/dossiê incompatível/i);
     expect(result.verificacaoPaga.custoCentavos).toBe(0);
     expect(harness.state.cacheSetCalls).toHaveLength(0);
+  });
+
+  it.each([
+    { nome: 'valor zero', valorCentavos: 0 },
+    { nome: 'R$ 9.999,99', valorCentavos: 999_999 },
+  ])(
+    'fornecedor conhecido sem histórico nem cobrança prevista ($nome) -> Confirmar antes sem compra',
+    async ({ valorCentavos }) => {
+      const boleto = makeBoleto({ valorCentavos });
+      const harness = createHarness({
+        recipients: { [boleto.linhaDigitavel]: KNOWN_CNPJ },
+        suppliers: [
+          {
+            tenantId: TENANT,
+            supplier: supplierFor(boleto, { expectedBilling: null }),
+          },
+        ],
+        histories: [],
+        paidVerification: { dossier: lowRisk(), costCentavos: 1500 },
+      });
+
+      const result = await run(boleto, harness);
+
+      expect(result.decisao).toBe(DECISIONS.confirmarAntes);
+      expect(result.motivo).toMatch(/comparar o valor/i);
+      expect(result.comparacao.valor.mediaCentavos).toBeNull();
+      expect(result.comparacao.cobrancaEsperada.esperadas).toHaveLength(0);
+      expect(result.verificacaoPaga.necessaria).toBe(false);
+      expect(result.verificacaoPaga.deveComprar).toBe(false);
+      expect(result.verificacaoPaga.custoCentavos).toBe(0);
+      expect(harness.state.paidVerificationCalls).toHaveLength(0);
+    },
+  );
+
+  it('valor alto sem histórico nem cobrança prevista -> Confirmar antes mesmo com dossiê de risco baixo', async () => {
+    const boleto = makeBoleto({ valorCentavos: 1_000_000 });
+    const harness = createHarness({
+      recipients: { [boleto.linhaDigitavel]: KNOWN_CNPJ },
+      suppliers: [
+        {
+          tenantId: TENANT,
+          supplier: supplierFor(boleto, { expectedBilling: null }),
+        },
+      ],
+      histories: [
+        {
+          tenantId: TENANT,
+          history: historyFor(boleto, { averageAmountCentavos: null, expectedBillings: [] }),
+        },
+      ],
+      paidVerification: { dossier: lowRisk(), costCentavos: 1500 },
+    });
+
+    const result = await run(boleto, harness);
+
+    expect(result.decisao).toBe(DECISIONS.confirmarAntes);
+    expect(result.motivo).toMatch(/comparar o valor/i);
+    expect(result.verificacaoPaga.necessaria).toBe(true);
+    expect(result.verificacaoPaga.deveComprar).toBe(false);
+    expect(result.verificacaoPaga.custoCentavos).toBe(1500);
+    expect(harness.state.paidVerificationCalls).toHaveLength(1);
+    expect(harness.state.paidVerificationCalls[0]?.queryType).toBe('full');
   });
 });
 

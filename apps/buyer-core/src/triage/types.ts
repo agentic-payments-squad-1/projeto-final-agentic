@@ -47,6 +47,8 @@ export interface SupplierHistory {
 
 export type DossierRiskLevel = 'low' | 'high';
 
+export type DossierQueryType = 'basic' | 'full';
+
 export interface PaidDossierResult {
   cnpj: string;
   riskLevel: DossierRiskLevel;
@@ -62,6 +64,7 @@ export interface PaidVerificationResult {
 export interface CachedDossier {
   dossier: PaidDossierResult;
   cachedAt: string;
+  queryType: DossierQueryType;
 }
 
 export type DivergenceField = 'fornecedor' | 'banco' | 'valor' | 'cobrancaEsperada';

@@ -4,6 +4,7 @@ import {
   type CachedDossier,
   type Comparison,
   type Divergence,
+  type DossierQueryType,
   type ExpectedBilling,
   type NormalizedBoleto,
   type PaidDossierResult,
@@ -26,6 +27,14 @@ const normalizeCategory = (value: string): string => value.trim().toLowerCase();
 const roundTwo = (value: number): number => Math.round(value * 100) / 100;
 
 const isValidCnpj = (value: string): boolean => /^\d{14}$/.test(value);
+
+export const dossierQueryTypeFor = (valorAlto: boolean): DossierQueryType =>
+  valorAlto ? 'full' : 'basic';
+
+const cachedDossierSatisfies = (
+  entry: CachedDossier,
+  required: DossierQueryType,
+): boolean => entry.queryType === 'full' || entry.queryType === required;
 
 const buildBaseComparison = (boleto: NormalizedBoleto): Comparison => ({
   cnpjImpresso: normalizeCnpj(boleto.beneficiarioCnpj),
@@ -303,6 +312,9 @@ export const triageBoleto = async (
   const fornecedorDesconhecido = supplier === null;
   const divergente = divergences.some((divergence) => divergence.campo !== 'fornecedor');
   const valorAlto = comparison.valor.valorAlto;
+  const semReferenciaValor =
+    comparison.valor.mediaCentavos === null &&
+    comparison.cobrancaEsperada.esperadas.length === 0;
   const necessaria = fornecedorDesconhecido || divergente || valorAlto;
 
   verification.contexto = {
@@ -314,6 +326,16 @@ export const triageBoleto = async (
   if (!necessaria) {
     verification.necessaria = false;
     verification.deveComprar = false;
+    if (semReferenciaValor) {
+      verification.motivo =
+        'não há histórico de pagamentos nem cobrança prevista para comparar o valor';
+      verification.motivoNaoComprar =
+        'resultado definido pela conferência gratuita (sem referência de valor)';
+      return finish(
+        DECISIONS.confirmarAntes,
+        'Não há histórico de pagamentos nem cobrança prevista para comparar o valor',
+      );
+    }
     verification.motivo = 'conferência gratuita concluída sem necessidade de verificação paga';
     return finish(
       DECISIONS.podePagar,
@@ -324,6 +346,7 @@ export const triageBoleto = async (
   verification.necessaria = true;
   verification.cache.consultado = true;
 
+  const queryType = dossierQueryTypeFor(valorAlto);
   const cached = await deps.dossierCache.get(tenantId, recipient);
   const cacheEvaluation = evaluateCache(cached, deps.clock.now());
   verification.cache.idadeDias = cacheEvaluation.idadeDias;
@@ -332,7 +355,12 @@ export const triageBoleto = async (
   let dossierOrigin: 'cache' | 'consulta' | null = null;
   let costCentavos = 0;
 
-  if (cacheEvaluation.valid && cached && normalizeCnpj(cached.dossier.cnpj) === recipient) {
+  if (
+    cacheEvaluation.valid &&
+    cached &&
+    normalizeCnpj(cached.dossier.cnpj) === recipient &&
+    cachedDossierSatisfies(cached, queryType)
+  ) {
     dossier = cached.dossier;
     dossierOrigin = 'cache';
     verification.cache.utilizado = true;
@@ -348,6 +376,7 @@ export const triageBoleto = async (
       await deps.dossierCache.set(tenantId, recipient, {
         dossier,
         cachedAt: deps.clock.now().toISOString(),
+        queryType,
       });
     }
   }
@@ -398,6 +427,15 @@ export const triageBoleto = async (
     return finish(
       DECISIONS.confirmarAntes,
       'Há divergência ou fornecedor desconhecido, sem risco alto no dossiê',
+    );
+  }
+
+  if (semReferenciaValor) {
+    verification.motivo =
+      'dossiê indica risco baixo, mas não há referência para comparar o valor';
+    return finish(
+      DECISIONS.confirmarAntes,
+      'Não há histórico de pagamentos nem cobrança prevista para comparar o valor',
     );
   }
 

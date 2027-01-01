@@ -1,6 +1,47 @@
-import { triageBoleto } from './engine';
+import { dossierQueryTypeFor, normalizeCnpj, triageBoleto } from './engine';
 import type { AnalyzeBoletoDependencies } from './ports';
 import type { NormalizedBoleto, PaidVerificationResult, TriageResult } from './types';
+
+type FlightStatus = 'verified' | 'unavailable' | 'incompatible';
+
+interface FlightResult {
+  status: FlightStatus;
+  result: TriageResult;
+}
+
+const flightsByDependencies = new WeakMap<
+  AnalyzeBoletoDependencies,
+  Map<string, Promise<FlightResult>>
+>();
+
+const flightsFor = (
+  deps: AnalyzeBoletoDependencies,
+): Map<string, Promise<FlightResult>> => {
+  let flights = flightsByDependencies.get(deps);
+  if (!flights) {
+    flights = new Map();
+    flightsByDependencies.set(deps, flights);
+  }
+  return flights;
+};
+
+const unavailableResult = (firstPass: TriageResult): TriageResult => ({
+  ...firstPass,
+  verificacaoPaga: {
+    ...firstPass.verificacaoPaga,
+    deveComprar: false,
+    motivoNaoComprar: 'não foi possível obter a verificação paga',
+  },
+});
+
+const incompatibleResult = (result: TriageResult): TriageResult => ({
+  ...result,
+  verificacaoPaga: {
+    ...result.verificacaoPaga,
+    deveComprar: false,
+    motivoNaoComprar: 'verificação paga retornou dossiê incompatível',
+  },
+});
 
 export const analyzeBoleto = async (
   tenantId: string,
@@ -17,44 +58,58 @@ export const analyzeBoleto = async (
     return firstPass;
   }
 
-  let outcome: PaidVerificationResult | null = null;
-  try {
-    outcome = await deps.paidVerification.verify({
-      tenantId,
-      boleto,
-      cnpj,
-      motivo: firstPass.verificacaoPaga.motivo,
-      contexto: firstPass.verificacaoPaga.contexto,
-    });
-  } catch {
-    outcome = null;
+  const flights = flightsFor(deps);
+  const key = `${tenantId}\u0000${normalizeCnpj(cnpj)}`;
+  const existing = flights.get(key);
+  if (existing) {
+    const flight = await existing.catch(() => null);
+    if (!flight || flight.status === 'unavailable') {
+      return unavailableResult(firstPass);
+    }
+    if (flight.status === 'incompatible') {
+      return incompatibleResult(firstPass);
+    }
+    return analyzeBoleto(tenantId, boleto, deps);
   }
 
-  if (!outcome) {
-    return {
-      ...firstPass,
-      verificacaoPaga: {
-        ...firstPass.verificacaoPaga,
-        deveComprar: false,
-        motivoNaoComprar: 'não foi possível obter a verificação paga',
-      },
-    };
-  }
+  const flight = Promise.resolve().then(async (): Promise<FlightResult> => {
+    try {
+      let outcome: PaidVerificationResult | null = null;
+      try {
+        outcome = await deps.paidVerification.verify({
+          tenantId,
+          boleto,
+          cnpj,
+          motivo: firstPass.verificacaoPaga.motivo,
+          contexto: firstPass.verificacaoPaga.contexto,
+          queryType: dossierQueryTypeFor(firstPass.verificacaoPaga.contexto.valorAlto),
+        });
+      } catch {
+        outcome = null;
+      }
 
-  const finalPass = await triageBoleto(tenantId, boleto, deps, {
-    paidVerification: outcome,
+      if (!outcome) {
+        return { status: 'unavailable', result: unavailableResult(firstPass) };
+      }
+
+      const finalPass = await triageBoleto(tenantId, boleto, deps, {
+        paidVerification: outcome,
+      });
+
+      if (finalPass.verificacaoPaga.deveComprar) {
+        return { status: 'incompatible', result: incompatibleResult(finalPass) };
+      }
+
+      if (finalPass.verificacaoPaga.dossie.utilizado) {
+        return { status: 'verified', result: finalPass };
+      }
+
+      return { status: 'incompatible', result: incompatibleResult(finalPass) };
+    } finally {
+      flights.delete(key);
+    }
   });
 
-  if (finalPass.verificacaoPaga.deveComprar) {
-    return {
-      ...finalPass,
-      verificacaoPaga: {
-        ...finalPass.verificacaoPaga,
-        deveComprar: false,
-        motivoNaoComprar: 'verificação paga retornou dossiê incompatível',
-      },
-    };
-  }
-
-  return finalPass;
+  flights.set(key, flight);
+  return (await flight).result;
 };

@@ -4,6 +4,7 @@ import {
   BUSINESS_RULES,
   DECISIONS,
   type PaidDossierResult,
+  type PaidVerificationResult,
 } from '../src/triage/index';
 import {
   BASE_NOW,
@@ -232,5 +233,112 @@ describe('RF11 - cache de dossiê por CNPJ por 30 dias', () => {
     expect(harness.state.cacheGetCalls).toHaveLength(0);
     expect(harness.state.cacheSetCalls).toHaveLength(0);
     expect(harness.state.paidVerificationCalls).toHaveLength(0);
+  });
+
+  it('grava no cache o tipo da consulta feita', async () => {
+    const boleto = makeBoleto({ valorCentavos: 1_000_000 });
+    const harness = createMatchedHarness(boleto, {
+      now: BASE_NOW,
+      paidVerification: { dossier: lowRisk(), costCentavos: 1500 },
+    });
+
+    await analyzeBoleto(TENANT, boleto, harness.deps);
+
+    expect(harness.state.cacheSetCalls).toHaveLength(1);
+    expect(harness.state.cacheSetCalls[0]?.entry.queryType).toBe('full');
+  });
+
+  it('não reaproveita consulta básica em boleto de valor alto que exige dossiê completo', async () => {
+    const boleto = makeBoleto({ valorCentavos: 1_000_000 });
+    const harness = createMatchedHarness(boleto, {
+      now: BASE_NOW,
+      cached: [
+        {
+          tenantId: TENANT,
+          cnpj: KNOWN_CNPJ,
+          dossier: lowRisk(),
+          cachedAt: new Date(BASE_NOW.getTime() - DAY_MS).toISOString(),
+          queryType: 'basic',
+        },
+      ],
+      paidVerification: { dossier: lowRisk(), costCentavos: 1500 },
+    });
+
+    const result = await analyzeBoleto(TENANT, boleto, harness.deps);
+
+    expect(result.decisao).toBe(DECISIONS.podePagar);
+    expect(result.verificacaoPaga.cache.consultado).toBe(true);
+    expect(result.verificacaoPaga.cache.utilizado).toBe(false);
+    expect(result.verificacaoPaga.dossie.origem).toBe('consulta');
+    expect(result.verificacaoPaga.custoCentavos).toBe(1500);
+    expect(harness.state.paidVerificationCalls).toHaveLength(1);
+    expect(harness.state.paidVerificationCalls[0]?.queryType).toBe('full');
+    expect(harness.state.cacheSetCalls).toHaveLength(1);
+    expect(harness.state.cacheSetCalls[0]?.entry.queryType).toBe('full');
+  });
+
+  it('reaproveita consulta básica em boleto de valor normal', async () => {
+    const boleto = makeBoleto();
+    const harness = createHarness({
+      now: BASE_NOW,
+      recipients: { [boleto.linhaDigitavel]: KNOWN_CNPJ },
+      suppliers: [],
+      histories: [],
+      cached: [
+        {
+          tenantId: TENANT,
+          cnpj: KNOWN_CNPJ,
+          dossier: lowRisk(),
+          cachedAt: new Date(BASE_NOW.getTime() - DAY_MS).toISOString(),
+          queryType: 'basic',
+        },
+      ],
+      paidVerification: { dossier: highRisk(), costCentavos: 1500 },
+    });
+
+    const result = await analyzeBoleto(TENANT, boleto, harness.deps);
+
+    expect(result.decisao).toBe(DECISIONS.confirmarAntes);
+    expect(result.verificacaoPaga.cache.utilizado).toBe(true);
+    expect(result.verificacaoPaga.dossie.origem).toBe('cache');
+    expect(result.verificacaoPaga.custoCentavos).toBe(0);
+    expect(harness.state.paidVerificationCalls).toHaveLength(0);
+  });
+});
+
+describe('NF - compra única em andamento por empresa e CNPJ', () => {
+  it('reaproveita uma compra em andamento para o mesmo tenant e CNPJ', async () => {
+    const boleto = makeBoleto({ valorCentavos: 1_000_000 });
+    let resolveVerify!: (result: PaidVerificationResult) => void;
+    const pending = new Promise<PaidVerificationResult>((resolve) => {
+      resolveVerify = resolve;
+    });
+    const harness = createMatchedHarness(boleto, {
+      now: BASE_NOW,
+      paidVerification: () => pending,
+    });
+
+    const analyses = Promise.all([
+      analyzeBoleto(TENANT, boleto, harness.deps),
+      analyzeBoleto(TENANT, boleto, harness.deps),
+      analyzeBoleto(TENANT, boleto, harness.deps),
+    ]);
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(harness.state.paidVerificationCalls).toHaveLength(1);
+
+    resolveVerify({ dossier: lowRisk(), costCentavos: 1500 });
+    const results = await analyses;
+
+    expect(harness.state.paidVerificationCalls).toHaveLength(1);
+    expect(harness.state.cacheSetCalls).toHaveLength(1);
+    expect(results.map((result) => result.decisao)).toEqual([
+      DECISIONS.podePagar,
+      DECISIONS.podePagar,
+      DECISIONS.podePagar,
+    ]);
+    expect(
+      results.reduce((total, result) => total + result.verificacaoPaga.custoCentavos, 0),
+    ).toBe(1500);
   });
 });

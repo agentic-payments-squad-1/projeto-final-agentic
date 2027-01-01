@@ -1,4 +1,4 @@
 export * from './types';
 export * from './ports';
-export { triageBoleto, normalizeCnpj } from './engine';
+export { triageBoleto, normalizeCnpj, dossierQueryTypeFor } from './engine';
 export { analyzeBoleto } from './service';

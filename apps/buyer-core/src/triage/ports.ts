@@ -1,5 +1,6 @@
 import type {
   CachedDossier,
+  DossierQueryType,
   NormalizedBoleto,
   PaidVerificationResult,
   SupplierHistory,
@@ -43,6 +44,7 @@ export interface PaidVerificationRequest {
   cnpj: string;
   motivo: string;
   contexto: VerificationContext;
+  queryType: DossierQueryType;
 }
 
 export interface PaidVerificationPort {
