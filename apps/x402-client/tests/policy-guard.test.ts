@@ -43,7 +43,27 @@ const montar = (
   };
   const reserve = vi.fn().mockResolvedValue(resposta);
   const guard = criarPolicyGuard(
-    [{ providerId: 'confere-seller', origem: 'https://seller.test', payTo: VENDEDOR }],
+    [
+      {
+        providerId: 'confere-seller',
+        origem: 'https://seller.test',
+        payTo: VENDEDOR,
+        recursos: {
+          consulta_basica: {
+            offerId: 'consulta-basica',
+            caminho: '/v1/risk-dossier',
+            precoCentavos: { min: 30, max: 50 },
+            maximoUsdcAtomico: 1_000n,
+          },
+          dossie_completo: {
+            offerId: 'dossie-completo',
+            caminho: '/v1/risk-dossier',
+            precoCentavos: { min: 1_000, max: 1_500 },
+            maximoUsdcAtomico: TETO_USDC_ATOMICO,
+          },
+        },
+      },
+    ],
     { reserve },
   );
   return { guard, pedido, reserve };
@@ -93,6 +113,11 @@ describe('policy guard: compra aprovada', () => {
     expect((await guard.autorizar(pedido)).status).toBe('aprovado');
   });
 
+  it.each([1_000, 1_500])('aceita o preço no limite da faixa: %i centavos', async (preco) => {
+    const { guard, pedido } = montar({ oferta: { precoReferenciaCentavos: preco } });
+    expect((await guard.autorizar(pedido)).status).toBe('aprovado');
+  });
+
   it('escolhe a cobrança igual à oferta quando o 402 traz várias', async () => {
     const { guard, pedido } = montar({
       exigencias: [
@@ -130,6 +155,34 @@ describe('policy guard: bloqueia sem reservar', () => {
     ['site disfarçado no usuário da URL', { url: 'https://seller.test@golpe.test/' }, 'ORIGEM_NAO_PERMITIDA'],
     ['http no lugar de https', { url: 'http://seller.test/v1' }, 'ORIGEM_NAO_PERMITIDA'],
     ['URL inválida', { url: 'v1/risk-dossier' }, 'ORIGEM_NAO_PERMITIDA'],
+    ['produto inventado', { offerId: 'inventada' }, 'OFERTA_NAO_CADASTRADA'],
+    ['outro caminho', { url: 'https://seller.test/outro' }, 'OFERTA_NAO_CADASTRADA'],
+    [
+      'parâmetro a mais no endereço',
+      { url: 'https://seller.test/v1/risk-dossier?x=1' },
+      'OFERTA_NAO_CADASTRADA',
+    ],
+    [
+      '1 centavo cobrando 1 USDC',
+      { precoReferenciaCentavos: 1, ...pagamento({ amount: '1000000' }) },
+      'PRECO_FORA_DO_CADASTRO',
+    ],
+    ['preço abaixo da faixa', { precoReferenciaCentavos: 999 }, 'PRECO_FORA_DO_CADASTRO'],
+    ['preço acima da faixa', { precoReferenciaCentavos: 1_501 }, 'PRECO_FORA_DO_CADASTRO'],
+    [
+      'básica com preço de completo',
+      { offerId: 'consulta-basica', ...pagamento({ amount: '1000' }) },
+      'PRECO_FORA_DO_CADASTRO',
+    ],
+    [
+      'básica cobrando USDC demais',
+      {
+        offerId: 'consulta-basica',
+        precoReferenciaCentavos: 36,
+        ...pagamento({ amount: '1001' }),
+      },
+      'PRECO_FORA_DO_CADASTRO',
+    ],
     ['preço zero', { precoReferenciaCentavos: 0 }, 'VALOR_INVALIDO'],
     ['preço negativo', { precoReferenciaCentavos: -1 }, 'VALOR_INVALIDO'],
     ['preço quebrado', { precoReferenciaCentavos: 14.03 }, 'VALOR_INVALIDO'],

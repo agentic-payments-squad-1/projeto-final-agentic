@@ -67,6 +67,23 @@ export interface ResultadoDaAssinatura {
 
 export type ContaPagadora = Pick<LocalAccount, 'address' | 'signTypedData'>;
 
+/** Impede que uma tarefa receba a assinatura de outra compra. */
+const conferirMesmaCompra = (registro: AutorizacaoAssinada, ordem: OrdemDePagamento): void => {
+  const mesma =
+    registro.mandateId === ordem.mandateId &&
+    registro.providerId === ordem.providerId &&
+    registro.offerId === ordem.offerId &&
+    registro.url === ordem.url &&
+    registro.precoReferenciaCentavos === ordem.precoReferenciaCentavos &&
+    registro.network === ordem.network &&
+    isAddressEqual(registro.asset, ordem.asset) &&
+    isAddressEqual(registro.autorizacao.to, ordem.payTo) &&
+    registro.autorizacao.value === ordem.valorAtomico.toString();
+  if (!mesma) {
+    throw new Error('Já existe uma autorização de outra compra nesta tarefa. Use outro toolUseId.');
+  }
+};
+
 /**
  * Assina uma ordem aprovada e só devolve a assinatura depois de gravada (RF25). Se a gravação
  * falhar, o erro sobe e nada pode ser enviado.
@@ -78,7 +95,10 @@ export const criarAssinador = (
 ) => ({
   async assinar(ordem: OrdemDePagamento): Promise<ResultadoDaAssinatura> {
     const existente = await repositorio.buscar(ordem.taskId, ordem.toolUseId);
-    if (existente) return { registro: existente, nova: false };
+    if (existente) {
+      conferirMesmaCompra(existente, ordem);
+      return { registro: existente, nova: false };
+    }
 
     if (isAddressEqual(conta.address, ordem.payTo)) {
       throw new Error('A carteira do comprador e a do vendedor não podem ser a mesma.');
@@ -128,6 +148,7 @@ export const criarAssinador = (
     // Outra execução gravou primeiro: a assinatura feita aqui é descartada e vale a gravada.
     const vencedora = await repositorio.buscar(ordem.taskId, ordem.toolUseId);
     if (!vencedora) throw new Error('A autorização gravada não foi encontrada.');
+    conferirMesmaCompra(vencedora, ordem);
     return { registro: vencedora, nova: false };
   },
 });

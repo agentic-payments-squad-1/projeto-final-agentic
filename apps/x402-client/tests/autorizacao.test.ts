@@ -9,7 +9,7 @@ import {
   TIPOS_EIP3009,
   type AutorizacaoAssinada,
 } from '../src/autorizacao';
-import { criarPolicyGuard, type OrdemDePagamento } from '../src/policy-guard';
+import { criarPolicyGuard, type Oferta, type OrdemDePagamento } from '../src/policy-guard';
 import { REDE_CAIP2, USDC } from '../src/rede';
 
 const VENDEDOR = '0x1111111111111111111111111111111111111111';
@@ -17,10 +17,34 @@ const AGORA = new Date('2026-12-31T15:00:00.500Z');
 const AGORA_SEGUNDOS = Math.floor(AGORA.getTime() / 1000);
 
 /** Ordem de verdade, saída do Policy Guard. */
-const criarOrdem = async (taskId = 't1', payTo: `0x${string}` = VENDEDOR) => {
+const criarOrdem = async (
+  taskId = 't1',
+  payTo: `0x${string}` = VENDEDOR,
+  mudancas: Partial<Oferta> = {},
+) => {
   const termos = { scheme: 'exact', network: REDE_CAIP2, asset: USDC, payTo, amount: '10000' };
   const guard = criarPolicyGuard(
-    [{ providerId: 'seller', origem: 'https://seller.test', payTo }],
+    [
+      {
+        providerId: 'seller',
+        origem: 'https://seller.test',
+        payTo,
+        recursos: {
+          consulta_basica: {
+            offerId: 'consulta-basica',
+            caminho: '/v1/risk-dossier',
+            precoCentavos: { min: 30, max: 50 },
+            maximoUsdcAtomico: 10_000n,
+          },
+          dossie_completo: {
+            offerId: 'dossie-completo',
+            caminho: '/v1/risk-dossier',
+            precoCentavos: { min: 1_000, max: 1_500 },
+            maximoUsdcAtomico: 10_000n,
+          },
+        },
+      },
+    ],
     { reserve: async () => ({ status: 'reserved' }) },
   );
   const decisao = await guard.autorizar({
@@ -33,6 +57,7 @@ const criarOrdem = async (taskId = 't1', payTo: `0x${string}` = VENDEDOR) => {
       url: 'https://seller.test/v1/risk-dossier',
       precoReferenciaCentavos: 1_403,
       pagamento: termos,
+      ...mudancas,
     },
     exigencias: [{ ...termos, maxTimeoutSeconds: 60 }],
   });
@@ -157,6 +182,23 @@ describe('uma autorização por tarefa (RN08)', () => {
     const segunda = await assinador.assinar(ordem);
     expect(segunda).toEqual({ registro: primeira.registro, nova: false });
     expect(signTypedData).toHaveBeenCalledOnce();
+  });
+
+  const BASICA = { offerId: 'consulta-basica', precoReferenciaCentavos: 36 };
+
+  it('não devolve a assinatura do dossiê para uma consulta básica', async () => {
+    const { assinador, signTypedData } = montar();
+    await assinador.assinar(await criarOrdem());
+    const outra = await criarOrdem('t1', VENDEDOR, BASICA);
+    await expect(assinador.assinar(outra)).rejects.toThrow('outra compra');
+    expect(signTypedData).toHaveBeenCalledOnce();
+  });
+
+  it('compras diferentes ao mesmo tempo na mesma tarefa: só uma vale', async () => {
+    const { assinador } = montar();
+    const ordens = [await criarOrdem(), await criarOrdem('t1', VENDEDOR, BASICA)];
+    const resultados = await Promise.allSettled(ordens.map((ordem) => assinador.assinar(ordem)));
+    expect(resultados.map((item) => item.status).sort()).toEqual(['fulfilled', 'rejected']);
   });
 
   it('chamadas simultâneas terminam com uma única autorização', async () => {

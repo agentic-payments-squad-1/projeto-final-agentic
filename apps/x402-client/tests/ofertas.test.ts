@@ -60,8 +60,18 @@ const abrir = async (providerId: string, responder: RequestListener): Promise<Ve
     origem: `http://127.0.0.1:${port}`,
     payTo: CARTEIRA,
     recursos: {
-      consulta_basica: { offerId: 'consulta-basica', caminho: DOSSIE },
-      dossie_completo: { offerId: 'dossie-completo', caminho: DOSSIE },
+      consulta_basica: {
+        offerId: 'consulta-basica',
+        caminho: DOSSIE,
+        precoCentavos: { min: 30, max: 50 },
+        maximoUsdcAtomico: 20_000n,
+      },
+      dossie_completo: {
+        offerId: 'dossie-completo',
+        caminho: DOSSIE,
+        precoCentavos: { min: 1_000, max: 2_000 },
+        maximoUsdcAtomico: 20_000n,
+      },
     },
   };
 };
@@ -146,10 +156,25 @@ describe('escolha da oferta', () => {
 });
 
 describe('ofertas descartadas', () => {
+  it('uma isca barata demais não impede a compra no outro vendedor', async () => {
+    const vendedores = await Promise.all([
+      vendedorFalso('a', servico(1)),
+      vendedorFalso('b', servico(1_403)),
+    ]);
+    expect((await escolher(vendedores)).oferta?.providerId).toBe('b');
+  });
+
   it.each<[string, unknown, Partial<LimitesDaCompra>, string]>([
     ['sem preço em reais', servico(undefined), {}, 'SEM_PRECO_DE_REFERENCIA'],
     ['com preço em texto', servico('1403'), {}, 'SEM_PRECO_DE_REFERENCIA'],
     ['com preço negativo', servico(-1), {}, 'SEM_PRECO_DE_REFERENCIA'],
+    ['barata demais', servico(1), {}, 'PRECO_FORA_DO_CADASTRO'],
+    [
+      'com USDC demais',
+      servico(1_403, { payment: { ...pagamento, amount: '20001' } }),
+      {},
+      'PRECO_FORA_DO_CADASTRO',
+    ],
     ['acima do teto', servico(1_501), {}, 'ACIMA_DO_TETO_POR_CONSULTA'],
     ['acima do saldo', servico(1_403), { saldoCentavos: 1_402 }, 'ACIMA_DO_SALDO'],
     [

@@ -35,6 +35,7 @@ As consultas à rede têm limite de 10 s por tentativa e até 2 novas tentativas
 | `src/autorizacao.ts` | Assina a ordem (EIP-3009) e só devolve a assinatura depois de gravada |
 
 - O endereço do vendedor e a carteira que recebe mudam de conta para conta: entram pelo cadastro, nunca pelo código.
+- Para cada produto, o cadastro traz `offerId`, `caminho`, a faixa de preço em reais (`precoCentavos`) e o máximo em USDC (`maximoUsdcAtomico`). O que ficar fora é bloqueado, tanto na escolha quanto antes de assinar. Se o vendedor mudar o preço, atualize o cadastro.
 - Limites fixos: 1 USDC de teste por pagamento e autorização válida por até 10 minutos.
 - A oferta precisa trazer `precoReferenciaCentavos`, porque o mandato limita em reais. Sem esse campo, ela é descartada.
 

@@ -10,11 +10,27 @@ export const TETO_USDC_ATOMICO = 1_000_000n;
 /** Autorização curta: se a resposta se perder, a reserva não fica presa por muito tempo. */
 export const VALIDADE_MAXIMA_SEGUNDOS = 600;
 
+export type Produto = 'consulta_basica' | 'dossie_completo';
+
+/**
+ * O que cada produto é no vendedor e quanto pode custar. O caminho sozinho não basta: o seller
+ * publica a básica e a completa no mesmo endereço.
+ */
+export interface Recurso {
+  offerId: string;
+  caminho: string;
+  /** Faixa aceita em reais. Um preço baixo demais esconderia o gasto do limite mensal. */
+  precoCentavos: { min: number; max: number };
+  /** Máximo que pode sair da carteira por este produto, em unidades atômicas do USDC. */
+  maximoUsdcAtomico: bigint;
+}
+
 /** Cadastro mantido por nós. Nunca é preenchido com dados do vendedor ou do chat. */
 export interface FornecedorConfiavel {
   providerId: string;
   origem: string;
   payTo: Address;
+  recursos: Partial<Record<Produto, Recurso>>;
 }
 
 export interface TermosDePagamento {
@@ -72,6 +88,8 @@ export interface Ledger {
 const MENSAGENS = {
   FORNECEDOR_NAO_CADASTRADO: 'Fornecedor fora do cadastro de vendedores confiáveis.',
   ORIGEM_NAO_PERMITIDA: 'O endereço da oferta não é o do fornecedor cadastrado.',
+  OFERTA_NAO_CADASTRADA: 'A oferta não é de um produto cadastrado deste fornecedor.',
+  PRECO_FORA_DO_CADASTRO: 'O preço em reais ou em USDC está fora do cadastrado para o produto.',
   ESQUEMA_NAO_PERMITIDO: 'Só é aceito o esquema de pagamento "exact".',
   REDE_NAO_PERMITIDA: 'Só é aceita a rede de teste Base Sepolia.',
   ATIVO_NAO_PERMITIDO: 'Só é aceito o USDC de teste da Base Sepolia.',
@@ -138,6 +156,16 @@ export const conferirTermos = (
   return undefined;
 };
 
+/** Os dois preços vêm do vendedor: conferir só um deles deixaria o outro livre. */
+export const precoDentroDoCadastro = (
+  recurso: Recurso,
+  precoReferenciaCentavos: number,
+  valorAtomico: bigint,
+): boolean =>
+  precoReferenciaCentavos >= recurso.precoCentavos.min &&
+  precoReferenciaCentavos <= recurso.precoCentavos.max &&
+  valorAtomico <= recurso.maximoUsdcAtomico;
+
 /**
  * Última barreira antes de assinar (RN06, RN07). Compara a oferta e o 402 com o nosso cadastro e,
  * se tudo bater, reserva o valor no ledger. Se o ledger falhar, o erro sobe e nada é assinado.
@@ -150,12 +178,21 @@ export const criarPolicyGuard = (fornecedores: readonly FornecedorConfiavel[], l
     const fornecedor = fornecedores.find((item) => item.providerId === providerId);
     if (!fornecedor) return bloquear('FORNECEDOR_NAO_CADASTRADO');
     if (origemDe(url) !== new URL(fornecedor.origem).origin) return bloquear('ORIGEM_NAO_PERMITIDA');
+    const recurso = Object.values(fornecedor.recursos).find(
+      (item) =>
+        item.offerId === offerId && new URL(item.caminho, fornecedor.origem).href === url,
+    );
+    if (!recurso) return bloquear('OFERTA_NAO_CADASTRADA');
     if (!Number.isSafeInteger(precoReferenciaCentavos) || precoReferenciaCentavos <= 0) {
       return bloquear('VALOR_INVALIDO');
     }
 
     const problemaNaOferta = conferirTermos(pagamento, fornecedor);
     if (problemaNaOferta) return bloquear(problemaNaOferta);
+    const valorAtomico = BigInt(pagamento.amount);
+    if (!precoDentroDoCadastro(recurso, precoReferenciaCentavos, valorAtomico)) {
+      return bloquear('PRECO_FORA_DO_CADASTRO');
+    }
 
     // Com uma única cobrança, informa o motivo exato (por exemplo, destino trocado).
     const [unica] = pedido.exigencias;
@@ -164,7 +201,6 @@ export const criarPolicyGuard = (fornecedores: readonly FornecedorConfiavel[], l
       if (problemaNaCobranca) return bloquear(problemaNaCobranca);
     }
 
-    const valorAtomico = BigInt(pagamento.amount);
     const exigencia = pedido.exigencias.find(
       (item) => !conferirTermos(item, fornecedor) && BigInt(item.amount) === valorAtomico,
     );

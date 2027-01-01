@@ -1,28 +1,19 @@
 import {
   conferirTermos,
+  precoDentroDoCadastro,
   type FornecedorConfiavel,
   type MotivoLocal,
   type Oferta,
+  type Produto,
+  type Recurso,
 } from './policy-guard';
 
 export const CAMINHO_DESCOBERTA = '/.well-known/x402';
 export const DESCOBERTA_TIMEOUT_MS = 5_000;
 export const MANIFESTO_MAXIMO_BYTES = 64 * 1024;
 
-export type Produto = 'consulta_basica' | 'dossie_completo';
-
-export interface Recurso {
-  offerId: string;
-  caminho: string;
-}
-
-/**
- * O que cada produto é no vendedor vem do nosso cadastro, nunca da descrição escrita por ele.
- * O caminho sozinho não basta: o seller publica a básica e a completa no mesmo endereço.
- */
-export interface Vendedor extends FornecedorConfiavel {
-  recursos: Partial<Record<Produto, Recurso>>;
-}
+export type { Produto, Recurso };
+export type Vendedor = FornecedorConfiavel;
 
 /** Limites do mandato, lidos do Buyer Core. O ledger confere tudo de novo ao reservar. */
 export interface LimitesDaCompra {
@@ -106,6 +97,9 @@ const avaliar = (
   };
   const problema = conferirTermos(pagamento, vendedor);
   if (problema) return problema;
+  if (!precoDentroDoCadastro(recurso, preco, BigInt(pagamento.amount))) {
+    return 'PRECO_FORA_DO_CADASTRO';
+  }
   if (preco > limites.maxPorConsultaCentavos) return 'ACIMA_DO_TETO_POR_CONSULTA';
   if (preco > limites.saldoCentavos) return 'ACIMA_DO_SALDO';
   return {
