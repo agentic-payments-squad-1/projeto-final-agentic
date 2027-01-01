@@ -2,8 +2,9 @@ import { App } from 'aws-cdk-lib';
 import { Match, Template } from 'aws-cdk-lib/assertions';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import { readFileSync } from 'node:fs';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { handler } from '../lambdas/provisoria.js';
+import { handler as sellerHandler } from '../lambdas/seller.js';
 import { montarConfere } from '../lib/confere.js';
 import { ROTAS_DO_BUYER } from '../lib/rotas.js';
 
@@ -148,5 +149,107 @@ describe('Lambda provisória', () => {
   it('responde /health e avisa que o resto ainda não existe', async () => {
     expect((await handler({ rawPath: '/health' })).statusCode).toBe(200);
     expect((await handler({ rawPath: '/v1/audit' })).statusCode).toBe(501);
+  });
+});
+
+describe('descoberta do Seller', () => {
+  const variaveis = {
+    SELLER_PAY_TO: process.env.SELLER_PAY_TO,
+    SELLER_ASSET: process.env.SELLER_ASSET,
+    SELLER_BASIC_AMOUNT: process.env.SELLER_BASIC_AMOUNT,
+    SELLER_FULL_AMOUNT: process.env.SELLER_FULL_AMOUNT,
+  };
+
+  beforeAll(() => {
+    process.env.SELLER_PAY_TO = '0x1111111111111111111111111111111111111111';
+    process.env.SELLER_ASSET = '0x036CbD53842c5426634e7929541eC2318f3dCF7e';
+    process.env.SELLER_BASIC_AMOUNT = '360';
+    process.env.SELLER_FULL_AMOUNT = '14030';
+  });
+
+  it('liga os parâmetros obrigatórios do deploy ao ambiente da Lambda Seller', () => {
+    const parametros = seller.toJSON().Parameters;
+    expect(Object.keys(parametros)).toEqual(
+      expect.arrayContaining(['SellerPayTo', 'SellerAsset', 'SellerBasicAmount', 'SellerFullAmount']),
+    );
+    expect(parametros.SellerPayTo.AllowedPattern).toBe('^0x[0-9a-fA-F]{40}$');
+    expect(parametros.SellerAsset.AllowedPattern).toBe('^0x[0-9a-fA-F]{40}$');
+    seller.hasResourceProperties('AWS::Lambda::Function', {
+      Environment: {
+        Variables: Match.objectLike({
+          SERVICO: 'seller',
+          SELLER_PAY_TO: { Ref: 'SellerPayTo' },
+          SELLER_ASSET: { Ref: 'SellerAsset' },
+          SELLER_BASIC_AMOUNT: { Ref: 'SellerBasicAmount' },
+          SELLER_FULL_AMOUNT: { Ref: 'SellerFullAmount' },
+        }),
+      },
+    });
+  });
+
+  it('publica o mesmo manifesto nas duas rotas e inclui as duas ofertas', async () => {
+    const respostas = await Promise.all([
+      sellerHandler({ rawPath: '/.well-known/x402' }),
+      sellerHandler({ rawPath: '/.well-known/x402.json' }),
+    ]);
+
+    expect(respostas[0]?.statusCode).toBe(200);
+    expect(respostas[1]?.statusCode).toBe(200);
+    expect(respostas[0]?.body).toBe(respostas[1]?.body);
+
+    const manifesto = JSON.parse(respostas[0]!.body);
+    expect(manifesto.network).toBe('eip155:84532');
+    expect(manifesto.payTo).toBe('0x1111111111111111111111111111111111111111');
+    expect(manifesto.services.map((oferta: { payment: { asset: string } }) => oferta.payment.asset)).toEqual([
+      '0x036CbD53842c5426634e7929541eC2318f3dCF7e',
+      '0x036CbD53842c5426634e7929541eC2318f3dCF7e',
+    ]);
+    expect(manifesto.services.map((oferta: { offerId: string }) => oferta.offerId)).toEqual([
+      'consulta-basica',
+      'dossie-completo',
+    ]);
+    expect(manifesto.services.map((oferta: { precoReferenciaCentavos: number }) => oferta.precoReferenciaCentavos)).toEqual([
+      36,
+      1403,
+    ]);
+    expect(manifesto.services.map((oferta: { payment: { amount: string } }) => oferta.payment.amount)).toEqual([
+      '360',
+      '14030',
+    ]);
+  });
+
+  it('responde /health sem depender dos parâmetros de oferta', async () => {
+    expect((await sellerHandler({ rawPath: '/health' })).statusCode).toBe(200);
+  });
+
+  it('falha explicitamente quando a configuração não é válida', async () => {
+    process.env.SELLER_PAY_TO = '%SELLER_PAY_TO%';
+    await expect(sellerHandler({ rawPath: '/.well-known/x402' })).rejects.toThrow(
+      'SELLER_PAY_TO deve ser um endereço EVM válido.',
+    );
+    process.env.SELLER_PAY_TO = '0x1111111111111111111111111111111111111111';
+
+    process.env.SELLER_ASSET = 'eip155:84532/erc20:0x036CbD53842c5426634e7929541eC2318f3dCF7e';
+    await expect(sellerHandler({ rawPath: '/.well-known/x402' })).rejects.toThrow(
+      'SELLER_ASSET deve ser um endereço de contrato EVM válido.',
+    );
+    process.env.SELLER_ASSET = '0x036CbD53842c5426634e7929541eC2318f3dCF7e';
+
+    process.env.SELLER_FULL_AMOUNT = '100';
+    await expect(sellerHandler({ rawPath: '/.well-known/x402' })).rejects.toThrow(
+      'SELLER_FULL_AMOUNT deve ser maior que SELLER_BASIC_AMOUNT',
+    );
+    process.env.SELLER_FULL_AMOUNT = '14030';
+  });
+
+  it('preserva 501 para rotas Seller ainda não implementadas nesta etapa', async () => {
+    expect((await sellerHandler({ rawPath: '/v1/risk-dossier' })).statusCode).toBe(501);
+  });
+
+  afterAll(() => {
+    for (const [nome, valor] of Object.entries(variaveis)) {
+      if (valor === undefined) delete process.env[nome];
+      else process.env[nome] = valor;
+    }
   });
 });

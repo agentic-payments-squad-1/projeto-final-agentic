@@ -35,7 +35,7 @@ Toda mudança entra na `main` por pull request, com a aprovação de pelo menos 
 
 ## Infraestrutura
 
-A base na AWS está em [`infra/`](infra/), em CDK com TypeScript: login (Cognito), duas APIs, duas tabelas, segredos e o endereço do site. **Ainda não foi publicada**, e as APIs respondem só `/health` até o código do Buyer e do Seller entrar.
+A base na AWS está em [`infra/`](infra/), em CDK com TypeScript: login (Cognito), duas APIs, duas tabelas, segredos e o endereço do site. **Ainda não foi publicada.** A Lambda do Seller publica `/health` e as duas rotas de descoberta quando implantada com seus parâmetros; o Buyer e o endpoint `POST /v1/risk-dossier` ainda não estão completos nesta integração.
 
 ```bash
 cd infra && npm ci && npm test    # não precisa de conta AWS

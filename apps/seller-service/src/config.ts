@@ -29,6 +29,7 @@ export type SellerConfig = z.infer<typeof SellerConfigSchema>;
 
 export interface Offer {
   offerId: 'consulta-basica' | 'dossie-completo';
+  precoReferenciaCentavos: number;
   name: string;
   method: string;
   path: string;
