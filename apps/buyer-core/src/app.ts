@@ -14,6 +14,7 @@ import { health } from './routes/health';
 import { createSeedData } from './seed/seed-data';
 import { createAnalyzeBoletoService } from './services/analyze-boleto';
 import type { MandateDefaults } from './services/mandate-service';
+import type { DossierCache, PaidVerificationPort } from './triage';
 import {
   createHeaderTenantResolver,
   createTenantMiddleware,
@@ -28,6 +29,8 @@ export interface AppDependencies {
   buyerCore?: BuyerCore;
   mandateSigner?: MandateSigner;
   mandateDefaults?: Partial<MandateDefaults>;
+  paidVerification?: PaidVerificationPort;
+  dossierCache?: DossierCache;
 }
 
 export function createApp(deps: AppDependencies): Express {
@@ -40,6 +43,8 @@ export function createApp(deps: AppDependencies): Express {
     repository: deps.repository,
     recipientLookup: deps.recipientLookup,
     clock: deps.clock,
+    paidVerification: deps.paidVerification,
+    dossierCache: deps.dossierCache,
   });
   const buyerClock: Clock = deps.clock ? { now: () => deps.clock!() } : systemClock;
   const buyerCore =
@@ -84,6 +89,8 @@ export function createApp(deps: AppDependencies): Express {
 export interface CreateDefaultAppOptions {
   buyerCore?: BuyerCore;
   tenantResolver?: TenantResolver;
+  paidVerification?: PaidVerificationPort;
+  dossierCache?: DossierCache;
 }
 
 export function createDefaultApp(options: CreateDefaultAppOptions = {}): Express {
@@ -95,5 +102,7 @@ export function createDefaultApp(options: CreateDefaultAppOptions = {}): Express
       options.tenantResolver ??
       createHeaderTenantResolver(process.env.BUYER_TENANT_HEADER ?? 'x-company-id'),
     buyerCore: options.buyerCore,
+    paidVerification: options.paidVerification,
+    dossierCache: options.dossierCache,
   });
 }

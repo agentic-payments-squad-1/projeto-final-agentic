@@ -100,7 +100,16 @@ describe('POST /v1/boletos/analyze', () => {
     expect(body.parsed.vencimento).toBe('2027-01-15');
     expect(body.cnpjQueRecebe).toBe('11222333000181');
     expect(body.paid).toEqual({ isPaid: false, paidAt: null, paymentId: null });
-    expect(body.classification).toBeNull();
+    expect(body.classification).toBe('Pode pagar');
+    expect(body.decisao).toBe('Pode pagar');
+    expect(body.motivo).toMatch(/Todos os dados conferem/i);
+    expect(body.comparacao.fornecedor.conhecido).toBe(true);
+    expect(body.comparacao.banco.confere).toBe(true);
+    expect(body.comparacao.valor.dentroDoLimite).toBe(true);
+    expect(body.comparacao.cobrancaEsperada.confere).toBe(true);
+    expect(body.comparacao.divergencias).toEqual([]);
+    expect(body.verificacaoPaga.necessaria).toBe(false);
+    expect(body.verificacaoPaga.custoCentavos).toBe(0);
     expect(body.reasons).toEqual([]);
   });
 
@@ -126,7 +135,10 @@ describe('POST /v1/boletos/analyze', () => {
     );
     expect(alphaPaidUnderBeta.status).toBe(200);
     expect(alphaPaidUnderBeta.body.paid.isPaid).toBe(false);
-    expect(alphaPaidUnderBeta.body.classification).toBeNull();
+    expect(alphaPaidUnderBeta.body.classification).toBe('Confirmar antes');
+    expect(alphaPaidUnderBeta.body.decisao).toBe('Confirmar antes');
+    expect(alphaPaidUnderBeta.body.verificacaoPaga.necessaria).toBe(true);
+    expect(alphaPaidUnderBeta.body.verificacaoPaga.deveComprar).toBe(false);
     expect(alphaPaidUnderBeta.body.reasons).toEqual([]);
 
     const betaPaidUnderAlpha = await postAnalyze(

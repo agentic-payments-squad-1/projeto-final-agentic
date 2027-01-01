@@ -1,4 +1,5 @@
 import type { Request, Response } from 'express';
+import { asyncHandler } from '../http/validation';
 import { AnalyzeBoletoRequestSchema } from '../schemas/analyze-boleto';
 import {
   BoletoInputMismatchError,
@@ -7,7 +8,7 @@ import {
 import type { TenantContext } from '../tenant/tenant-context';
 
 export function analyzeBoletoRoute(service: AnalyzeBoletoService) {
-  return (req: Request, res: Response): void => {
+  return asyncHandler(async (req: Request, res: Response): Promise<void> => {
     const body = AnalyzeBoletoRequestSchema.safeParse(req.body);
     if (!body.success) {
       res.status(400).json({
@@ -24,7 +25,7 @@ export function analyzeBoletoRoute(service: AnalyzeBoletoService) {
     const tenant = res.locals.tenant as TenantContext;
 
     try {
-      const result = service(tenant.companyId, body.data);
+      const result = await service(tenant.companyId, body.data);
       res.status(200).json(result);
     } catch (error) {
       if (error instanceof BoletoInputMismatchError) {
@@ -36,5 +37,5 @@ export function analyzeBoletoRoute(service: AnalyzeBoletoService) {
       }
       throw error;
     }
-  };
+  });
 }

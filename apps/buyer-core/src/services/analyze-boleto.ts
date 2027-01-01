@@ -1,17 +1,20 @@
+import { createBuyerCoreTriageDependencies } from '../adapters/triage/buyer-core-dependencies';
 import type {
   AnalyzeBoletoInput,
   AnalyzeBoletoResponse,
-  Classification,
   NormalizedBoleto,
 } from '../domain/boleto';
 import { parseLinhaDigitavel } from '../parser/febraban';
 import type { BuyerRepository, RecipientLookup } from '../ports/buyer-repository';
+import { analyzeBoleto as runTriage, type DossierCache, type PaidVerificationPort } from '../triage';
 
 export interface AnalyzeBoletoDependencies {
   repository: BuyerRepository;
   recipientLookup: RecipientLookup;
   /** Relógio injetável para desempatar o fator de vencimento em testes. */
   clock?: () => Date;
+  paidVerification?: PaidVerificationPort;
+  dossierCache?: DossierCache;
 }
 
 export interface FieldMismatch {
@@ -30,14 +33,21 @@ export class BoletoInputMismatchError extends Error {
 export type AnalyzeBoletoService = (
   companyId: string,
   input: AnalyzeBoletoInput,
-) => AnalyzeBoletoResponse;
+) => Promise<AnalyzeBoletoResponse>;
 
 export function createAnalyzeBoletoService(
   deps: AnalyzeBoletoDependencies,
 ): AnalyzeBoletoService {
   const clock = deps.clock ?? (() => new Date());
+  const triageDeps = createBuyerCoreTriageDependencies({
+    repository: deps.repository,
+    recipientLookup: deps.recipientLookup,
+    clock,
+    paidVerification: deps.paidVerification,
+    dossierCache: deps.dossierCache,
+  });
 
-  return (companyId: string, input: AnalyzeBoletoInput): AnalyzeBoletoResponse => {
+  return async (companyId: string, input: AnalyzeBoletoInput): Promise<AnalyzeBoletoResponse> => {
     const parsed = parseLinhaDigitavel(input.linhaDigitavel, {
       referenceDate: clock(),
     });
@@ -73,7 +83,32 @@ export function createAnalyzeBoletoService(
     }
 
     const paidRecord = deps.repository.findPaidBoleto(companyId, parsed.linhaDigitavel);
-    const cnpjQueRecebe = deps.recipientLookup.findCnpjQueRecebe(parsed.linhaDigitavel);
+    const beneficarioCnpjNormalizado = input.beneficiarioCnpj.replace(/\D/g, '');
+    const boleto: NormalizedBoleto = {
+      source: input.source,
+      linhaDigitavel: parsed.linhaDigitavel,
+      beneficiarioNome: input.beneficiarioNome,
+      beneficiarioCnpj: beneficarioCnpjNormalizado,
+      bancoCodigo: parsed.bancoCodigo,
+      valorCentavos: parsed.valorCentavos,
+      vencimento: parsed.vencimento,
+      categoriaServico: input.categoriaServico ?? null,
+    };
+
+    const triageResult = await runTriage(
+      companyId,
+      {
+        source: boleto.source,
+        linhaDigitavel: boleto.linhaDigitavel,
+        beneficiarioNome: boleto.beneficiarioNome,
+        beneficiarioCnpj: boleto.beneficiarioCnpj,
+        bancoCodigo: boleto.bancoCodigo ?? '',
+        valorCentavos: boleto.valorCentavos ?? 0,
+        vencimento: boleto.vencimento ?? '',
+        categoriaServico: boleto.categoriaServico ?? '',
+      },
+      triageDeps,
+    );
 
     const reasons: string[] = [];
     if (!parsed.valid) {
@@ -83,32 +118,21 @@ export function createAnalyzeBoletoService(
       reasons.push('BOLETO_JA_PAGO');
     }
 
-    // A triagem completa (issue #15) completará "Pode pagar"/"Confirmar antes";
-    // aqui só fechamos o que já é determinístico: linha inválida ou já paga.
-    const classification: Classification | null = reasons.length > 0 ? 'Não pagar' : null;
-
-    const boleto: NormalizedBoleto = {
-      source: input.source,
-      linhaDigitavel: parsed.linhaDigitavel,
-      beneficiarioNome: input.beneficiarioNome,
-      beneficiarioCnpj: input.beneficiarioCnpj.replace(/\D/g, ''),
-      bancoCodigo: parsed.bancoCodigo,
-      valorCentavos: parsed.valorCentavos,
-      vencimento: parsed.vencimento,
-      categoriaServico: input.categoriaServico ?? null,
-    };
-
     return {
       boleto,
       parsed,
-      cnpjQueRecebe,
+      cnpjQueRecebe: triageResult.comparacao.cnpjQueRecebe,
       paid: {
         isPaid: Boolean(paidRecord),
         paidAt: paidRecord?.paidAt ?? null,
         paymentId: paidRecord?.paymentId ?? null,
       },
-      classification,
+      classification: triageResult.decisao,
       reasons,
+      decisao: triageResult.decisao,
+      motivo: triageResult.motivo,
+      comparacao: triageResult.comparacao,
+      verificacaoPaga: triageResult.verificacaoPaga,
     };
   };
 }
