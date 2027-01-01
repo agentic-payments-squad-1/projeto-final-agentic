@@ -27,4 +27,20 @@ Configure estas variáveis de ambiente antes de iniciar o serviço:
 
 Os valores de pagamento são unidades do token na testnet, não os preços de referência em reais dos requisitos do projeto. Não há valores de pagamento padrão: o serviço falha ao iniciar se os dados obrigatórios estiverem ausentes ou inválidos.
 
+## Contrato inicial do dossiê
+
+`POST /v1/risk-dossier` aceita:
+
+```json
+{
+  "ofertaId": "consulta-basica",
+  "cnpj": "11222333000181",
+  "idempotencyKey": "00000000-0000-4000-8000-000000000001"
+}
+```
+
+`ofertaId` aceita `consulta-basica` ou `dossie-completo`. `cnpj` deve conter 14 dígitos após remover caracteres não numéricos e `idempotencyKey` deve ser um UUID. Campos extras e campos que tentam fornecer preço, moeda, rede ou carteira são rejeitados com `400`.
+
+Uma requisição válida sem pagamento retorna `402` com `accepts[]` autoritativo e `expiresAt` válido por 15 minutos. O `accepts[]` contém o `scheme`, a rede, o contrato do ativo, a carteira `payTo` e o valor da oferta selecionada. Nesta etapa o endpoint não verifica pagamentos nem entrega o dossiê.
+
 Execute os testes e o build TypeScript com `npm test --prefix apps/seller-service` e `npm run build --prefix apps/seller-service`.

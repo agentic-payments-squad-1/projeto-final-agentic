@@ -56,3 +56,33 @@ export const buildDiscoveryManifest = (config?: SellerConfig) => {
 
 export const findOfferById = (offerId: string, config?: SellerConfig): Offer | undefined =>
   buildOffers(config).find((offer) => offer.offerId === offerId);
+
+export interface PaymentChallenge {
+  x402Version: 2;
+  error: 'PAYMENT_REQUIRED';
+  accepts: Array<{
+    scheme: string;
+    network: string;
+    asset: string;
+    payTo: string;
+    amount: string;
+  }>;
+  expiresAt: string;
+}
+
+export const buildPaymentChallenge = (
+  offer: Offer,
+  now: Date = new Date(),
+  validityMs = 15 * 60 * 1000,
+): PaymentChallenge => ({
+  x402Version: 2,
+  error: 'PAYMENT_REQUIRED',
+  accepts: [{
+    scheme: offer.payment.scheme,
+    network: offer.payment.network,
+    asset: offer.payment.asset,
+    payTo: offer.payment.payTo,
+    amount: offer.payment.amount,
+  }],
+  expiresAt: new Date(now.getTime() + validityMs).toISOString(),
+});

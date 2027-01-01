@@ -1,5 +1,12 @@
 interface Pedido {
   rawPath: string;
+  body?: string | null;
+  isBase64Encoded?: boolean;
+  requestContext?: {
+    http?: {
+      method?: string;
+    };
+  };
 }
 
 interface ConfiguracaoSeller {
@@ -92,13 +99,93 @@ const manifesto = (config: ConfiguracaoSeller) => ({
   ],
 });
 
-export const handler = async ({ rawPath }: Pedido) => {
+interface DesafioPagamento {
+  x402Version: 2;
+  error: 'PAYMENT_REQUIRED';
+  accepts: Array<{
+    scheme: 'exact';
+    network: 'eip155:84532';
+    asset: string;
+    payTo: string;
+    amount: string;
+  }>;
+  expiresAt: string;
+}
+
+const desafioPagamento = (
+  config: ConfiguracaoSeller,
+  ofertaId: 'consulta-basica' | 'dossie-completo',
+  now = new Date(),
+): DesafioPagamento => {
+  const amount = ofertaId === 'consulta-basica' ? config.basicAmount : config.fullAmount;
+  return {
+    x402Version: 2,
+    error: 'PAYMENT_REQUIRED',
+    accepts: [{
+      scheme: 'exact',
+      network: 'eip155:84532',
+      asset: config.asset,
+      payTo: config.payTo,
+      amount,
+    }],
+    expiresAt: new Date(now.getTime() + 15 * 60 * 1000).toISOString(),
+  };
+};
+
+const uuidValido = (value: unknown): value is string =>
+  typeof value === 'string'
+  && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+
+const receberRiskDossier = (pedido: Pedido, config: ConfiguracaoSeller) => {
+  let body: unknown;
+  try {
+    const texto = pedido.isBase64Encoded && pedido.body
+      ? Buffer.from(pedido.body, 'base64').toString('utf8')
+      : pedido.body;
+    body = texto ? JSON.parse(texto) : undefined;
+  } catch {
+    return resposta(400, { error: 'INVALID_REQUEST', message: 'JSON inválido' });
+  }
+
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return resposta(400, { error: 'INVALID_REQUEST', message: 'Corpo da requisição inválido' });
+  }
+
+  const campos = body as Record<string, unknown>;
+  const camposPermitidos = ['ofertaId', 'cnpj', 'idempotencyKey'];
+  if (Object.keys(campos).some((campo) => !camposPermitidos.includes(campo))) {
+    return resposta(400, { error: 'INVALID_REQUEST', message: 'Campos extras não são permitidos' });
+  }
+
+  if (campos.ofertaId !== 'consulta-basica' && campos.ofertaId !== 'dossie-completo') {
+    return resposta(400, { error: 'INVALID_REQUEST', message: 'ofertaId inválido' });
+  }
+  if (typeof campos.cnpj !== 'string' || campos.cnpj.replace(/\D/g, '').length !== 14) {
+    return resposta(400, { error: 'INVALID_REQUEST', message: 'cnpj deve conter 14 dígitos' });
+  }
+  if (!uuidValido(campos.idempotencyKey)) {
+    return resposta(400, { error: 'INVALID_REQUEST', message: 'idempotencyKey deve ser um UUID válido' });
+  }
+
+  return resposta(402, desafioPagamento(config, campos.ofertaId));
+};
+
+export const handler = async (pedido: Pedido) => {
+  const { rawPath } = pedido;
   if (rawPath === '/health') {
     return resposta(200, { status: 'ok', servico: 'seller' });
   }
 
   if (rawPath === '/.well-known/x402' || rawPath === '/.well-known/x402.json') {
     return resposta(200, manifesto(configuracao()));
+  }
+
+  if (rawPath === '/v1/risk-dossier') {
+    const method = pedido.requestContext?.http?.method ?? 'POST';
+    if (method !== 'POST') {
+      return resposta(405, { error: 'METHOD_NOT_ALLOWED' });
+    }
+    return receberRiskDossier(pedido, configuracao());
   }
 
   return resposta(501, { error: 'ROTA_AINDA_NAO_PUBLICADA' });
