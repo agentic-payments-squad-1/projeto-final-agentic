@@ -166,16 +166,16 @@ O ativo é o contrato USDC da Base Sepolia usado pelo cliente do projeto: `0x036
 
 ```bash
 npm ci && npm test
-npx cdk diff
+npx cdk diff ConfereSeller
 SELLER_PAY_TO="COLE_AQUI_O_ENDERECO_PUBLICO_SELLER"
-npx cdk deploy --all --outputs-file saidas.json \
+npx cdk deploy ConfereSeller --outputs-file saidas.json \
   --parameters ConfereSeller:SellerPayTo="$SELLER_PAY_TO" \
   --parameters ConfereSeller:SellerAsset=0x036CbD53842c5426634e7929541eC2318f3dCF7e \
   --parameters ConfereSeller:SellerBasicAmount=2000000 \
   --parameters ConfereSeller:SellerFullAmount=14030000
 ```
 
-Confira o diff e a conta antes de confirmar o deploy. Os parâmetros do Seller são obrigatórios; use somente endereço público e preços de testnet, nunca uma chave privada. O `saidas.json` guarda os endereços e fica fora do Git.
+Esse comando publica só o Seller, que é o escopo da Issue #6. Confira o diff e a conta antes de confirmar; não use `--all` aqui, pois isso também publica a stack Buyer. Os parâmetros do Seller são obrigatórios; use somente endereço público e preços de testnet, nunca uma chave privada. O `saidas.json` guarda os endereços e fica fora do Git.
 
 **5. Conferir se está no ar e se a descoberta está íntegra**
 
