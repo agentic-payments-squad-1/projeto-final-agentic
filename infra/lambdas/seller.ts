@@ -56,6 +56,7 @@ const manifesto = (config: ConfiguracaoSeller) => ({
   services: [
     {
       offerId: 'consulta-basica',
+      precoReferenciaCentavos: 36,
       name: 'Consulta básica',
       method: 'POST',
       path: '/v1/risk-dossier',
@@ -71,6 +72,7 @@ const manifesto = (config: ConfiguracaoSeller) => ({
     },
     {
       offerId: 'dossie-completo',
+      precoReferenciaCentavos: 1403,
       name: 'Dossiê completo',
       method: 'POST',
       path: '/v1/risk-dossier',

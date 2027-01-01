@@ -29,7 +29,7 @@ Toda mudança entra na `main` por pull request, com a aprovação de pelo menos 
 ## Contratos para congelar no Dia 1
 
 1. **Rede e carteiras de testnet:** confirmar a rede (ex.: Base Sepolia), garantir faucet nas 2 carteiras separadas (Buyer ≠ Seller) e nunca commitar chaves privadas ou segredos no Git.
-2. **Envelope Buyer ↔ Seller:** descoberta em `/.well-known/x402` e `/.well-known/x402.json`, payload de `POST /v1/risk-dossier` com `ofertaId` e `idempotencyKey`, resposta `402` (`price`, `asset`, `network`, `payTo`, `expiresAt`) e resposta `200` (`dossier`, `receipt`, `idempotentReplay`).
+2. **Envelope Buyer ↔ Seller:** manifesto declaratório em `/.well-known/x402` e `/.well-known/x402.json`, seguindo como baseline do MVP a proposta do PR #32 (seção 3.1); `accepts[]` no `402` é autoritativo e divergências com o manifesto ou mandato bloqueiam a compra. O payload de `POST /v1/risk-dossier` usa `ofertaId` e `idempotencyKey`; os demais envelopes (`402`/`200`) seguem em implementação.
 3. **Contrato normalizado do boleto:** `POST /v1/boletos/analyze` (`source`, `linhaDigitavel`, `beneficiarioNome`, `beneficiarioCnpj`, `bancoCodigo`, `valorCentavos`, `vencimento`, `categoriaServico`). O backend acrescenta o `cnpjQueRecebe`, buscado na base simulada; ele nunca é aceito na requisição.
 4. **Estados da auditoria:** `PENDING_TRIAGE`, `FREE_APPROVED`, `AWAITING_PAYMENT`, `PAYMENT_SENT`, `COMPLETED`, `BLOCKED`, `FAILED_RECOVERABLE`.
 

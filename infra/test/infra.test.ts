@@ -163,8 +163,8 @@ describe('descoberta do Seller', () => {
   beforeAll(() => {
     process.env.SELLER_PAY_TO = '0x1111111111111111111111111111111111111111';
     process.env.SELLER_ASSET = '0x036CbD53842c5426634e7929541eC2318f3dCF7e';
-    process.env.SELLER_BASIC_AMOUNT = '2000000';
-    process.env.SELLER_FULL_AMOUNT = '14030000';
+    process.env.SELLER_BASIC_AMOUNT = '360';
+    process.env.SELLER_FULL_AMOUNT = '14030';
   });
 
   it('liga os parâmetros obrigatórios do deploy ao ambiente da Lambda Seller', () => {
@@ -208,9 +208,13 @@ describe('descoberta do Seller', () => {
       'consulta-basica',
       'dossie-completo',
     ]);
+    expect(manifesto.services.map((oferta: { precoReferenciaCentavos: number }) => oferta.precoReferenciaCentavos)).toEqual([
+      36,
+      1403,
+    ]);
     expect(manifesto.services.map((oferta: { payment: { amount: string } }) => oferta.payment.amount)).toEqual([
-      '2000000',
-      '14030000',
+      '360',
+      '14030',
     ]);
   });
 
@@ -231,11 +235,11 @@ describe('descoberta do Seller', () => {
     );
     process.env.SELLER_ASSET = '0x036CbD53842c5426634e7929541eC2318f3dCF7e';
 
-    process.env.SELLER_FULL_AMOUNT = '1000000';
+    process.env.SELLER_FULL_AMOUNT = '100';
     await expect(sellerHandler({ rawPath: '/.well-known/x402' })).rejects.toThrow(
       'SELLER_FULL_AMOUNT deve ser maior que SELLER_BASIC_AMOUNT',
     );
-    process.env.SELLER_FULL_AMOUNT = '14030000';
+    process.env.SELLER_FULL_AMOUNT = '14030';
   });
 
   it('preserva 501 para rotas Seller ainda não implementadas nesta etapa', async () => {

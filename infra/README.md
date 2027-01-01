@@ -162,7 +162,7 @@ npx cdk bootstrap
 
 **4. Ver o que vai mudar e publicar**
 
-O ativo é o contrato USDC da Base Sepolia usado pelo cliente do projeto: `0x036CbD53842c5426634e7929541eC2318f3dCF7e`. USDC tem 6 casas decimais; para uma demo, os valores sugeridos são `2000000` (2 USDC) na consulta básica e `14030000` (14,03 USDC) no dossiê completo. São valores simbólicos de testnet, não reais em BRL.
+O ativo é o contrato USDC da Base Sepolia usado pelo cliente do projeto: `0x036CbD53842c5426634e7929541eC2318f3dCF7e`. USDC tem 6 casas decimais; para uma demo, use `360` (0,00036 USDC) na consulta básica e `14030` (0,01403 USDC) no dossiê completo. O manifesto também informa os preços de referência em reais (`precoReferenciaCentavos`): `36` centavos e `1403` centavos, respectivamente. Os valores de pagamento são simbólicos de testnet.
 
 ```bash
 npm ci && npm test
@@ -171,8 +171,8 @@ SELLER_PAY_TO="COLE_AQUI_O_ENDERECO_PUBLICO_SELLER"
 npx cdk deploy ConfereSeller --outputs-file saidas.json \
   --parameters ConfereSeller:SellerPayTo="$SELLER_PAY_TO" \
   --parameters ConfereSeller:SellerAsset=0x036CbD53842c5426634e7929541eC2318f3dCF7e \
-  --parameters ConfereSeller:SellerBasicAmount=2000000 \
-  --parameters ConfereSeller:SellerFullAmount=14030000
+  --parameters ConfereSeller:SellerBasicAmount=360 \
+  --parameters ConfereSeller:SellerFullAmount=14030
 ```
 
 Esse comando publica só o Seller, que é o escopo da Issue #6. Confira o diff e a conta antes de confirmar; não use `--all` aqui, pois isso também publica a stack Buyer. Os parâmetros do Seller são obrigatórios; use somente endereço público e preços de testnet, nunca uma chave privada. O `saidas.json` guarda os endereços e fica fora do Git.
