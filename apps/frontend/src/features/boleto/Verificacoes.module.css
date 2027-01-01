@@ -1,0 +1,143 @@
+.topo {
+  padding: 18px 24px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+}
+
+.topo span {
+  font-weight: 600;
+  color: var(--tom);
+}
+
+.item {
+  border-top: 1px solid var(--linha-suave);
+}
+
+.item b {
+  font-weight: 600;
+}
+
+.linha {
+  width: 100%;
+  padding: 14px 24px;
+  border: 0;
+  background: none;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+button.linha:hover {
+  background: #f7f7f7;
+}
+
+.textos {
+  flex: 1;
+  min-width: 0;
+}
+
+.rotulo {
+  display: block;
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+
+.sinal {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--tom-fundo);
+  color: var(--tom);
+  display: grid;
+  place-items: center;
+}
+
+.seta {
+  color: var(--tinta-3);
+}
+
+[aria-expanded='true'] .seta {
+  transform: rotate(180deg);
+}
+
+.detalhes {
+  padding: 0 24px 20px 78px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.comparacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.neste,
+.esperado {
+  flex: 1 1 170px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--linha-media);
+  border-radius: var(--raio);
+}
+
+.neste {
+  border-color: var(--tom);
+}
+
+.neste b {
+  color: var(--tom);
+}
+
+.comparacao b {
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.fato {
+  padding: 8px 0;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.fato dt {
+  flex: 1 1 140px;
+  color: var(--tinta-3);
+}
+
+.fato dd {
+  flex: 2 1 220px;
+}
+
+.nota {
+  color: var(--tinta-2);
+}
+
+.pesquisa {
+  padding: 6px 8px 6px 14px;
+  border-radius: var(--raio);
+  background: var(--fundo);
+  font-size: 14px;
+  color: var(--tinta-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.pesquisa span {
+  flex: 1 1 200px;
+}
+
+@container pagina (max-width: 640px) {
+  .detalhes {
+    padding-left: 24px;
+  }
+}

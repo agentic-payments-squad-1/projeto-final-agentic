@@ -1,0 +1,178 @@
+.tela {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: entrar 0.2s ease-out;
+}
+
+.voltar {
+  align-self: flex-start;
+}
+
+.resumo {
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+  background: var(--superficie);
+  overflow: hidden;
+}
+
+.comDecisao {
+  border-radius: var(--raio-cartao) var(--raio-cartao) 0 0;
+}
+
+.recomendacao {
+  padding: 20px 24px;
+  background: var(--tom-fundo);
+  display: flex;
+  gap: 16px;
+}
+
+.icone,
+.resultado {
+  color: var(--tom);
+}
+
+.resultado {
+  font-weight: 600;
+}
+
+.titulo {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.recomendacao .titulo {
+  margin-top: 2px;
+}
+
+.explicacao {
+  margin-top: 6px;
+  font-size: 16px;
+  text-wrap: pretty;
+}
+
+.decidido {
+  padding: 22px 24px;
+  background: var(--tinta);
+  color: var(--superficie);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  animation: subir 0.25s ease-out;
+}
+
+.liberado {
+  background: var(--pode-pagar);
+}
+
+.selo {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--superficie);
+  color: var(--tinta);
+  display: grid;
+  place-items: center;
+}
+
+.liberado .selo {
+  color: var(--pode-pagar);
+}
+
+.decididoTexto {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.decididoTexto p {
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.erp {
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--linha-suave);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.erp[data-tom='nao-pagar'] {
+  background: var(--tom-fundo);
+}
+
+.erp svg,
+.erp b {
+  color: var(--tom);
+}
+
+.erpTexto {
+  flex: 1 1 220px;
+}
+
+.erpTexto b {
+  font-weight: 600;
+}
+
+.contexto {
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--linha-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rotulo,
+.dados dt {
+  display: block;
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+
+.medio {
+  color: var(--tinta-2);
+}
+
+.dados {
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+}
+
+.dados dd {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.dados dd span {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--tinta-3);
+}
+
+@keyframes entrar {
+  from {
+    transform: translateX(24px);
+  }
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 959.98px) {
+  .titulo {
+    font-size: 24px;
+  }
+}

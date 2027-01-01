@@ -1,0 +1,306 @@
+.divisor {
+  flex: none;
+  width: 16px;
+  border-left: 1px solid #dcdcdc;
+  background: var(--superficie-2);
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+  display: grid;
+  place-items: center;
+}
+
+.divisor:hover {
+  background: var(--cinza-2);
+}
+
+.divisor:focus-visible {
+  outline-offset: -2px;
+}
+
+.divisor span {
+  width: 4px;
+  height: 44px;
+  border-radius: 2px;
+  background: #9a9a9a;
+}
+
+.divisor[data-arrastando='true'] span {
+  background: var(--tinta);
+}
+
+.conversa {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--superficie-2);
+  display: flex;
+  flex-direction: column;
+}
+
+.topo {
+  flex: none;
+  min-height: 56px;
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--linha);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topo h2 {
+  flex: 1;
+  font-size: 17px;
+}
+
+.lista {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 20px 16px 24px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c4c4c4 transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.lista > * {
+  flex: none;
+}
+
+.inicio {
+  margin-bottom: -8px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.inicio h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.perguntas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pergunta {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #cfcfcf;
+  border-radius: 22px;
+  background: var(--superficie);
+  text-align: left;
+}
+
+.pergunta:hover {
+  background: var(--cinza-2);
+}
+
+.minha {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--tinta);
+  color: var(--superficie);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.procurando {
+  color: var(--tinta-3);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.resposta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: subir 0.25s ease-out;
+}
+
+.resposta > p {
+  font-size: 16px;
+  text-wrap: pretty;
+}
+
+.atalho {
+  align-self: flex-start;
+}
+
+.rodape {
+  flex: none;
+  padding: 12px 16px;
+  border-top: 1px solid var(--linha);
+}
+
+.caixa {
+  padding: 7px 7px 7px 12px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 16px;
+  background: var(--superficie);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.caixa:focus-within {
+  box-shadow: 0 0 0 3px rgb(17 17 17 / 18%);
+}
+
+.caixa input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  background: none;
+  font-size: 16px;
+}
+
+.caixa input:focus-visible {
+  outline: none;
+}
+
+.enviar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--raio);
+  background: var(--tinta);
+  color: var(--superficie);
+  display: grid;
+  place-items: center;
+}
+
+.enviar:hover {
+  background: #2b2b2b;
+}
+
+.linha {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 0;
+  background: none;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.linha + .linha {
+  border-top: 1px solid #f0f0f0;
+}
+
+.linha:hover:not(:disabled) {
+  background: #f7f7f7;
+}
+
+.comTom {
+  flex: none;
+  color: var(--tom);
+}
+
+.quem {
+  flex: 1;
+  min-width: 0;
+}
+
+.quem b {
+  font-weight: 500;
+}
+
+.situacao,
+.situacaoNeutra {
+  display: block;
+  font-size: 14px;
+  color: var(--tom);
+}
+
+.situacaoNeutra,
+.fraco {
+  color: var(--tinta-3);
+}
+
+.valor {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.valor b,
+.total {
+  font-weight: 600;
+}
+
+.seta {
+  color: #8a8a8a;
+}
+
+.sobre {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sobre .atalho {
+  margin-top: 6px;
+}
+
+.problema {
+  display: flex;
+  gap: 10px;
+}
+
+.loteTopo {
+  padding: 12px 20px;
+  background: var(--pode-pagar-fundo);
+  color: var(--pode-pagar);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.loteFim {
+  padding: 16px 20px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.total {
+  font-size: 20px;
+}
+
+.agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.agenda h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(8px);
+  }
+}

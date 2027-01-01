@@ -1,0 +1,34 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.entrada {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--linha-campo);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  font-weight: 400;
+  resize: none;
+}
+
+.grande {
+  min-height: 50px;
+  font-size: 16px;
+}
+
+.recado {
+  padding: 12px 14px;
+  border-radius: var(--raio);
+  background: var(--cinza-2);
+}
+
+.erro {
+  background: var(--nao-pagar-fundo);
+  color: var(--nao-pagar);
+  font-weight: 500;
+}
