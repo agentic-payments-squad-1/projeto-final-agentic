@@ -81,4 +81,26 @@ describe('GET /v1/decisions — histórico', () => {
     expect(invalid.status).toBe(400);
     expect(invalid.body.error.code).toBe('VALIDATION_ERROR');
   });
+
+  it('interpreta from e to no fuso de São Paulo', async () => {
+    const system = createTestSystem(
+      baseSeed(),
+      () => new Date('2027-01-01T01:00:00.000Z'),
+    );
+    const app = buildApp(system);
+    await asA(request(app).post(`/v1/decisions/${L(101)}/release`).send({}));
+
+    const dec31 = await asA(
+      request(app).get('/v1/decisions?from=2026-12-31&to=2026-12-31'),
+    );
+    expect(dec31.status).toBe(200);
+    expect(dec31.body.events).toHaveLength(1);
+    expect(dec31.body.events[0].occurredAt).toBe('2027-01-01T01:00:00.000Z');
+
+    const jan01 = await asA(
+      request(app).get('/v1/decisions?from=2027-01-01&to=2027-01-01'),
+    );
+    expect(jan01.status).toBe(200);
+    expect(jan01.body.events).toEqual([]);
+  });
 });

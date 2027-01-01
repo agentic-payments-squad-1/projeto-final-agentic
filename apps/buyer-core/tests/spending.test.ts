@@ -168,4 +168,41 @@ describe('GET /v1/spending', () => {
     );
     expect(badRange.status).toBe(400);
   });
+
+  it('interpreta from e to no fuso de São Paulo', async () => {
+    const clock = new FixedClock('2027-01-01T01:00:00.000Z');
+    const core = createTestCore(clock);
+    const mandate = await createSignedMandate(core, TENANT_A, {
+      monthlyCapCentavos: 50_000,
+      maxPerQueryCentavos: 1_500,
+      allowedProviders: [PROVIDER],
+    });
+    const ids = nextIds('timezone');
+    await core.ledgerService.reserve(TENANT_A, {
+      mandateId: mandate.id,
+      ...ids,
+      providerId: PROVIDER,
+      amountCentavos: 360,
+    });
+    await core.ledgerService.settle(TENANT_A, {
+      taskId: ids.taskId,
+      toolUseId: ids.toolUseId,
+    });
+
+    const app = buildApp(core);
+    const dec31 = await asAdmin(
+      request(app).get('/v1/spending?from=2026-12-31&to=2026-12-31'),
+    );
+    expect(dec31.status).toBe(200);
+    expect(dec31.body.history.totals.COMPRA).toBe(1);
+    expect(
+      dec31.body.history.events.some((event: { type: string }) => event.type === 'COMPRA'),
+    ).toBe(true);
+
+    const jan01 = await asAdmin(
+      request(app).get('/v1/spending?from=2027-01-01&to=2027-01-01'),
+    );
+    expect(jan01.status).toBe(200);
+    expect(jan01.body.history.totals.COMPRA).toBe(0);
+  });
 });

@@ -28,6 +28,27 @@ const payload = {
 const asTenant = (req: request.Test): request.Test =>
   req.set('x-company-id', COMPANY).set('x-actor-id', ACTOR);
 
+class MutablePaidRepository extends InMemoryBuyerRepository {
+  private paid = false;
+
+  markPaid(): void {
+    this.paid = true;
+  }
+
+  override findPaidBoleto(tenantId: string, linhaDigitavel: string) {
+    if (this.paid) {
+      return {
+        tenantId,
+        linhaDigitavel,
+        paymentId: 'paid-late',
+        paidAt: NOW,
+        valorCentavos: 160_000,
+      };
+    }
+    return super.findPaidBoleto(tenantId, linhaDigitavel);
+  }
+}
+
 describe('API de boletos/lote', () => {
   it('ingere boleto, lista o lote, detalha e alimenta triagem/decisões via analyze', async () => {
     const app = buildApp();
@@ -123,5 +144,61 @@ describe('API de boletos/lote', () => {
     expect(filtered.body.boletos).toHaveLength(1);
     const none = await asTenant(request(app).get('/v1/boletos?decisao=RELEASED'));
     expect(none.body.boletos).toEqual([]);
+  });
+
+  it('volta decisão liberada para PENDING quando nova análise piora o resultado', async () => {
+    const seed = createSeedData();
+    const repository = new MutablePaidRepository(seed);
+    const app = createApp({
+      repository,
+      recipientLookup: new InMemoryRecipientLookup(seed.recipients),
+      clock: () => new Date(NOW),
+    });
+
+    await asTenant(request(app).post('/v1/boletos').send(payload));
+    const analyzePayload = {
+      source: 'ERP',
+      linhaDigitavel: payload.linhaDigitavel,
+      beneficiarioNome: payload.beneficiarioNome,
+      beneficiarioCnpj: payload.beneficiarioCnpj,
+      categoriaServico: payload.categoriaServico,
+      bancoCodigo: '001',
+      valorCentavos: 160_000,
+      vencimento: '2027-01-15',
+    };
+
+    const first = await asTenant(request(app).post('/v1/boletos/analyze').send(analyzePayload));
+    expect(first.status).toBe(200);
+    expect(first.body.decisao).toBe('Pode pagar');
+
+    const release = await asTenant(
+      request(app).post('/v1/decisions/batch-release').send({ scope: 'COMPANY' }),
+    );
+    expect(release.status).toBe(200);
+    expect(release.body.releasedCount).toBe(1);
+
+    repository.markPaid();
+    const second = await asTenant(request(app).post('/v1/boletos/analyze').send(analyzePayload));
+    expect(second.status).toBe(200);
+    expect(second.body.decisao).toBe('Não pagar');
+
+    const detail = await asTenant(request(app).get(`/v1/boletos/${payload.linhaDigitavel}`));
+    expect(detail.status).toBe(200);
+    expect(detail.body.boleto.decisao).toMatchObject({
+      status: 'PENDING',
+      justification: null,
+      decidedBy: null,
+      decidedAt: null,
+    });
+    expect(detail.body.boleto.triagem.status).toBe('Não pagar');
+    expect(detail.body.boleto.auditoria).toHaveLength(2);
+    expect(detail.body.boleto.auditoria[1]).toMatchObject({
+      action: 'UNDO',
+      reason: 'Reanálise alterou o resultado para pior',
+      previousStatus: 'RELEASED',
+      newStatus: 'PENDING',
+    });
+    const lote = await asTenant(request(app).get('/v1/boletos'));
+    expect(lote.body.boletos[0].decisao.status).toBe('PENDING');
   });
 });

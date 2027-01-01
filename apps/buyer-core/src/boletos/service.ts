@@ -5,8 +5,9 @@ import type {
   TriageLookupPort,
 } from '../decisions/ports';
 import { MAX_LINHA_DIGITAVEL_LENGTH } from '../decisions/schemas';
-import type { BoletoDecisionState, DecisionSnapshot } from '../decisions/types';
+import type { BoletoDecisionState, DecisionSnapshot, TriageStatus } from '../decisions/types';
 import { normalizeLinhaDigitavel, parseLinhaDigitavel } from '../parser/febraban';
+import { DECISIONS } from '../triage';
 import {
   boletoAlreadyExistsError,
   boletoNotFoundError,
@@ -38,6 +39,15 @@ const DEFAULT_SNAPSHOT: DecisionSnapshot = {
   decidedBy: null,
   decidedAt: null,
 };
+
+const TRIAGE_SEVERITY: Record<TriageStatus, number> = {
+  [DECISIONS.podePagar]: 0,
+  [DECISIONS.confirmarAntes]: 1,
+  [DECISIONS.naoPagar]: 2,
+};
+
+const isWorseTriage = (previous: TriageStatus | null, next: TriageStatus): boolean =>
+  previous !== null && TRIAGE_SEVERITY[next] > TRIAGE_SEVERITY[previous];
 
 export class BoletosService {
   private readonly repository: BoletoRepositoryPort;
@@ -202,6 +212,43 @@ export class BoletosService {
       linhaDigitavel,
       status: response.decisao,
     });
+
+    if (existing && isWorseTriage(existing.triageStatus, response.decisao)) {
+      const state = await this.decisionRepository.get(companyId, linhaDigitavel);
+      if (state && state.status === 'RELEASED') {
+        const newSnapshot: DecisionSnapshot = {
+          status: 'PENDING',
+          justification: null,
+          decidedBy: null,
+          decidedAt: null,
+        };
+        await this.decisionRepository.save({
+          companyId,
+          linhaDigitavel,
+          ...newSnapshot,
+          updatedAt: nowIso,
+        });
+        await this.decisionAuditStore.append({
+          companyId,
+          linhaDigitavel,
+          actorId: 'system',
+          action: 'UNDO',
+          reason: 'Reanálise alterou o resultado para pior',
+          triageStatus: response.decisao,
+          previousStatus: 'RELEASED',
+          newStatus: 'PENDING',
+          previousSnapshot: {
+            status: state.status,
+            justification: state.justification,
+            decidedBy: state.decidedBy,
+            decidedAt: state.decidedAt,
+          },
+          newSnapshot,
+          occurredAt: nowIso,
+          targetEventId: null,
+        });
+      }
+    }
   }
 
   private toView(record: BoletoRecord, state: BoletoDecisionState | null): BoletoView {
