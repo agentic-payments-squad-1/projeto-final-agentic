@@ -14,12 +14,14 @@ export class SellerStack extends Stack {
     const payTo = new CfnParameter(this, 'SellerPayTo', {
       type: 'String',
       minLength: 1,
+      allowedPattern: '^0x[0-9a-fA-F]{40}$',
       description: 'Carteira pública que recebe pagamentos do Seller na Base Sepolia.',
     });
     const asset = new CfnParameter(this, 'SellerAsset', {
       type: 'String',
       minLength: 1,
-      description: 'Identificador do contrato USDC na Base Sepolia.',
+      allowedPattern: '^0x[0-9a-fA-F]{40}$',
+      description: 'Endereço do contrato USDC na Base Sepolia.',
     });
     const basicAmount = new CfnParameter(this, 'SellerBasicAmount', {
       type: 'String',

@@ -24,6 +24,13 @@ const configuracao = (): ConfiguracaoSeller => {
     throw new Error(`Configuração obrigatória do Seller ausente: ${ausentes.join(', ')}`);
   }
 
+  if (!/^0x[0-9a-fA-F]{40}$/.test(config.payTo)) {
+    throw new Error('SELLER_PAY_TO deve ser um endereço EVM válido.');
+  }
+  if (!/^0x[0-9a-fA-F]{40}$/.test(config.asset)) {
+    throw new Error('SELLER_ASSET deve ser um endereço de contrato EVM válido.');
+  }
+
   const valoresValidos = [config.basicAmount, config.fullAmount].every((valor) => /^[1-9]\d*$/.test(valor));
   if (!valoresValidos) {
     throw new Error('SELLER_BASIC_AMOUNT e SELLER_FULL_AMOUNT devem ser inteiros positivos em unidades atômicas.');

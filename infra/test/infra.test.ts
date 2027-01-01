@@ -172,6 +172,8 @@ describe('descoberta do Seller', () => {
     expect(Object.keys(parametros)).toEqual(
       expect.arrayContaining(['SellerPayTo', 'SellerAsset', 'SellerBasicAmount', 'SellerFullAmount']),
     );
+    expect(parametros.SellerPayTo.AllowedPattern).toBe('^0x[0-9a-fA-F]{40}$');
+    expect(parametros.SellerAsset.AllowedPattern).toBe('^0x[0-9a-fA-F]{40}$');
     seller.hasResourceProperties('AWS::Lambda::Function', {
       Environment: {
         Variables: Match.objectLike({
@@ -217,6 +219,18 @@ describe('descoberta do Seller', () => {
   });
 
   it('falha explicitamente quando a configuração não é válida', async () => {
+    process.env.SELLER_PAY_TO = '%SELLER_PAY_TO%';
+    await expect(sellerHandler({ rawPath: '/.well-known/x402' })).rejects.toThrow(
+      'SELLER_PAY_TO deve ser um endereço EVM válido.',
+    );
+    process.env.SELLER_PAY_TO = '0x1111111111111111111111111111111111111111';
+
+    process.env.SELLER_ASSET = 'eip155:84532/erc20:0x036CbD53842c5426634e7929541eC2318f3dCF7e';
+    await expect(sellerHandler({ rawPath: '/.well-known/x402' })).rejects.toThrow(
+      'SELLER_ASSET deve ser um endereço de contrato EVM válido.',
+    );
+    process.env.SELLER_ASSET = '0x036CbD53842c5426634e7929541eC2318f3dCF7e';
+
     process.env.SELLER_FULL_AMOUNT = '1000000';
     await expect(sellerHandler({ rawPath: '/.well-known/x402' })).rejects.toThrow(
       'SELLER_FULL_AMOUNT deve ser maior que SELLER_BASIC_AMOUNT',
