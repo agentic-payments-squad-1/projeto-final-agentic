@@ -33,6 +33,16 @@ Toda mudança entra na `main` por pull request, com a aprovação de pelo menos 
 3. **Contrato normalizado do boleto:** `POST /v1/boletos/analyze` (`source`, `linhaDigitavel`, `beneficiarioNome`, `beneficiarioCnpj`, `bancoCodigo`, `valorCentavos`, `vencimento`, `categoriaServico`). O backend acrescenta o `cnpjQueRecebe`, buscado na base simulada; ele nunca é aceito na requisição.
 4. **Estados da auditoria:** `PENDING_TRIAGE`, `FREE_APPROVED`, `AWAITING_PAYMENT`, `PAYMENT_SENT`, `COMPLETED`, `BLOCKED`, `FAILED_RECOVERABLE`.
 
+## Infraestrutura
+
+A base na AWS está em [`infra/`](infra/), em CDK com TypeScript: login (Cognito), duas APIs, duas tabelas, segredos e o endereço do site. **Ainda não foi publicada.** A Lambda do Seller publica `/health` e as duas rotas de descoberta quando implantada com seus parâmetros; o Buyer e o endpoint `POST /v1/risk-dossier` ainda não estão completos nesta integração.
+
+```bash
+cd infra && npm ci && npm test    # não precisa de conta AWS
+```
+
+O [README da infra](infra/README.md) explica como publicar e guarda o que [entra depois](infra/README.md#entra-depois) e o que [falta decidir](infra/README.md#a-decidir).
+
 ## Ordem sugerida de entrega até `04/01/2027`
 
 - **Quarta (`30/12/2026`):** Fechar decisões em aberto (§11) e contratos + infra base na AWS (IaC) + carteiras/faucet Base Sepolia + descoberta/402 do Seller + seed/parser Buyer + shell com Cognito + amostra KPI e mapa de testes.

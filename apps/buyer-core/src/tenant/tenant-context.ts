@@ -1,7 +1,11 @@
 import type { NextFunction, Request, Response } from 'express';
 
+export type UserRole = 'ADMIN' | 'ANALYST';
+
 export interface TenantContext {
   companyId: string;
+  actorId?: string;
+  role?: UserRole;
 }
 
 /**
@@ -24,7 +28,13 @@ export function createTenantMiddleware(resolver: TenantResolver) {
         return;
       }
 
-      res.locals.tenant = { companyId } satisfies TenantContext;
+      const actorId = tenant?.actorId?.trim();
+      const role = tenant?.role;
+      res.locals.tenant = {
+        companyId,
+        ...(actorId ? { actorId } : {}),
+        ...(role ? { role } : {}),
+      } satisfies TenantContext;
       next();
     } catch (error) {
       next(error);
@@ -43,6 +53,17 @@ export function createHeaderTenantResolver(headerName = 'x-company-id'): TenantR
     if (!raw || !raw.trim()) {
       return null;
     }
-    return { companyId: raw.trim() };
+    const actorId = req.header('x-actor-id')?.trim();
+    const rawRole = req.header('x-actor-role')?.trim().toUpperCase();
+    const role: UserRole = rawRole === 'ADMIN' ? 'ADMIN' : 'ANALYST';
+    return {
+      companyId: raw.trim(),
+      ...(actorId ? { actorId } : {}),
+      ...(role ? { role } : {}),
+    };
   };
+}
+
+export function getTenant(res: Response): TenantContext {
+  return res.locals.tenant as TenantContext;
 }

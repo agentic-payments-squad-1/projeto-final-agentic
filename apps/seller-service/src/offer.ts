@@ -6,6 +6,7 @@ export const buildOffers = (config?: SellerConfig): Offer[] => {
   return [
     {
       offerId: 'consulta-basica',
+      precoReferenciaCentavos: 36,
       name: 'Consulta básica',
       method: 'POST',
       path: '/v1/risk-dossier',
@@ -21,6 +22,7 @@ export const buildOffers = (config?: SellerConfig): Offer[] => {
     },
     {
       offerId: 'dossie-completo',
+      precoReferenciaCentavos: 1403,
       name: 'Dossiê completo',
       method: 'POST',
       path: '/v1/risk-dossier',

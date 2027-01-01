@@ -9,6 +9,8 @@ O serviço publica o mesmo manifesto de ofertas, público e declaratório, em:
 
 O manifesto anuncia a consulta básica e o dossiê completo. A decisão da Frente 1 é adotar como baseline do MVP a proposta do PR #32, seção 3.1; os campos `offerId` e `conditions` identificam as ofertas do RF08. A Frente 3 foi marcada para revisar a compatibilidade com o SDK x402, mas a implementação segue essa proposta. O `accepts[]` da futura resposta `402 Payment Required` continua sendo a fonte autoritativa dos termos de pagamento; o Buyer deve rejeitar divergências com o manifesto ou o mandato.
 
+Cada oferta inclui `precoReferenciaCentavos` para o teto de compra do Buyer: `36` na consulta básica e `1403` no dossiê completo. Esse valor de referência em reais é separado de `payment.amount`, que representa unidades atômicas de USDC.
+
 ## Configuração
 
 Configure estas variáveis de ambiente antes de iniciar o serviço:

@@ -85,9 +85,11 @@ describe('buildOffers', () => {
     const offers = buildOffers(config);
     expect(offers).toHaveLength(2);
     expect(offers[0].offerId).toBe('consulta-basica');
+    expect(offers[0].precoReferenciaCentavos).toBe(36);
     expect(offers[0].payment.amount).toBe('200');
     expect(offers[0].conditions).toContain('Retorna a idade da empresa e a situação cadastral do CNPJ.');
     expect(offers[1].offerId).toBe('dossie-completo');
+    expect(offers[1].precoReferenciaCentavos).toBe(1403);
     expect(offers[1].payment.amount).toBe('1500');
     expect(offers[1].conditions).toContain('Inclui mudanças de sócios, ramo de atividade e denúncias.');
     expect(offers.every((offer) => offer.method === 'POST' && offer.path === '/v1/risk-dossier')).toBe(true);
