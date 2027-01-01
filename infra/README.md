@@ -132,33 +132,52 @@ As duas stacks foram publicadas no [Floci](https://github.com/floci-io/floci) 2.
 **1. Entrar na conta**
 
 ```bash
-export AWS_PROFILE=<seu-perfil>
+aws configure sso --profile confere   # só na primeira vez, se usar IAM Identity Center
+export AWS_PROFILE=confere
 export AWS_REGION=us-east-1
 aws sso login
 aws sts get-caller-identity     # confira se é a conta certa
 ```
 
-**2. Preparar a conta.** Só na primeira vez que ela usa CDK nesta região.
+O perfil precisa poder criar e descrever segredos no Secrets Manager. Não coloque access keys no repositório nem no chat.
+
+**2. Criar as carteiras de teste.** O utilitário grava as chaves diretamente no Secrets Manager e imprime somente os endereços públicos. Execute a partir de `infra/`:
+
+```bash
+cd ../apps/x402-client
+npm ci
+npm run carteiras:criar
+BUYER_PAY_TO="COLE_AQUI_O_ENDERECO_PUBLICO_BUYER"
+npm run carteiras:saldo -- "$BUYER_PAY_TO"
+cd ../../infra
+```
+
+Copie o endereço público `buyer` que o comando imprimir para `BUYER_PAY_TO` e consulte o saldo; copie o endereço `seller` para `SELLER_PAY_TO` no passo de deploy. As chaves ficam em `confere/buyer/carteira-testnet` e `confere/seller/carteira-testnet`. Não copie nem compartilhe os valores dos segredos. Para testar saldo e pagar na Base Sepolia, peça USDC de testnet para a carteira Buyer pelo faucet Circle; o Seller só precisa receber.
+
+**3. Preparar a conta para CDK.** Só na primeira vez que ela usa CDK nesta região.
 
 ```bash
 npx cdk bootstrap
 ```
 
-**3. Ver o que vai mudar e publicar**
+**4. Ver o que vai mudar e publicar**
+
+O ativo é o contrato USDC da Base Sepolia usado pelo cliente do projeto: `0x036CbD53842c5426634e7929541eC2318f3dCF7e`. USDC tem 6 casas decimais; para uma demo, os valores sugeridos são `2000000` (2 USDC) na consulta básica e `14030000` (14,03 USDC) no dossiê completo. São valores simbólicos de testnet, não reais em BRL.
 
 ```bash
 npm ci && npm test
 npx cdk diff
+SELLER_PAY_TO="COLE_AQUI_O_ENDERECO_PUBLICO_SELLER"
 npx cdk deploy --all --outputs-file saidas.json \
-  --parameters ConfereSeller:SellerPayTo=<carteira-publica-do-seller> \
-  --parameters ConfereSeller:SellerAsset=<identificador-do-usdc-na-base-sepolia> \
-  --parameters ConfereSeller:SellerBasicAmount=<unidades-atomicas-consulta-basica> \
-  --parameters ConfereSeller:SellerFullAmount=<unidades-atomicas-dossie-completo>
+  --parameters ConfereSeller:SellerPayTo="$SELLER_PAY_TO" \
+  --parameters ConfereSeller:SellerAsset=0x036CbD53842c5426634e7929541eC2318f3dCF7e \
+  --parameters ConfereSeller:SellerBasicAmount=2000000 \
+  --parameters ConfereSeller:SellerFullAmount=14030000
 ```
 
-Os parâmetros do Seller são obrigatórios; use somente endereço público e preços de testnet, nunca uma chave privada. O CDK mostra as permissões e pede confirmação. O `saidas.json` guarda os endereços e fica fora do Git.
+Confira o diff e a conta antes de confirmar o deploy. Os parâmetros do Seller são obrigatórios; use somente endereço público e preços de testnet, nunca uma chave privada. O `saidas.json` guarda os endereços e fica fora do Git.
 
-**4. Conferir se está no ar e se a descoberta está íntegra**
+**5. Conferir se está no ar e se a descoberta está íntegra**
 
 ```bash
 curl <EnderecoDaApi>/health          # 200, no Buyer e no Seller
@@ -169,7 +188,7 @@ curl <EnderecoDaApi do Seller>/.well-known/x402.json
 
 As duas rotas de descoberta devem retornar o mesmo JSON, com as ofertas `consulta-basica` e `dossie-completo`, rede `eip155:84532`, `payTo`, contrato do ativo e valores configurados. Neste passo, `POST /v1/risk-dossier` ainda retorna `501`; o fluxo de pagamento e entrega do dossiê pertence às issues #7/#12.
 
-**5. Criar uma pessoa.** Ela recebe a senha provisória por e-mail, válida por 3 dias.
+**6. Criar uma pessoa.** Ela recebe a senha provisória por e-mail, válida por 3 dias.
 
 ```bash
 export POOL=<CognitoUserPoolId>
@@ -182,7 +201,7 @@ aws cognito-idp admin-add-user-to-group --user-pool-id "$POOL" --username "$EMAI
 
 Para administradores, repita o último comando com `--group-name admin`. A primeira senha só pode ser trocada pelo site quando o Cognito estiver nas telas.
 
-**6. Confirmar o que o simulador não mostrou:** chegada do e-mail e recusa de auto-cadastro.
+**7. Confirmar o que o simulador não mostrou:** chegada do e-mail e recusa de auto-cadastro.
 
 ```bash
 aws cognito-idp sign-up --client-id <CognitoClientId> --username teste@example.com \
