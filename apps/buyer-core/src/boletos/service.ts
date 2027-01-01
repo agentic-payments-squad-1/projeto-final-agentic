@@ -96,8 +96,8 @@ export class BoletosService {
       triageStatus: null,
       triageMotivo: null,
     };
-    await this.repository.save(record);
-    return { boleto: this.toView(record, null) };
+    const created = await this.repository.create(record);
+    return { boleto: this.toView(created.record, null) };
   }
 
   async list(companyId: string, filter: BoletoListFilter = {}): Promise<LoteView> {
@@ -167,8 +167,14 @@ export class BoletosService {
     companyId: string,
     response: AnalyzeBoletoResponse,
   ): Promise<void> {
+    if (!response.parsed.valid) {
+      return;
+    }
     const linhaDigitavel = normalizeLinhaDigitavel(response.boleto.linhaDigitavel ?? '');
     if (!linhaDigitavel || linhaDigitavel.length > MAX_LINHA_DIGITAVEL_LENGTH) {
+      return;
+    }
+    if (!parseLinhaDigitavel(linhaDigitavel, { referenceDate: this.now() }).valid) {
       return;
     }
     const nowIso = this.now().toISOString();

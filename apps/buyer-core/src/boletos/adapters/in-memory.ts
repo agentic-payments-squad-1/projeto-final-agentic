@@ -1,4 +1,4 @@
-import type { BoletoRepositoryPort } from '../ports';
+import type { BoletoRepositoryPort, CreateBoletoResult } from '../ports';
 import type { BoletoRecord } from '../types';
 
 const keyOf = (companyId: string, linhaDigitavel: string): string =>
@@ -30,6 +30,16 @@ export class InMemoryBoletoRepository implements BoletoRepositoryPort {
           a.linhaDigitavel.localeCompare(b.linhaDigitavel),
       )
       .map(clone);
+  }
+
+  async create(record: BoletoRecord): Promise<CreateBoletoResult> {
+    const key = keyOf(record.companyId, record.linhaDigitavel);
+    const existing = this.items.get(key);
+    if (existing) {
+      return { created: false, record: clone(existing) };
+    }
+    this.items.set(key, clone(record));
+    return { created: true, record: clone(record) };
   }
 
   async save(record: BoletoRecord): Promise<void> {

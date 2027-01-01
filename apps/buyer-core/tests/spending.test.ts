@@ -156,6 +156,14 @@ describe('GET /v1/spending', () => {
     expect(response.body.summary.gastoCentavos).toBe(0);
     expect(response.body.summary.pesquisas).toBe(0);
     expect(response.body.summary.porPessoa).toEqual([]);
+    expect(response.body.summary.usage).toMatchObject({
+      companyId: COMPANY,
+      month: '2026-12',
+      reservedCentavos: 0,
+      settledCentavos: 0,
+      committedCentavos: 0,
+      remainingCentavos: 50_000,
+    });
     expect(response.body.history.events).toEqual([]);
   });
 

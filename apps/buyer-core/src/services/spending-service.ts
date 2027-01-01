@@ -188,10 +188,25 @@ export class SpendingService {
       current.gastoCentavos += event.amountCentavos ?? 0;
       people.set(event.actorId, current);
     }
+    const ownSettledCentavos = visibleSettled.reduce(
+      (total, event) => total + (event.amountCentavos ?? 0),
+      0,
+    );
+    const visibleUsage: MonthUsage = isAdmin
+      ? usage
+      : {
+          companyId: usage.companyId,
+          month: usage.month,
+          monthlyCapCentavos: usage.monthlyCapCentavos,
+          reservedCentavos: 0,
+          settledCentavos: ownSettledCentavos,
+          committedCentavos: ownSettledCentavos,
+          remainingCentavos: Math.max(0, usage.monthlyCapCentavos - ownSettledCentavos),
+        };
     return {
       companyId: ctx.companyId,
       month,
-      usage,
+      usage: visibleUsage,
       limite: chosen
         ? {
             mandateId: chosen.mandate.id,
@@ -205,9 +220,7 @@ export class SpendingService {
           }
         : null,
       pausado,
-      gastoCentavos: isAdmin
-        ? usage.settledCentavos
-        : visibleSettled.reduce((total, event) => total + (event.amountCentavos ?? 0), 0),
+      gastoCentavos: isAdmin ? usage.settledCentavos : ownSettledCentavos,
       pesquisas: visibleSettled.length,
       porPessoa: Array.from(people.values()).sort((a, b) =>
         a.actorId.localeCompare(b.actorId),

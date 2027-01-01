@@ -1,7 +1,7 @@
 import { GetCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
-import type { BoletoRepositoryPort } from '../../boletos/ports';
+import type { BoletoRepositoryPort, CreateBoletoResult } from '../../boletos/ports';
 import type { BoletoRecord } from '../../boletos/types';
-import { boletoSk, companyPk, type DocumentClientLike } from './keys';
+import { boletoSk, companyPk, isConditionalCheckFailed, type DocumentClientLike } from './keys';
 
 const cloneJson = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 
@@ -65,6 +65,27 @@ export class DynamoBoletoRepository implements BoletoRepositoryPort {
         b.incluidoEm.localeCompare(a.incluidoEm) ||
         a.linhaDigitavel.localeCompare(b.linhaDigitavel),
     );
+  }
+
+  async create(record: BoletoRecord): Promise<CreateBoletoResult> {
+    try {
+      await this.client.send(
+        new PutCommand({
+          TableName: this.tableName,
+          Item: toItem(record),
+          ConditionExpression: 'attribute_not_exists(pk)',
+        }),
+      );
+      return { created: true, record: cloneJson(record) };
+    } catch (error) {
+      if (isConditionalCheckFailed(error)) {
+        const existing = await this.get(record.companyId, record.linhaDigitavel);
+        if (existing) {
+          return { created: false, record: existing };
+        }
+      }
+      throw error;
+    }
   }
 
   async save(record: BoletoRecord): Promise<void> {

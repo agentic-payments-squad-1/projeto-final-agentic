@@ -5,6 +5,7 @@ import {
   decisionSk,
   companyPk,
   idempotencySk,
+  isConditionalCheckFailed,
   triageSk,
   type DocumentClientLike,
 } from '../../adapters/dynamodb/keys';
@@ -270,17 +271,24 @@ export class DynamoDecisionIdempotencyStore implements DecisionIdempotencyStoreP
     if (!record.companyId?.trim()) {
       throw validationError('companyId é obrigatório');
     }
-    await this.client.send(
-      new PutCommand({
-        TableName: this.tableName,
-        Item: {
-          pk: companyPk(record.companyId),
-          sk: idempotencySk(record.key),
-          entityType: 'IDEMPOTENCY',
-          ...cloneJson(record),
-        },
-      }),
-    );
+    try {
+      await this.client.send(
+        new PutCommand({
+          TableName: this.tableName,
+          Item: {
+            pk: companyPk(record.companyId),
+            sk: idempotencySk(record.key),
+            entityType: 'IDEMPOTENCY',
+            ...cloneJson(record),
+          },
+          ConditionExpression: 'attribute_not_exists(pk)',
+        }),
+      );
+    } catch (error) {
+      if (!isConditionalCheckFailed(error)) {
+        throw error;
+      }
+    }
   }
 }
 

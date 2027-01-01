@@ -27,7 +27,16 @@ class InMemoryDynamoClient implements DocumentClientLike {
     const input = command.input;
     if (name === 'PutCommand') {
       const item = JSON.parse(JSON.stringify(input.Item)) as Record<string, unknown>;
-      this.items.set(`${String(item.pk)}|${String(item.sk)}`, item);
+      const key = `${String(item.pk)}|${String(item.sk)}`;
+      if (
+        input.ConditionExpression === 'attribute_not_exists(pk)' &&
+        this.items.has(key)
+      ) {
+        throw Object.assign(new Error('Conditional check failed'), {
+          name: 'ConditionalCheckFailedException',
+        });
+      }
+      this.items.set(key, item);
       return {};
     }
     if (name === 'GetCommand') {

@@ -146,6 +146,33 @@ describe('API de boletos/lote', () => {
     expect(none.body.boletos).toEqual([]);
   });
 
+  it('não persiste lote nem triagem ao analisar linha digitável inválida', async () => {
+    const app = buildApp();
+    const original = seedLines.ALPHA_OPEN_LINE_1;
+    const replacement = original[32] === '9' ? '0' : '9';
+    const invalidLine = `${original.slice(0, 32)}${replacement}${original.slice(33)}`;
+
+    const analyze = await asTenant(
+      request(app).post('/v1/boletos/analyze').send({
+        source: 'ERP',
+        linhaDigitavel: invalidLine,
+        beneficiarioNome: payload.beneficiarioNome,
+        beneficiarioCnpj: payload.beneficiarioCnpj,
+        categoriaServico: payload.categoriaServico,
+      }),
+    );
+    expect(analyze.status).toBe(200);
+    expect(analyze.body.parsed.valid).toBe(false);
+    expect(analyze.body.decisao).toBe('Não pagar');
+
+    const lote = await asTenant(request(app).get('/v1/boletos'));
+    expect(lote.status).toBe(200);
+    expect(lote.body.boletos).toEqual([]);
+
+    const triage = await asTenant(request(app).get(`/v1/decisions/${invalidLine}`));
+    expect(triage.status).toBe(404);
+  });
+
   it('volta decisão liberada para PENDING quando nova análise piora o resultado', async () => {
     const seed = createSeedData();
     const repository = new MutablePaidRepository(seed);
