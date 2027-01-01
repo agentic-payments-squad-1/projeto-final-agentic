@@ -59,7 +59,7 @@ O que está tracejado em volta da Lambda de pagamento ainda não existe.
 
 | Buyer | Seller |
 |---|---|
-| `BUYER_STORAGE`, `BUYER_DYNAMODB_TABLE` | `SELLER_DYNAMODB_TABLE` |
+| `BUYER_STORAGE`, `BUYER_DYNAMODB_TABLE` | `SELLER_DYNAMODB_TABLE`, `SELLER_PAY_TO`, `SELLER_ASSET`, `SELLER_BASIC_AMOUNT`, `SELLER_FULL_AMOUNT` |
 | `BUYER_MANDATE_SIGNING_SECRET_ARN` (o endereço do segredo, não o valor), `BUYER_MANDATE_SIGNING_KEY_ID` | |
 | `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_ID` | |
 | `NODE_ENV=production`, `SERVICO` | `NODE_ENV=production`, `SERVICO` |
@@ -86,7 +86,7 @@ Vêm dos grupos do Cognito, na informação `cognito:groups` do token de acesso:
 | Código do Buyer no lugar da Lambda provisória, lendo o segredo pelo endereço | PRs #36 a #39 |
 | Empresa lida do token, no lugar do cabeçalho `x-company-id`. **Sem isso, uma empresa consegue ver a outra** | PRs #36 a #39 |
 | Decisões e cache de dossiê gravados no DynamoDB, e análise ligada às decisões | PRs #38 e #39 |
-| Código do Seller, com `SELLER_PAY_TO`, `SELLER_ASSET`, `SELLER_BASIC_AMOUNT` e `SELLER_FULL_AMOUNT` | PR #34 |
+| Handler Lambda do Seller e descoberta com as ofertas configuradas | Esta implementação |
 | Lambda de pagamento, chamada só pelo Buyer e a única a ler a chave da carteira | Código do x402 |
 | Chat com Haiku 4.5 no Bedrock (`us.anthropic.claude-haiku-4-5-20251001-v1:0`), com permissão só para esse modelo e um Guardrail para o escopo. A conta já tem acesso | Código do agente |
 | Cognito nas telas, `config.json` e envio do site | PR #41 |
@@ -149,17 +149,25 @@ npx cdk bootstrap
 ```bash
 npm ci && npm test
 npx cdk diff
-npx cdk deploy --all --outputs-file saidas.json
+npx cdk deploy --all --outputs-file saidas.json \
+  --parameters ConfereSeller:SellerPayTo=<carteira-publica-do-seller> \
+  --parameters ConfereSeller:SellerAsset=<identificador-do-usdc-na-base-sepolia> \
+  --parameters ConfereSeller:SellerBasicAmount=<unidades-atomicas-consulta-basica> \
+  --parameters ConfereSeller:SellerFullAmount=<unidades-atomicas-dossie-completo>
 ```
 
-O CDK mostra as permissões e pede confirmação. O `saidas.json` guarda os endereços e fica fora do Git.
+Os parâmetros do Seller são obrigatórios; use somente endereço público e preços de testnet, nunca uma chave privada. O CDK mostra as permissões e pede confirmação. O `saidas.json` guarda os endereços e fica fora do Git.
 
-**4. Conferir se está no ar**
+**4. Conferir se está no ar e se a descoberta está íntegra**
 
 ```bash
 curl <EnderecoDaApi>/health          # 200, no Buyer e no Seller
 curl -i <EnderecoDaApi do Buyer>/v1/mandates   # 401, porque não tem login
+curl <EnderecoDaApi do Seller>/.well-known/x402
+curl <EnderecoDaApi do Seller>/.well-known/x402.json
 ```
+
+As duas rotas de descoberta devem retornar o mesmo JSON, com as ofertas `consulta-basica` e `dossie-completo`, rede `eip155:84532`, `payTo`, contrato do ativo e valores configurados. Neste passo, `POST /v1/risk-dossier` ainda retorna `501`; o fluxo de pagamento e entrega do dossiê pertence às issues #7/#12.
 
 **5. Criar uma pessoa.** Ela recebe a senha provisória por e-mail, válida por 3 dias.
 

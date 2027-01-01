@@ -29,13 +29,13 @@ Toda mudança entra na `main` por pull request, com a aprovação de pelo menos 
 ## Contratos para congelar no Dia 1
 
 1. **Rede e carteiras de testnet:** confirmar a rede (ex.: Base Sepolia), garantir faucet nas 2 carteiras separadas (Buyer ≠ Seller) e nunca commitar chaves privadas ou segredos no Git.
-2. **Envelope Buyer ↔ Seller:** `/.well-known/agent.json`, payload de `POST /v1/risk-dossier` com `ofertaId` e `idempotencyKey`, resposta `402` (`price`, `asset`, `network`, `payTo`, `expiresAt`) e resposta `200` (`dossier`, `receipt`, `idempotentReplay`).
+2. **Envelope Buyer ↔ Seller:** descoberta em `/.well-known/x402` e `/.well-known/x402.json`, payload de `POST /v1/risk-dossier` com `ofertaId` e `idempotencyKey`, resposta `402` (`price`, `asset`, `network`, `payTo`, `expiresAt`) e resposta `200` (`dossier`, `receipt`, `idempotentReplay`).
 3. **Contrato normalizado do boleto:** `POST /v1/boletos/analyze` (`source`, `linhaDigitavel`, `beneficiarioNome`, `beneficiarioCnpj`, `bancoCodigo`, `valorCentavos`, `vencimento`, `categoriaServico`). O backend acrescenta o `cnpjQueRecebe`, buscado na base simulada; ele nunca é aceito na requisição.
 4. **Estados da auditoria:** `PENDING_TRIAGE`, `FREE_APPROVED`, `AWAITING_PAYMENT`, `PAYMENT_SENT`, `COMPLETED`, `BLOCKED`, `FAILED_RECOVERABLE`.
 
 ## Infraestrutura
 
-A base na AWS está em [`infra/`](infra/), em CDK com TypeScript: login (Cognito), duas APIs, duas tabelas, segredos e o endereço do site. **Ainda não foi publicada**, e as APIs respondem só `/health` até o código do Buyer e do Seller entrar.
+A base na AWS está em [`infra/`](infra/), em CDK com TypeScript: login (Cognito), duas APIs, duas tabelas, segredos e o endereço do site. **Ainda não foi publicada.** A Lambda do Seller publica `/health` e as duas rotas de descoberta quando implantada com seus parâmetros; o Buyer e o endpoint `POST /v1/risk-dossier` ainda não estão completos nesta integração.
 
 ```bash
 cd infra && npm ci && npm test    # não precisa de conta AWS

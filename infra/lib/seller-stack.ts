@@ -1,4 +1,4 @@
-import { CfnOutput, Stack, type StackProps } from 'aws-cdk-lib';
+import { CfnOutput, CfnParameter, Stack, type StackProps } from 'aws-cdk-lib';
 import { HttpMethod } from 'aws-cdk-lib/aws-apigatewayv2';
 import type { Construct } from 'constructs';
 import { Api } from './api.js';
@@ -11,10 +11,34 @@ export class SellerStack extends Stack {
     super(scope, id, props);
 
     const dados = new Tabela(this, 'Dados');
-    const funcao = criarFuncao(this, 'ApiSeller', 'lambdas/provisoria.ts', {
+    const payTo = new CfnParameter(this, 'SellerPayTo', {
+      type: 'String',
+      minLength: 1,
+      description: 'Carteira pública que recebe pagamentos do Seller na Base Sepolia.',
+    });
+    const asset = new CfnParameter(this, 'SellerAsset', {
+      type: 'String',
+      minLength: 1,
+      description: 'Identificador do contrato USDC na Base Sepolia.',
+    });
+    const basicAmount = new CfnParameter(this, 'SellerBasicAmount', {
+      type: 'String',
+      allowedPattern: '^[1-9][0-9]*$',
+      description: 'Preço da consulta básica em unidades atômicas do token.',
+    });
+    const fullAmount = new CfnParameter(this, 'SellerFullAmount', {
+      type: 'String',
+      allowedPattern: '^[1-9][0-9]*$',
+      description: 'Preço do dossiê completo em unidades atômicas do token.',
+    });
+    const funcao = criarFuncao(this, 'ApiSeller', 'lambdas/seller.ts', {
       SERVICO: 'seller',
       NODE_ENV: 'production',
       SELLER_DYNAMODB_TABLE: dados.tabela.tableName,
+      SELLER_PAY_TO: payTo.valueAsString,
+      SELLER_ASSET: asset.valueAsString,
+      SELLER_BASIC_AMOUNT: basicAmount.valueAsString,
+      SELLER_FULL_AMOUNT: fullAmount.valueAsString,
     });
     dados.permitirUso(funcao);
 
