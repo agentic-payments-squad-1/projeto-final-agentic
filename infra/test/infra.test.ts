@@ -162,7 +162,7 @@ describe('descoberta do Seller', () => {
 
   beforeAll(() => {
     process.env.SELLER_PAY_TO = '0x1111111111111111111111111111111111111111';
-    process.env.SELLER_ASSET = 'eip155:84532/erc20:0x2222222222222222222222222222222222222222';
+    process.env.SELLER_ASSET = '0x036CbD53842c5426634e7929541eC2318f3dCF7e';
     process.env.SELLER_BASIC_AMOUNT = '2000000';
     process.env.SELLER_FULL_AMOUNT = '14030000';
   });
@@ -198,6 +198,10 @@ describe('descoberta do Seller', () => {
     const manifesto = JSON.parse(respostas[0]!.body);
     expect(manifesto.network).toBe('eip155:84532');
     expect(manifesto.payTo).toBe('0x1111111111111111111111111111111111111111');
+    expect(manifesto.services.map((oferta: { payment: { asset: string } }) => oferta.payment.asset)).toEqual([
+      '0x036CbD53842c5426634e7929541eC2318f3dCF7e',
+      '0x036CbD53842c5426634e7929541eC2318f3dCF7e',
+    ]);
     expect(manifesto.services.map((oferta: { offerId: string }) => oferta.offerId)).toEqual([
       'consulta-basica',
       'dossie-completo',
