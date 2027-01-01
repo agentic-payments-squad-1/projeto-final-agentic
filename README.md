@@ -38,7 +38,7 @@ Toda mudança entra na `main` por pull request, com a aprovação de pelo menos 
 A base na AWS está em [`infra/`](infra/), em CDK com TypeScript: login (Cognito), duas APIs, duas tabelas, segredos e o endereço do site. **Ainda não foi publicada**; a API do Buyer já usa o Buyer Core e a Lambda do Seller publica `/health` e as duas rotas de descoberta quando implantada com seus parâmetros; o endpoint `POST /v1/risk-dossier` ainda não está completo nesta integração.
 
 ```bash
-cd infra && npm ci && npm test    # não precisa de conta AWS
+npm ci --prefix apps/buyer-core && cd infra && npm ci && npm test    # não precisa de conta AWS
 ```
 
 O [README da infra](infra/README.md) explica como publicar e guarda o que [entra depois](infra/README.md#entra-depois) e o que [falta decidir](infra/README.md#a-decidir).

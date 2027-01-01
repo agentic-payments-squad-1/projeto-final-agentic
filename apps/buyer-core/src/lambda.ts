@@ -1,4 +1,5 @@
 import type { Express } from 'express';
+import path from 'node:path';
 import { criarAplicacao } from './composition';
 import {
   loadConfig,
@@ -29,12 +30,41 @@ export interface LambdaOptions {
   app?: Express;
 }
 
-const isLedgerRoute = (method: string, path: string): boolean => {
-  const isLedger = path === LEDGER_PATH || path.startsWith(`${LEDGER_PATH}/`);
+const decodePath = (value: string): string => {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+};
+
+/**
+ * Normaliza o caminho para a guarda do ledger: decodifica percent-encoding,
+ * colapsa barras, resolve `.`/`..` e ignora maiúsculas/minúsculas, como o
+ * roteador do Express faz por padrão.
+ */
+export const normalizeGuardPath = (raw: string): string => {
+  let decoded = raw;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const next = decodePath(decoded);
+    if (next === decoded) {
+      break;
+    }
+    decoded = next;
+  }
+  const withSlashes = decoded.replace(/\\/g, '/').replace(/\/+/g, '/');
+  const normalized = path.posix.normalize(withSlashes);
+  const withLeading = normalized.startsWith('/') ? normalized : `/${normalized}`;
+  return withLeading.replace(/\/+$/, '').toLowerCase() || '/';
+};
+
+const isLedgerRoute = (method: string, normalizedPath: string): boolean => {
+  const isLedger =
+    normalizedPath === LEDGER_PATH || normalizedPath.startsWith(`${LEDGER_PATH}/`);
   if (!isLedger) {
     return false;
   }
-  return !(method === 'GET' && path === PUBLIC_LEDGER_READ);
+  return !(method === 'GET' && normalizedPath === PUBLIC_LEDGER_READ);
 };
 
 const ledgerForbidden = (): ApiGatewayV2Result => ({
@@ -97,14 +127,15 @@ export const createLambdaHandler = (options: LambdaOptions = {}) => {
   return async (event: ApiGatewayV2Event): Promise<ApiGatewayV2Result> => {
     const method = getEventMethod(event);
     const path = getEventPath(event);
-    if (isLedgerRoute(method, path)) {
+    const normalizedPath = normalizeGuardPath(path);
+    if (isLedgerRoute(method, normalizedPath)) {
       return ledgerForbidden();
     }
 
     const tenant = mapCognitoClaimsToTenant(
       event.requestContext?.authorizer?.jwt?.claims,
     );
-    if (path !== '/health' && !tenant) {
+    if (normalizedPath !== '/health' && !tenant) {
       return unauthorizedTenant();
     }
 

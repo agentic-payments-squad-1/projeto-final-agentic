@@ -104,8 +104,13 @@ Vêm dos grupos do Cognito, na informação `cognito:groups` do token de acesso:
 
 Precisa do Node 22.12 ou mais novo. Não precisa de conta AWS nem de Docker.
 
+O CDK empacota a Lambda do Buyer com o `esbuild` e as dependências de `apps/buyer-core`; por isso, instale as dependências dos dois projetos antes de gerar os templates ou publicar.
+
 ```bash
-cd infra
+# na raiz do repositório
+cd apps/buyer-core
+npm ci
+cd ../../infra
 npm ci
 npm run typecheck
 npm test          # regras de segurança e permissões
@@ -120,7 +125,7 @@ As duas stacks foram publicadas no [Floci](https://github.com/floci-io/floci) 2.
 |---|---|
 | Convite, senha provisória e troca de senha | Recusa de auto-cadastro: a configuração chegou certa, mas o simulador não a aplica |
 | Grupo da empresa no token de acesso | Proteção contra apagar as tabelas, pelo mesmo motivo |
-| `401` sem token nas 15 rotas protegidas e com token falso | Lambdas rodando: ficaram desligadas. O código provisório tem teste próprio |
+| `401` sem token nas 15 rotas protegidas e com token falso | Lambdas rodando: ficaram desligadas. O código do Buyer tem teste próprio; o do Seller ainda é provisório |
 | Token válido aceito. Para isso, o emissor foi trocado pelo do simulador | Emissor real do Cognito e envio de e-mails |
 | CORS só para os sites permitidos | Amplify: o simulador não tem |
 | Gravação nas tabelas sem duplicar | Permissões da conta |
@@ -165,6 +170,7 @@ npx cdk bootstrap
 O ativo é o contrato USDC da Base Sepolia usado pelo cliente do projeto: `0x036CbD53842c5426634e7929541eC2318f3dCF7e`. USDC tem 6 casas decimais; para uma demo, use `360` (0,00036 USDC) na consulta básica e `14030` (0,01403 USDC) no dossiê completo. O manifesto também informa os preços de referência em reais (`precoReferenciaCentavos`): `36` centavos e `1403` centavos, respectivamente. Os valores de pagamento são simbólicos de testnet.
 
 ```bash
+npm ci --prefix ../apps/buyer-core
 npm ci && npm test
 npx cdk diff ConfereSeller
 SELLER_PAY_TO="COLE_AQUI_O_ENDERECO_PUBLICO_SELLER"

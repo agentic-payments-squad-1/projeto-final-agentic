@@ -167,6 +167,24 @@ describe('Lambda do Buyer', () => {
       Runtime: 'nodejs24.x',
     });
   });
+
+  it('declara o esbuild no buyer-core para o bundle local do CDK', () => {
+    const buyerPackage = JSON.parse(
+      readFileSync(new URL('../../apps/buyer-core/package.json', import.meta.url), 'utf8'),
+    ) as { devDependencies?: Record<string, string> };
+    const buyerLock = JSON.parse(
+      readFileSync(new URL('../../apps/buyer-core/package-lock.json', import.meta.url), 'utf8'),
+    ) as { packages?: Record<string, { devDependencies?: Record<string, string> }> };
+    const infraPackage = JSON.parse(
+      readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
+    ) as { devDependencies?: Record<string, string> };
+
+    expect(buyerPackage.devDependencies?.esbuild).toBeDefined();
+    expect(buyerPackage.devDependencies?.esbuild).toBe(infraPackage.devDependencies?.esbuild);
+    expect(buyerLock.packages?.['']?.devDependencies?.esbuild).toBe(
+      buyerPackage.devDependencies?.esbuild,
+    );
+  });
 });
 
 describe('Lambda provisória do Seller', () => {

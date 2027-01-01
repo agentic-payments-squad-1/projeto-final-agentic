@@ -146,6 +146,15 @@ describe('Lambda do Buyer (API Gateway v2)', () => {
       ['POST', '/v1/ledger/release'],
       ['GET', '/v1/ledger'],
       ['GET', '/v1/ledger/authorize'],
+      ['POST', '/V1/LEDGER/authorize'],
+      ['POST', '/v1/Ledger/reserve'],
+      ['POST', '/v1/ledger/SETTLE'],
+      ['POST', '/v1/ledger/authorize/'],
+      ['POST', '//v1//ledger//release'],
+      ['POST', '/v1/ledger/%61uthorize'],
+      ['POST', '/v1/ledger/%2e%2e/ledger/authorize'],
+      ['POST', '/v1/ledger/reservations'],
+      ['GET', '/V1/LEDGER'],
     ] as const) {
       const result = await handler(
         event(method, path, {
@@ -160,13 +169,19 @@ describe('Lambda do Buyer (API Gateway v2)', () => {
 
   it('mantém a leitura pública de reservas do ledger', async () => {
     const handler = createLambdaHandler({ env: {} });
-    const result = await handler(
-      event('GET', '/v1/ledger/reservations', {
-        claims: claims(['empresa-alpha', 'admin']),
-      }),
-    );
-    expect(result.statusCode).toBe(200);
-    expect(parseBody(result)).toEqual({ reservations: [] });
+    for (const path of [
+      '/v1/ledger/reservations',
+      '/v1/ledger/reservations/',
+      '/V1/LEDGER/RESERVATIONS',
+    ]) {
+      const result = await handler(
+        event('GET', path, {
+          claims: claims(['empresa-alpha', 'admin']),
+        }),
+      );
+      expect(result.statusCode).toBe(200);
+      expect(parseBody(result)).toEqual({ reservations: [] });
+    }
   });
 
   it('lê o segredo de assinatura pelo ARN no Secrets Manager sem expô-lo', async () => {
