@@ -4,15 +4,48 @@ import { NodejsFunction, OutputFormat } from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import type { Construct } from 'constructs';
 import { fileURLToPath } from 'node:url';
+import path from 'node:path';
 
 const daInfra = (caminho: string) => fileURLToPath(new URL(`../${caminho}`, import.meta.url));
 
-/** Uma Lambda em TypeScript, com logs de 30 dias. O código entra em `entrada`, relativo a `infra/`. */
-export function criarFuncao(escopo: Construct, id: string, entrada: string, ambiente: Record<string, string>): NodejsFunction {
+export interface FuncaoPackaging {
+  /** Raiz do projeto que contém package.json e lockfile. Padrão: `infra/`. */
+  raizDoProjeto?: string;
+  /** Caminho absoluto do lockfile. Padrão: `package-lock.json` da raiz. */
+  lockfile?: string;
+}
+
+export interface EmpacotamentoDaFuncao {
+  entry: string;
+  projectRoot: string;
+  depsLockFilePath: string;
+}
+
+export function resolverEmpacotamento(
+  entrada: string,
+  empacotamento: FuncaoPackaging = {},
+): EmpacotamentoDaFuncao {
+  const projectRoot = empacotamento.raizDoProjeto ?? daInfra('.');
+  return {
+    entry: path.resolve(projectRoot, entrada),
+    projectRoot,
+    depsLockFilePath: empacotamento.lockfile ?? path.join(projectRoot, 'package-lock.json'),
+  };
+}
+
+/** Uma Lambda em TypeScript, com logs de 30 dias. O código entra em `entrada`, relativo à raiz do projeto. */
+export function criarFuncao(
+  escopo: Construct,
+  id: string,
+  entrada: string,
+  ambiente: Record<string, string>,
+  empacotamento: FuncaoPackaging = {},
+): NodejsFunction {
+  const caminhos = resolverEmpacotamento(entrada, empacotamento);
   const funcao = new NodejsFunction(escopo, id, {
-    entry: daInfra(entrada),
-    projectRoot: daInfra('.'),
-    depsLockFilePath: daInfra('package-lock.json'),
+    entry: caminhos.entry,
+    projectRoot: caminhos.projectRoot,
+    depsLockFilePath: caminhos.depsLockFilePath,
     runtime: lambda.Runtime.NODEJS_24_X,
     architecture: lambda.Architecture.ARM_64,
     memorySize: 256,

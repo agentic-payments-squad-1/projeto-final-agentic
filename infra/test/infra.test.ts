@@ -1,10 +1,12 @@
 import { App } from 'aws-cdk-lib';
 import { Match, Template } from 'aws-cdk-lib/assertions';
 import * as iam from 'aws-cdk-lib/aws-iam';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { handler } from '../lambdas/provisoria.js';
 import { handler as sellerHandler } from '../lambdas/seller.js';
+import { CAMINHOS_DO_BUYER } from '../lib/buyer-stack.js';
 import { montarConfere } from '../lib/confere.js';
 import { ROTAS_DO_BUYER } from '../lib/rotas.js';
 
@@ -145,7 +147,29 @@ describe('revisão de segurança (cdk-nag)', () => {
   });
 });
 
-describe('Lambda provisória', () => {
+describe('Lambda do Buyer', () => {
+  it('empacota o handler do Buyer Core com a raiz e o lockfile do app', () => {
+    const raiz = fileURLToPath(new URL('../../apps/buyer-core', import.meta.url));
+    expect(CAMINHOS_DO_BUYER).toEqual({
+      entry: fileURLToPath(new URL('../../apps/buyer-core/src/lambda.ts', import.meta.url)),
+      projectRoot: raiz,
+      depsLockFilePath: fileURLToPath(
+        new URL('../../apps/buyer-core/package-lock.json', import.meta.url),
+      ),
+    });
+    expect(existsSync(CAMINHOS_DO_BUYER.entry)).toBe(true);
+    expect(existsSync(CAMINHOS_DO_BUYER.depsLockFilePath)).toBe(true);
+  });
+
+  it('aponta a função do Buyer para o handler padrão do NodejsFunction', () => {
+    buyer.hasResourceProperties('AWS::Lambda::Function', {
+      Handler: 'index.handler',
+      Runtime: 'nodejs24.x',
+    });
+  });
+});
+
+describe('Lambda provisória do Seller', () => {
   it('responde /health e avisa que o resto ainda não existe', async () => {
     expect((await handler({ rawPath: '/health' })).statusCode).toBe(200);
     expect((await handler({ rawPath: '/v1/audit' })).statusCode).toBe(501);
