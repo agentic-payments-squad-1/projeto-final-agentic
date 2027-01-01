@@ -321,6 +321,42 @@ describe('DecisionService.release', () => {
     expect((await system.service.getAudit(contextA, L(2))).events[0].reason).toBeNull();
   });
 
+  it('exige justificativa para liberar boleto Pode pagar que estava segurado', async () => {
+    const system = createTestSystem([triageOf(COMPANY_A, L(1), 'Pode pagar')]);
+    const otherAnalyst = { companyId: COMPANY_A, actorId: 'analyst-b' };
+
+    await system.service.hold(contextA, L(1), { reason: 'Suspeita de fraude' });
+
+    await expectDecisionError(
+      system.service.release(otherAnalyst, L(1), {}),
+      'JUSTIFICATION_REQUIRED',
+      422,
+    );
+    expect((await system.service.getDecision(otherAnalyst, L(1))).status).toBe('HELD');
+
+    const released = await system.service.release(otherAnalyst, L(1), {
+      justification: '  Confirmado com o fornecedor  ',
+    });
+
+    expect(released).toMatchObject({
+      status: 'RELEASED',
+      triageStatus: 'Pode pagar',
+      justification: 'Confirmado com o fornecedor',
+      decidedBy: 'analyst-b',
+      outcome: 'RELEASED',
+      changed: true,
+    });
+    const audit = await system.service.getAudit(otherAnalyst, L(1));
+    expect(audit.events).toHaveLength(2);
+    expect(audit.events[1]).toMatchObject({
+      action: 'RELEASE',
+      actorId: 'analyst-b',
+      reason: 'Confirmado com o fornecedor',
+      previousStatus: 'HELD',
+      newStatus: 'RELEASED',
+    });
+  });
+
   it('é idempotente ao repetir liberação sem chave e não duplica auditoria', async () => {
     const system = createTestSystem([triageOf(COMPANY_A, L(1), 'Pode pagar')]);
 

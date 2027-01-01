@@ -354,11 +354,14 @@ export class DecisionService {
       fingerprint,
       async () => {
         const triage = await this.requireTriage(context.companyId, identifier);
-        if (triage.status !== 'Pode pagar' && justification === null) {
-          throw justificationRequiredError(identifier);
-        }
         const state = await this.repository.get(context.companyId, identifier);
         const previousSnapshot = state ? snapshotOf(state) : { ...INITIAL_SNAPSHOT };
+        if (
+          (triage.status !== 'Pode pagar' || previousSnapshot.status === 'HELD') &&
+          justification === null
+        ) {
+          throw justificationRequiredError(identifier);
+        }
         if (previousSnapshot.status === 'RELEASED') {
           return {
             companyId: context.companyId,

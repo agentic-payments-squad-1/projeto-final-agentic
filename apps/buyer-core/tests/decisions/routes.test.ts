@@ -251,6 +251,43 @@ describe('rotas de decisão humana', () => {
     });
   });
 
+  it('exige justificativa para liberar Pode pagar segurado via HTTP', async () => {
+    const system = createTestSystem(baseSeed());
+    const app = buildApp(system);
+
+    await asCompanyA(
+      request(app)
+        .post(`/v1/decisions/${L(101)}/hold`)
+        .send({ reason: 'Suspeita de fraude' }),
+    );
+
+    const missing = await asCompanyA(
+      request(app).post(`/v1/decisions/${L(101)}/release`).send({}),
+    );
+    expect(missing.status).toBe(422);
+    expect(missing.body.error.code).toBe('JUSTIFICATION_REQUIRED');
+
+    const released = await asCompanyA(
+      request(app)
+        .post(`/v1/decisions/${L(101)}/release`)
+        .send({ justification: 'Checado com o comprador' }),
+    );
+    expect(released.status).toBe(200);
+    expect(released.body).toMatchObject({
+      status: 'RELEASED',
+      justification: 'Checado com o comprador',
+      changed: true,
+    });
+
+    const audit = await asCompanyA(request(app).get(`/v1/decisions/${L(101)}/audit`));
+    expect(audit.body.events[1]).toMatchObject({
+      action: 'RELEASE',
+      reason: 'Checado com o comprador',
+      previousStatus: 'HELD',
+      newStatus: 'RELEASED',
+    });
+  });
+
   it('segura e desfaz decisão via HTTP preservando histórico', async () => {
     const system = createTestSystem(baseSeed());
     const app = buildApp(system);

@@ -36,7 +36,7 @@ export const justificationRequiredError = (linhaDigitavel: string): DecisionErro
   new DecisionError(
     'JUSTIFICATION_REQUIRED',
     422,
-    'Justificativa em texto é obrigatória para liberar boleto em Confirmar antes ou Não pagar',
+    'Justificativa em texto é obrigatória para liberar boleto em Confirmar antes, Não pagar ou boleto segurado',
     { linhaDigitavel },
   );
 
