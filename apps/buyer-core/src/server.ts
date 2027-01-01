@@ -1,7 +1,6 @@
-import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
-import { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
 import { HmacMandateSigner } from './adapters/crypto/hmac-mandate-signer';
 import { DynamoAuditRepository } from './adapters/dynamodb/audit-repository';
+import { createDynamoDocumentClient } from './adapters/dynamodb/document-client';
 import type { DocumentClientLike } from './adapters/dynamodb/keys';
 import { DynamoLedgerRepository } from './adapters/dynamodb/ledger-repository';
 import { DynamoMandateRepository } from './adapters/dynamodb/mandate-repository';
@@ -21,9 +20,7 @@ const defaults = {
 
 let core: BuyerCore;
 if (config.storage === 'dynamodb') {
-  const documentClient = DynamoDBDocumentClient.from(
-    new DynamoDBClient({ region: config.awsRegion }),
-  );
+  const documentClient = createDynamoDocumentClient(config.awsRegion);
   const client = documentClient as unknown as DocumentClientLike;
   core = createBuyerCore({
     mandateRepository: new DynamoMandateRepository(client, config.dynamoTableName),
