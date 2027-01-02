@@ -1,0 +1,299 @@
+.fraco {
+  color: var(--tinta-3);
+}
+
+.medio {
+  color: var(--tinta-2);
+}
+
+.cresce {
+  flex: 1;
+  min-width: 0;
+}
+
+.cresce b,
+.dado b,
+.valorDireita b,
+.progressoTopo b {
+  font-weight: 600;
+}
+
+.cresce b,
+.cresce > span {
+  display: block;
+}
+
+.progresso {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--linha-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.progressoTopo {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.trilho {
+  height: 8px;
+  border-radius: 4px;
+  background: #e6e6e6;
+  overflow: hidden;
+}
+
+.trilho div {
+  height: 8px;
+  background: var(--tinta);
+  transition: width 0.4s;
+}
+
+.verificando {
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.verificando + .verificando,
+.verificando + .fila {
+  border-top: 1px solid #f0f0f0;
+}
+
+.valorMedio {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.fila {
+  padding: 10px 20px;
+  color: var(--tinta-3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.abas {
+  border-bottom: 1px solid #d9d9d9;
+  display: flex;
+  gap: 24px;
+}
+
+.aba {
+  min-height: 44px;
+  margin-bottom: -1px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--tinta-3);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.aba[aria-pressed='true'] {
+  border-color: var(--tinta);
+  color: var(--tinta);
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.problema {
+  width: 100%;
+  padding: 11px 20px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+  background: var(--superficie);
+  text-align: left;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.problema:hover {
+  border-color: var(--tinta);
+}
+
+.quem {
+  flex: 1 1 230px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.textos {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.resultado {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tom);
+}
+
+.nome {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.dado {
+  flex: 0 0 104px;
+}
+
+.dado > span {
+  display: block;
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+
+.verEDecidir {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--raio);
+  background: var(--tinta);
+  color: var(--superficie);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+}
+
+.certos {
+  padding: 16px 20px;
+}
+
+.certosTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.certosTopo .quem {
+  flex-basis: 300px;
+}
+
+.escolha {
+  margin-top: 14px;
+  border-top: 1px solid var(--linha-suave);
+}
+
+.opcao {
+  min-height: 50px;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.opcao label {
+  flex: 1 1 220px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.opcao input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--tinta);
+}
+
+.vence {
+  flex: 0 0 170px;
+  font-size: 14px;
+  color: var(--tinta-3);
+  white-space: nowrap;
+}
+
+.valorDireita {
+  flex: 0 0 104px;
+  text-align: right;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.seta {
+  color: var(--tinta-3);
+}
+
+.dica {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+
+.vazio {
+  font-size: 16px;
+  color: var(--tinta-3);
+}
+
+.decidido {
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 20px;
+  border: 0;
+  background: none;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.decidido + .decidido {
+  border-top: 1px solid var(--linha-suave);
+}
+
+.decidido:hover {
+  background: #f7f7f7;
+}
+
+.detalhe {
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+
+.erp {
+  flex: 0 0 200px;
+  color: var(--tom);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@container pagina (max-width: 700px) {
+  .verEDecidir {
+    display: none;
+  }
+
+  .decidido {
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+
+  .decidido .cresce {
+    flex-basis: calc(100% - 200px);
+  }
+
+  .erp {
+    order: 1;
+    flex-basis: 100%;
+    padding-left: 46px;
+    font-size: 14px;
+    gap: 6px;
+  }
+}
