@@ -3,7 +3,7 @@
 A base do Confere na AWS (`us-east-1`), escrita em CDK com TypeScript.
 
 > **Situação em 30/12/2026:** pronta e testada em uma AWS simulada. **Ainda não foi publicada na AWS real.**
-> As APIs respondem só `/health`. As outras rotas existem, mas devolvem `501` até o código do Buyer e do Seller entrar.
+> A API do Buyer já usa o Buyer Core; a Lambda do Seller publica `/health` e as duas rotas de descoberta, e devolve `501` nas demais rotas até o código do Seller entrar.
 
 - [Como é](#como-é)
 - [Entra agora](#entra-agora) · [Entra depois](#entra-depois) · [A decidir](#a-decidir)
@@ -76,6 +76,8 @@ Vêm dos grupos do Cognito, na informação `cognito:groups` do token de acesso:
 - [x] Segredo que assina os mandatos, sorteado pela AWS
 - [x] Lugar para a chave da carteira. Está vazio, e nenhuma Lambda pode ler
 - [x] Endereço do site, ainda sem os arquivos
+- [x] Código do Buyer na Lambda, lendo o segredo pelo ARN no Secrets Manager
+- [x] Empresa e perfil lidos dos grupos do token Cognito, recusando quem não tem exatamente uma empresa
 - [x] Testes das regras de segurança
 
 ## Entra depois
@@ -83,8 +85,6 @@ Vêm dos grupos do Cognito, na informação `cognito:groups` do token de acesso:
 | O quê | Depende de |
 |---|---|
 | Primeiro deploy e usuários da demo | Nada |
-| Código do Buyer no lugar da Lambda provisória, lendo o segredo pelo endereço | PRs #36 a #39 |
-| Empresa lida do token, no lugar do cabeçalho `x-company-id`. **Sem isso, uma empresa consegue ver a outra** | PRs #36 a #39 |
 | Decisões e cache de dossiê gravados no DynamoDB, e análise ligada às decisões | PRs #38 e #39 |
 | Handler Lambda do Seller e descoberta com as ofertas configuradas | Esta implementação |
 | Lambda de pagamento, chamada só pelo Buyer e a única a ler a chave da carteira | Código do x402 |
@@ -104,8 +104,13 @@ Vêm dos grupos do Cognito, na informação `cognito:groups` do token de acesso:
 
 Precisa do Node 22.12 ou mais novo. Não precisa de conta AWS nem de Docker.
 
+O CDK empacota a Lambda do Buyer com o `esbuild` e as dependências de `apps/buyer-core`; por isso, instale as dependências dos dois projetos antes de gerar os templates ou publicar.
+
 ```bash
-cd infra
+# na raiz do repositório
+cd apps/buyer-core
+npm ci
+cd ../../infra
 npm ci
 npm run typecheck
 npm test          # regras de segurança e permissões
@@ -120,7 +125,7 @@ As duas stacks foram publicadas no [Floci](https://github.com/floci-io/floci) 2.
 |---|---|
 | Convite, senha provisória e troca de senha | Recusa de auto-cadastro: a configuração chegou certa, mas o simulador não a aplica |
 | Grupo da empresa no token de acesso | Proteção contra apagar as tabelas, pelo mesmo motivo |
-| `401` sem token nas 15 rotas protegidas e com token falso | Lambdas rodando: ficaram desligadas. O código provisório tem teste próprio |
+| `401` sem token nas 15 rotas protegidas e com token falso | Lambdas rodando: ficaram desligadas. O código do Buyer tem teste próprio; o do Seller ainda é provisório |
 | Token válido aceito. Para isso, o emissor foi trocado pelo do simulador | Emissor real do Cognito e envio de e-mails |
 | CORS só para os sites permitidos | Amplify: o simulador não tem |
 | Gravação nas tabelas sem duplicar | Permissões da conta |
@@ -165,6 +170,7 @@ npx cdk bootstrap
 O ativo é o contrato USDC da Base Sepolia usado pelo cliente do projeto: `0x036CbD53842c5426634e7929541eC2318f3dCF7e`. USDC tem 6 casas decimais; para uma demo, use `360` (0,00036 USDC) na consulta básica e `14030` (0,01403 USDC) no dossiê completo. O manifesto também informa os preços de referência em reais (`precoReferenciaCentavos`): `36` centavos e `1403` centavos, respectivamente. Os valores de pagamento são simbólicos de testnet.
 
 ```bash
+npm ci --prefix ../apps/buyer-core
 npm ci && npm test
 npx cdk diff ConfereSeller
 SELLER_PAY_TO="COLE_AQUI_O_ENDERECO_PUBLICO_SELLER"
@@ -216,7 +222,7 @@ aws cognito-idp sign-up --client-id <CognitoClientId> --username teste@example.c
 ## Cuidados
 
 - **Nunca** coloque no Git a chave da carteira, senhas, `saidas.json` ou o número da conta. O repositório é público.
-- **As rotas `/v1/ledger/authorize`, `reserve`, `settle` e `release` não são publicadas**, de propósito. Elas mexem no controle de gastos, e só o pagamento deve usá-las, por dentro da AWS.
+- **As rotas `/v1/ledger/authorize`, `reserve`, `settle` e `release` não são publicadas**, de propósito. Elas mexem no controle de gastos, e só o pagamento deve usá-las, por dentro da AWS. A Lambda pública também recusa qualquer `/v1/ledger/*` que não seja `GET /v1/ledger/reservations`.
 - **Um pedido dura no máximo 30 segundos.** O pagamento precisa gravar o estado antes de esperar a rede, para poder ser recuperado.
 - **Limite de 20 pedidos por segundo** em cada API, com picos de 40.
 - **Custo parado:** perto de US$ 0,80 por mês, pelos dois segredos. O resto é cobrado pelo uso.
