@@ -4,7 +4,7 @@ Frente 3: carteiras de teste e, nas próximas issues, pagamento x402 e recupera�
 
 ## Carteiras (issue 5)
 
-É preciso estar autenticado na conta AWS da equipe, com permissão para `secretsmanager:CreateSecret` e `secretsmanager:DescribeSecret`.
+Nos testes, cada pessoa usa a própria conta AWS e cria as próprias carteiras. É preciso estar autenticado nela (`aws login`), com permissão para `secretsmanager:CreateSecret` e `secretsmanager:DescribeSecret`.
 
 ```
 npm install
@@ -29,3 +29,18 @@ As consultas à rede têm limite de 10 s por tentativa e até 2 novas tentativas
 ## Preços anunciados pelo Seller
 
 Cada oferta do manifesto inclui `precoReferenciaCentavos`, usado pelo Buyer para descontar o valor de referência em reais do teto da compra. Os valores são `36` para `consulta-basica` e `1403` para `dossie-completo`. O `payment.amount` é independente e representa unidades atômicas de USDC; para a demo, use `360` e `14030`, respectivamente. Na resposta `402`, `accepts[]` continua sendo a fonte autoritativa dos termos de pagamento.
+
+## Compra (issue 17)
+
+| Arquivo | O que faz |
+| --- | --- |
+| `src/ofertas.ts` | Consulta os vendedores do cadastro e escolhe a oferta mais barata do produto pedido que caiba no mandato |
+| `src/policy-guard.ts` | Compara a oferta e o `402` com o cadastro e reserva o valor no ledger. Só ele gera a ordem de pagamento |
+| `src/autorizacao.ts` | Assina a ordem (EIP-3009) e só devolve a assinatura depois de gravada |
+
+- O endereço do vendedor e a carteira que recebe mudam de conta para conta: entram pelo cadastro, nunca pelo código.
+- Para cada produto, o cadastro traz `offerId`, `caminho`, a faixa de preço em reais (`precoCentavos`) e o máximo em USDC (`maximoUsdcAtomico`). O que ficar fora é bloqueado, tanto na escolha quanto antes de assinar. Se o vendedor mudar o preço, atualize o cadastro.
+- Limites fixos: 1 USDC de teste por pagamento e autorização válida por até 10 minutos.
+- A oferta precisa trazer `precoReferenciaCentavos`, porque o mandato limita em reais. Sem esse campo, ela é descartada.
+
+Ainda faltam: enviar o pagamento, guardar o `txHash` e gravar as autorizações no DynamoDB (hoje só há a versão em memória, para testes).
