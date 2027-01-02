@@ -65,7 +65,7 @@ As autorizações ficam na tabela do Buyer (`src/repositorio-dynamo.ts`), com `p
 
 - `basic` compra a consulta básica e `full`, o dossiê completo, com o mandato ativo da empresa.
 - A chave da compra sai do CNPJ e do produto. Analisar de novo continua a compra que já começou, mesmo em outro processo.
-- Um relatório com menos de 30 dias é reaproveitado, com custo zero. Uma compra que venceu sem cobrança dá lugar a outra.
+- Um relatório com menos de 30 dias é reaproveitado, com custo zero. O dossiê completo também serve para quem pede a consulta básica, e vale no lugar dela. Uma compra que venceu sem cobrança dá lugar a outra.
 - A triagem só recebe `null` quando não há relatório, mesmo que o pagamento já tenha saído. O motivo vai para `registrar`, por exemplo `pago_sem_relatorio` ou `sem_mandato`.
 
 ## Contrato com o seller (proposta)

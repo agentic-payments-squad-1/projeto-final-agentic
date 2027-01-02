@@ -157,14 +157,37 @@ export const criarVerificacaoPaga = ({
       return null;
     };
 
+    const taskId = `verificacao-${cnpj}`;
+    /** O relatório já pago, se ainda vale. O custo é zero: já apareceu na análise que pagou. */
+    const reaproveitar = (registro: AutorizacaoAssinada): ResultadoDaTriagem | null => {
+      const idade = agora().getTime() - Date.parse(registro.assinadaEm);
+      return registro.estado === 'COMPLETED' &&
+        registro.relatorio &&
+        idade < VALIDADE_DO_RELATORIO_MS
+        ? paraTriagem(registro, registro.relatorio, 0)
+        : null;
+    };
+    /** Para a triagem, o dossiê completo também atende a quem pede a consulta básica. */
+    const reaproveitarCompleto = async (): Promise<ResultadoDaTriagem | null> => {
+      if (produto === PRODUTOS.full) return null;
+      for (let numero = 1; ; numero += 1) {
+        const registro = await repositorio.buscar(taskId, `${PRODUTOS.full}-${numero}`);
+        if (!registro) return null;
+        const resultado = reaproveitar(registro);
+        if (resultado) return resultado;
+      }
+    };
+
     // Cada número é uma compra. Passa para o próximo só se a anterior venceu sem cobrança ou se o
     // relatório dela já está velho.
-    const taskId = `verificacao-${cnpj}`;
     for (let numero = 1; ; numero += 1) {
       const chave = { taskId, toolUseId: `${produto}-${numero}` };
       const anterior = await repositorio.buscar(chave.taskId, chave.toolUseId);
 
       if (!anterior) {
+        const completo = await reaproveitarCompleto();
+        if (completo) return completo;
+
         const mandatos = await mandateService.list(ctx);
         const mandato = mandatos.find((item) => item.status === 'ACTIVE');
         if (!mandato) {
@@ -197,10 +220,10 @@ export const criarVerificacaoPaga = ({
 
       if (anterior.estado === 'BLOCKED') continue;
       if (anterior.estado === 'COMPLETED' && anterior.relatorio) {
-        const idade = agora().getTime() - Date.parse(anterior.assinadaEm);
-        if (idade >= VALIDADE_DO_RELATORIO_MS) continue;
-        // O custo já apareceu na análise que pagou.
-        return paraTriagem(anterior, anterior.relatorio, 0);
+        const resultado = reaproveitar(anterior);
+        if (!resultado) continue;
+        // O completo vale mais: pode ter achado um risco que a básica não viu.
+        return (await reaproveitarCompleto()) ?? resultado;
       }
 
       // Recuperar não depende do mandato: o dinheiro pode já ter saído.

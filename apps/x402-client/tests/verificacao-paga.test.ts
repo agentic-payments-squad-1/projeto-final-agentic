@@ -119,6 +119,42 @@ describe('verificação paga para a triagem', () => {
     expect(m.usados.size).toBe(2);
   });
 
+  it('o dossiê completo recente também serve para a consulta básica, com custo zero', async () => {
+    const m = await montar();
+    const completo = await m.verify(m.pedido);
+    const basica = { ...m.pedido, queryType: 'basic' } as const;
+    expect(await m.verify(basica)).toEqual({ ...completo, costCentavos: 0 });
+    expect(m.usados.size).toBe(1);
+    expect(m.ledgerService.reserve).toHaveBeenCalledOnce();
+
+    expect((await m.verify({ ...basica, tenantId: 'empresa-b' }))?.costCentavos).toBe(36);
+    m.relogio.adiantarMs = VALIDADE_DO_RELATORIO_MS;
+    expect((await m.verify(basica))?.costCentavos).toBe(36);
+  });
+
+  it('a consulta básica não serve para o dossiê completo, que passa a valer no lugar dela', async () => {
+    const m = await montar();
+    const basica = { ...m.pedido, queryType: 'basic' } as const;
+    await m.verify(basica);
+    m.estado.substituir = (pago) =>
+      pago ? { status: 200, corpo: { cnpj: CNPJ, riskLevel: 'high' } } : undefined;
+    const completo = await m.verify(m.pedido);
+    expect(completo).toMatchObject({ dossier: { riskLevel: 'high' }, costCentavos: 1_403 });
+    expect(await m.verify(basica)).toEqual({ ...completo, costCentavos: 0 });
+  });
+
+  it('termina a consulta básica já começada antes de usar o dossiê completo', async () => {
+    const m = await montar();
+    const basica = { ...m.pedido, queryType: 'basic' } as const;
+    m.estado.falha = 'perder-resposta';
+    await m.verify(basica);
+    m.estado.falha = undefined;
+    await m.verify(m.pedido);
+    expect((await m.verify(basica))?.costCentavos).toBe(36);
+    expect([...m.reservas.values()]).toEqual(['SETTLED', 'SETTLED']);
+    expect(m.usados.size).toBe(2);
+  });
+
   it('análises ao mesmo tempo, em processos diferentes, pagam uma vez só', async () => {
     const m = await montar();
     await Promise.allSettled([1, 2, 3, 4, 5].map(() => m.verify(m.pedido)));
