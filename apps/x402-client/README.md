@@ -59,6 +59,15 @@ Cada oferta do manifesto inclui `precoReferenciaCentavos`, usado pelo Buyer para
 
 As autorizações ficam na tabela do Buyer (`src/repositorio-dynamo.ts`), com `pk` = `COMPANY#<empresa>` e `sk` = `PAYMENT#<taskId>#<toolUseId>`. Quem grava precisa só de `dynamodb:GetItem` e `dynamodb:PutItem`. A versão em memória é para testes.
 
+## Ligação com a triagem
+
+`criarVerificacaoPaga` (`src/verificacao-paga.ts`) devolve o `PaidVerificationPort` que a triagem do Buyer Core espera. Basta passar em `createApp({ buyerCore, paidVerification })`, com o mesmo `buyerCore` nos dois.
+
+- `basic` compra a consulta básica e `full`, o dossiê completo, com o mandato ativo da empresa.
+- A chave da compra sai do CNPJ e do produto. Analisar de novo continua a compra que já começou, mesmo em outro processo.
+- Um relatório com menos de 30 dias é reaproveitado, com custo zero. O dossiê completo também serve para quem pede a consulta básica, e vale no lugar dela. Uma compra que venceu sem cobrança dá lugar a outra.
+- A triagem só recebe `null` quando não há relatório, mesmo que o pagamento já tenha saído. O motivo vai para `registrar`, por exemplo `pago_sem_relatorio` ou `sem_mandato`.
+
 ## Contrato com o seller (proposta)
 
 `src/compra.ts` faz a compra inteira e `src/cliente-seller.ts` conversa com o seller pelo [x402 v2](https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/http.md). **Falta o seller implementar esta parte:**
@@ -77,4 +86,4 @@ As autorizações ficam na tabela do Buyer (`src/repositorio-dynamo.ts`), com `p
 
 Para validar e liquidar, o seller pode usar o facilitador `https://x402.org/facilitator`, que atende a Base Sepolia e paga o gás.
 
-Se o serviço cair entre reservar o valor e gravar a autorização, `comprar` devolve `em_andamento`. Nada foi pago, mas a reserva fica presa no ledger. Uma nova tentativa precisa de outro `toolUseId`.
+Se o serviço cair entre reservar o valor e gravar a autorização, `comprar` devolve `em_andamento`. Nada foi pago, mas a reserva fica presa no ledger. Pela triagem, novas análises desse CNPJ e produto também param aí, até alguém liberar a reserva no ledger.
