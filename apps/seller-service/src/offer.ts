@@ -60,29 +60,50 @@ export const findOfferById = (offerId: string, config?: SellerConfig): Offer | u
 export interface PaymentChallenge {
   x402Version: 2;
   error: 'PAYMENT_REQUIRED';
+  resource: {
+    url: string;
+  };
   accepts: Array<{
     scheme: string;
     network: string;
     asset: string;
     payTo: string;
     amount: string;
+    maxTimeoutSeconds: number;
+    extra: {
+      name: 'USDC';
+      version: '2';
+      assetTransferMethod: 'eip3009';
+      paymentFlow: 'authorization';
+    };
   }>;
   expiresAt: string;
 }
 
+export const PAYMENT_CHALLENGE_VALIDITY_SECONDS = 300;
+
 export const buildPaymentChallenge = (
   offer: Offer,
   now: Date = new Date(),
-  validityMs = 15 * 60 * 1000,
+  resourceUrl = offer.path,
+  validitySeconds = PAYMENT_CHALLENGE_VALIDITY_SECONDS,
 ): PaymentChallenge => ({
   x402Version: 2,
   error: 'PAYMENT_REQUIRED',
+  resource: { url: resourceUrl },
   accepts: [{
     scheme: offer.payment.scheme,
     network: offer.payment.network,
     asset: offer.payment.asset,
     payTo: offer.payment.payTo,
     amount: offer.payment.amount,
+    maxTimeoutSeconds: validitySeconds,
+    extra: {
+      name: 'USDC',
+      version: '2',
+      assetTransferMethod: 'eip3009',
+      paymentFlow: 'authorization',
+    },
   }],
-  expiresAt: new Date(now.getTime() + validityMs).toISOString(),
+  expiresAt: new Date(now.getTime() + validitySeconds * 1000).toISOString(),
 });

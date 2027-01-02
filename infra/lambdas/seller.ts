@@ -2,14 +2,17 @@ interface Pedido {
   rawPath: string;
   body?: string | null;
   isBase64Encoded?: boolean;
+  headers?: Record<string, string>;
   requestContext?: {
     http?: {
       method?: string;
     };
+    domainName?: string;
   };
 }
 
 interface ConfiguracaoSeller {
+  network: string;
   payTo: string;
   asset: string;
   basicAmount: string;
@@ -18,6 +21,7 @@ interface ConfiguracaoSeller {
 
 const configuracao = (): ConfiguracaoSeller => {
   const config = {
+    network: process.env.SELLER_NETWORK ?? 'eip155:84532',
     payTo: process.env.SELLER_PAY_TO ?? '',
     asset: process.env.SELLER_ASSET ?? '',
     basicAmount: process.env.SELLER_BASIC_AMOUNT ?? '',
@@ -49,16 +53,20 @@ const configuracao = (): ConfiguracaoSeller => {
   return config;
 };
 
-const resposta = (statusCode: number, body: unknown) => ({
+const resposta = (
+  statusCode: number,
+  body: unknown,
+  headers: Record<string, string> = {},
+) => ({
   statusCode,
-  headers: { 'content-type': 'application/json' },
+  headers: { 'content-type': 'application/json', ...headers },
   body: JSON.stringify(body),
 });
 
 const manifesto = (config: ConfiguracaoSeller) => ({
   x402Version: 2,
   name: 'Confere Seller',
-  network: 'eip155:84532',
+  network: config.network,
   payTo: config.payTo,
   services: [
     {
@@ -71,7 +79,7 @@ const manifesto = (config: ConfiguracaoSeller) => ({
       conditions: ['Retorna a idade da empresa e a situação cadastral do CNPJ.'],
       payment: {
         scheme: 'exact',
-        network: 'eip155:84532',
+        network: config.network,
         asset: config.asset,
         payTo: config.payTo,
         amount: config.basicAmount,
@@ -102,12 +110,20 @@ const manifesto = (config: ConfiguracaoSeller) => ({
 interface DesafioPagamento {
   x402Version: 2;
   error: 'PAYMENT_REQUIRED';
+  resource: { url: string };
   accepts: Array<{
     scheme: 'exact';
-    network: 'eip155:84532';
+    network: string;
     asset: string;
     payTo: string;
     amount: string;
+    maxTimeoutSeconds: number;
+    extra: {
+      name: 'USDC';
+      version: '2';
+      assetTransferMethod: 'eip3009';
+      paymentFlow: 'authorization';
+    };
   }>;
   expiresAt: string;
 }
@@ -115,20 +131,30 @@ interface DesafioPagamento {
 const desafioPagamento = (
   config: ConfiguracaoSeller,
   ofertaId: 'consulta-basica' | 'dossie-completo',
+  resourceUrl: string,
   now = new Date(),
 ): DesafioPagamento => {
   const amount = ofertaId === 'consulta-basica' ? config.basicAmount : config.fullAmount;
+  const maxTimeoutSeconds = 300;
   return {
     x402Version: 2,
     error: 'PAYMENT_REQUIRED',
+    resource: { url: resourceUrl },
     accepts: [{
       scheme: 'exact',
-      network: 'eip155:84532',
+      network: config.network,
       asset: config.asset,
       payTo: config.payTo,
       amount,
+      maxTimeoutSeconds,
+      extra: {
+        name: 'USDC',
+        version: '2',
+        assetTransferMethod: 'eip3009',
+        paymentFlow: 'authorization',
+      },
     }],
-    expiresAt: new Date(now.getTime() + 15 * 60 * 1000).toISOString(),
+    expiresAt: new Date(now.getTime() + maxTimeoutSeconds * 1000).toISOString(),
   };
 };
 
@@ -167,7 +193,25 @@ const receberRiskDossier = (pedido: Pedido, config: ConfiguracaoSeller) => {
     return resposta(400, { error: 'INVALID_REQUEST', message: 'idempotencyKey deve ser um UUID válido' });
   }
 
-  return resposta(402, desafioPagamento(config, campos.ofertaId));
+  const dominio = pedido.requestContext?.domainName;
+  const protocolo = pedido.headers?.['x-forwarded-proto'] || 'https';
+  const resourceUrl = dominio
+    ? `${protocolo}://${dominio}${pedido.rawPath}`
+    : pedido.rawPath;
+  const desafio = desafioPagamento(config, campos.ofertaId, resourceUrl);
+  const paymentRequired = {
+    x402Version: desafio.x402Version,
+    resource: desafio.resource,
+    accepts: desafio.accepts,
+  };
+  return resposta(
+    402,
+    desafio,
+    {
+      'cache-control': 'no-store',
+      'PAYMENT-REQUIRED': Buffer.from(JSON.stringify(paymentRequired), 'utf8').toString('base64'),
+    },
+  );
 };
 
 export const handler = async (pedido: Pedido) => {
@@ -183,7 +227,7 @@ export const handler = async (pedido: Pedido) => {
   if (rawPath === '/v1/risk-dossier') {
     const method = pedido.requestContext?.http?.method ?? 'POST';
     if (method !== 'POST') {
-      return resposta(405, { error: 'METHOD_NOT_ALLOWED' });
+      return resposta(405, { error: 'METHOD_NOT_ALLOWED' }, { Allow: 'POST' });
     }
     return receberRiskDossier(pedido, configuracao());
   }

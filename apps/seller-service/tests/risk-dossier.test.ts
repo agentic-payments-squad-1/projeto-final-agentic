@@ -55,9 +55,15 @@ describe('POST /v1/risk-dossier', () => {
 
     expect(response.status).toBe(402);
     expect(response.headers.get('cache-control')).toBe('no-store');
+    const header = response.headers.get('PAYMENT-REQUIRED');
+    expect(header).toBeTruthy();
+    const headerChallenge = JSON.parse(Buffer.from(header ?? '', 'base64').toString('utf8'));
+    expect(headerChallenge.x402Version).toBe(2);
+    expect(headerChallenge.resource.url).toContain('/v1/risk-dossier');
     const challenge = await response.json();
     expect(challenge.x402Version).toBe(2);
     expect(challenge.error).toBe('PAYMENT_REQUIRED');
+    expect(challenge.resource.url).toContain('/v1/risk-dossier');
     expect(challenge.accepts).toHaveLength(1);
     expect(challenge.accepts[0]).toEqual({
       scheme: 'exact',
@@ -65,10 +71,18 @@ describe('POST /v1/risk-dossier', () => {
       asset: config.asset,
       payTo: config.payTo,
       amount,
+      maxTimeoutSeconds: 300,
+      extra: {
+        name: 'USDC',
+        version: '2',
+        assetTransferMethod: 'eip3009',
+        paymentFlow: 'authorization',
+      },
     });
+    expect(headerChallenge.accepts).toEqual(challenge.accepts);
     expect(Date.parse(challenge.expiresAt)).toBeGreaterThan(before);
-    expect(Date.parse(challenge.expiresAt) - before).toBeGreaterThanOrEqual(14 * 60 * 1000);
-    expect(Date.parse(challenge.expiresAt) - before).toBeLessThanOrEqual(16 * 60 * 1000);
+    expect(Date.parse(challenge.expiresAt) - before).toBeGreaterThanOrEqual(299 * 1000);
+    expect(Date.parse(challenge.expiresAt) - before).toBeLessThanOrEqual(301 * 1000);
   });
 
   it.each([

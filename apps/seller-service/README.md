@@ -41,6 +41,8 @@ Os valores de pagamento são unidades do token na testnet, não os preços de re
 
 `ofertaId` aceita `consulta-basica` ou `dossie-completo`. `cnpj` deve conter 14 dígitos após remover caracteres não numéricos e `idempotencyKey` deve ser um UUID. Campos extras e campos que tentam fornecer preço, moeda, rede ou carteira são rejeitados com `400`.
 
-Uma requisição válida sem pagamento retorna `402` com `accepts[]` autoritativo e `expiresAt` válido por 15 minutos. O `accepts[]` contém o `scheme`, a rede, o contrato do ativo, a carteira `payTo` e o valor da oferta selecionada. Nesta etapa o endpoint não verifica pagamentos nem entrega o dossiê.
+Uma requisição válida sem pagamento retorna `402` com `PAYMENT-REQUIRED` em base64 no formato x402 v2. O cabeçalho contém `resource` e `accepts[]` autoritativos; o corpo JSON mantém o mesmo conteúdo de diagnóstico, além de `error` e `expiresAt`. A validade é de 300 segundos, dentro do limite de 600 segundos adotado pelo Buyer.
+
+Cada item de `accepts[]` contém `scheme`, rede, contrato do ativo, carteira `payTo`, valor da oferta selecionada, `maxTimeoutSeconds` e `extra` para USDC/EIP-3009 (`name: "USDC"`, `version: "2"`, `assetTransferMethod: "eip3009"` e `paymentFlow: "authorization"`). Nesta etapa o endpoint não verifica pagamentos nem entrega o dossiê.
 
 Execute os testes e o build TypeScript com `npm test --prefix apps/seller-service` e `npm run build --prefix apps/seller-service`.

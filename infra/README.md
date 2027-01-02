@@ -186,7 +186,7 @@ curl <EnderecoDaApi do Seller>/.well-known/x402
 curl <EnderecoDaApi do Seller>/.well-known/x402.json
 ```
 
-As duas rotas de descoberta devem retornar o mesmo JSON, com as ofertas `consulta-basica` e `dossie-completo`, rede `eip155:84532`, `payTo`, contrato do ativo e valores configurados. `POST /v1/risk-dossier` com payload válido retorna `402` com `accepts[]` e expiração de 15 minutos; a verificação do pagamento e a entrega do dossiê pertencem às issues #12/#17.
+As duas rotas de descoberta devem retornar o mesmo JSON, com as ofertas `consulta-basica` e `dossie-completo`, rede `eip155:84532`, `payTo`, contrato do ativo e valores configurados. `POST /v1/risk-dossier` com payload válido retorna `402` com o cabeçalho `PAYMENT-REQUIRED` codificado em base64 no formato x402 v2, incluindo `resource`, `accepts[]`, `maxTimeoutSeconds: 300` e `extra` EIP-3009; o corpo mantém `expiresAt` coerente por 300 segundos. A verificação do pagamento e a entrega do dossiê pertencem às issues #12/#17.
 
 **6. Criar uma pessoa.** Ela recebe a senha provisória por e-mail, válida por 3 dias.
 

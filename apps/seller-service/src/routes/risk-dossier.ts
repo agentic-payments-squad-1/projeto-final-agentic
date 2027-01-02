@@ -38,6 +38,21 @@ export const createRiskDossierHandler = (config: SellerConfig): RequestHandler =
       return;
     }
 
+    const forwardedProtocol = req.get('x-forwarded-proto')?.split(',')[0]?.trim();
+    const protocol = forwardedProtocol || req.protocol;
+    const host = req.get('host') || 'localhost';
+    const resourceUrl = `${protocol}://${host}${req.originalUrl}`;
+    const challenge = buildPaymentChallenge(offer, new Date(), resourceUrl);
+    const paymentRequired = {
+      x402Version: challenge.x402Version,
+      resource: challenge.resource,
+      accepts: challenge.accepts,
+    };
+
     res.setHeader('cache-control', 'no-store');
-    res.status(402).json(buildPaymentChallenge(offer));
+    res.setHeader(
+      'PAYMENT-REQUIRED',
+      Buffer.from(JSON.stringify(paymentRequired), 'utf8').toString('base64'),
+    );
+    res.status(402).json(challenge);
   };

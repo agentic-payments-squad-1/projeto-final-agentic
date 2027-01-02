@@ -257,16 +257,33 @@ describe('descoberta do Seller', () => {
     });
 
     expect(resposta.statusCode).toBe(402);
+    const headers = resposta.headers as Record<string, string>;
+    expect(headers['cache-control']).toBe('no-store');
+    expect(headers['PAYMENT-REQUIRED']).toBeTruthy();
+    const headerChallenge = JSON.parse(
+      Buffer.from(headers['PAYMENT-REQUIRED'] ?? '', 'base64').toString('utf8'),
+    );
+    expect(headerChallenge.x402Version).toBe(2);
+    expect(headerChallenge.resource.url).toBe('/v1/risk-dossier');
     const challenge = JSON.parse(resposta.body);
     expect(challenge.x402Version).toBe(2);
     expect(challenge.error).toBe('PAYMENT_REQUIRED');
+    expect(challenge.resource.url).toBe('/v1/risk-dossier');
     expect(challenge.accepts[0]).toEqual({
       scheme: 'exact',
       network: 'eip155:84532',
       asset: '0x036CbD53842c5426634e7929541eC2318f3dCF7e',
       payTo: '0x1111111111111111111111111111111111111111',
       amount,
+      maxTimeoutSeconds: 300,
+      extra: {
+        name: 'USDC',
+        version: '2',
+        assetTransferMethod: 'eip3009',
+        paymentFlow: 'authorization',
+      },
     });
+    expect(headerChallenge.accepts).toEqual(challenge.accepts);
     expect(Date.parse(challenge.expiresAt)).toBeGreaterThan(Date.now());
   });
 
