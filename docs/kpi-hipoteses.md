@@ -35,4 +35,4 @@ Com 220 horas por mês, cada conferência manual custa cerca de R$ 7,21.
 
 - Não encontramos estatística de quantos boletos recebidos por empresas são golpe. Por isso, o cálculo testa uma faixa e deve indicar em qual taxa o ganho acaba.
 - A conferência grátis já identifica o beneficiário trocado. O ganho da consulta paga depende principalmente da parcela de empresas laranja.
-- Custos de AWS, modelo de linguagem e taxas ainda não entraram.
+- Custos de AWS, modelo de linguagem, taxas e implantação estão em [kpi-resultado.md](kpi-resultado.md).
