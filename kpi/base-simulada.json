@@ -1,0 +1,5411 @@
+{
+  "suppliers": [
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Papelaria Hipotex Ltda",
+      "cnpj": "04345583000144",
+      "bancoCodigo": "104"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Gráfica Simulix Ltda",
+      "cnpj": "04795484000164",
+      "bancoCodigo": "237"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Papelaria Rascunhe Ltda",
+      "cnpj": "09513958000151",
+      "bancoCodigo": "341"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Informática Hipotex Ltda",
+      "cnpj": "10498237000107",
+      "bancoCodigo": "341"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Papelaria Modelar Ltda",
+      "cnpj": "11030640000161",
+      "bancoCodigo": "104"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Gráfica Amostral Ltda",
+      "cnpj": "15214151000111",
+      "bancoCodigo": "341"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Embalagens Rascunhe Ltda",
+      "cnpj": "20191891000119",
+      "bancoCodigo": "001"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Alimentos Fictalia Ltda",
+      "cnpj": "21692554000178",
+      "bancoCodigo": "001"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Transportes Hipotex Ltda",
+      "cnpj": "23613648000130",
+      "bancoCodigo": "033"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Gráfica Ensaiar Ltda",
+      "cnpj": "28987123000188",
+      "bancoCodigo": "341"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Manutenção Amostral Ltda",
+      "cnpj": "29595310000189",
+      "bancoCodigo": "104"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Transportes Amostral Ltda",
+      "cnpj": "29670661000107",
+      "bancoCodigo": "001"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Alimentos Ensaiar Ltda",
+      "cnpj": "30339867000138",
+      "bancoCodigo": "033"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Consultoria Testalux Ltda",
+      "cnpj": "30441226000190",
+      "bancoCodigo": "237"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Embalagens Provanza Ltda",
+      "cnpj": "31040728000171",
+      "bancoCodigo": "341"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Papelaria Fictalia Ltda",
+      "cnpj": "33416300000106",
+      "bancoCodigo": "104"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Gráfica Fictalia Ltda",
+      "cnpj": "33757399000100",
+      "bancoCodigo": "033"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Papelaria Exemplar Ltda",
+      "cnpj": "34122708000138",
+      "bancoCodigo": "341"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Limpeza Ensaiar Ltda",
+      "cnpj": "36043028000154",
+      "bancoCodigo": "104"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Embalagens Exemplar Ltda",
+      "cnpj": "36101910000109",
+      "bancoCodigo": "237"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Transportes Modelar Ltda",
+      "cnpj": "36696565000101",
+      "bancoCodigo": "033"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Gráfica Provanza Ltda",
+      "cnpj": "41811874000107",
+      "bancoCodigo": "104"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Gráfica Exemplar Ltda",
+      "cnpj": "41983640000147",
+      "bancoCodigo": "104"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Segurança Rascunhe Ltda",
+      "cnpj": "43442854000131",
+      "bancoCodigo": "033"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Gráfica Modelar Ltda",
+      "cnpj": "44325461000101",
+      "bancoCodigo": "104"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Informática Modelar Ltda",
+      "cnpj": "47489636000103",
+      "bancoCodigo": "033"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Informática Provanza Ltda",
+      "cnpj": "47746564000132",
+      "bancoCodigo": "237"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Informática Amostral Ltda",
+      "cnpj": "51155883000141",
+      "bancoCodigo": "104"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Segurança Exemplar Ltda",
+      "cnpj": "53068358000113",
+      "bancoCodigo": "033"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Segurança Amostral Ltda",
+      "cnpj": "57226097000173",
+      "bancoCodigo": "033"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Gráfica Testalux Ltda",
+      "cnpj": "59546901000127",
+      "bancoCodigo": "104"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Manutenção Rascunhe Ltda",
+      "cnpj": "68897194000104",
+      "bancoCodigo": "341"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Limpeza Fictalia Ltda",
+      "cnpj": "73044357000146",
+      "bancoCodigo": "001"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Embalagens Testalux Ltda",
+      "cnpj": "73933315000166",
+      "bancoCodigo": "104"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Consultoria Ensaiar Ltda",
+      "cnpj": "74077878000162",
+      "bancoCodigo": "237"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Papelaria Simulix Ltda",
+      "cnpj": "75985152000191",
+      "bancoCodigo": "001"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Embalagens Ensaiar Ltda",
+      "cnpj": "77912961000106",
+      "bancoCodigo": "033"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Embalagens Hipotex Ltda",
+      "cnpj": "78637717000137",
+      "bancoCodigo": "237"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Segurança Simulix Ltda",
+      "cnpj": "82300207000147",
+      "bancoCodigo": "341"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Limpeza Exemplar Ltda",
+      "cnpj": "85467134000171",
+      "bancoCodigo": "104"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Limpeza Provanza Ltda",
+      "cnpj": "87250518000162",
+      "bancoCodigo": "104"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Alimentos Provanza Ltda",
+      "cnpj": "89235974000169",
+      "bancoCodigo": "001"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Transportes Ensaiar Ltda",
+      "cnpj": "90205593000116",
+      "bancoCodigo": "104"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Limpeza Rascunhe Ltda",
+      "cnpj": "90301777000180",
+      "bancoCodigo": "001"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Manutenção Fictalia Ltda",
+      "cnpj": "90516622000161",
+      "bancoCodigo": "033"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Alimentos Testalux Ltda",
+      "cnpj": "91963179000139",
+      "bancoCodigo": "033"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Segurança Testalux Ltda",
+      "cnpj": "93499858000124",
+      "bancoCodigo": "341"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Limpeza Amostral Ltda",
+      "cnpj": "94457719000109",
+      "bancoCodigo": "001"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Manutenção Ensaiar Ltda",
+      "cnpj": "95555793000112",
+      "bancoCodigo": "033"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Alimentos Rascunhe Ltda",
+      "cnpj": "97477605000101",
+      "bancoCodigo": "033"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "nome": "Alimentos Exemplar Ltda",
+      "cnpj": "99330982000148",
+      "bancoCodigo": "033"
+    }
+  ],
+  "paymentHistory": [
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-10498237000107-1",
+      "supplierCnpj": "10498237000107",
+      "linhaDigitavel": "34197542907777182411507598127582316460000085492",
+      "valorCentavos": 85492,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-10498237000107-2",
+      "supplierCnpj": "10498237000107",
+      "linhaDigitavel": "34192784805385012633498109614895416160000088136",
+      "valorCentavos": 88136,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-10498237000107-3",
+      "supplierCnpj": "10498237000107",
+      "linhaDigitavel": "34192484915253221875828922500179215860000090780",
+      "valorCentavos": 90780,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-90516622000161-1",
+      "supplierCnpj": "90516622000161",
+      "linhaDigitavel": "03396039049358644252289184340688916460000173473",
+      "valorCentavos": 173473,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-90516622000161-2",
+      "supplierCnpj": "90516622000161",
+      "linhaDigitavel": "03393063185188086003980342172501116160000178838",
+      "valorCentavos": 178838,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-90516622000161-3",
+      "supplierCnpj": "90516622000161",
+      "linhaDigitavel": "03391194976427304656133538150260715860000184203",
+      "valorCentavos": 184203,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-30339867000138-1",
+      "supplierCnpj": "30339867000138",
+      "linhaDigitavel": "03391038716530727779162324356583916460000073225",
+      "valorCentavos": 73225,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-30339867000138-2",
+      "supplierCnpj": "30339867000138",
+      "linhaDigitavel": "03399016211793192159127742235875816160000075490",
+      "valorCentavos": 75490,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-30339867000138-3",
+      "supplierCnpj": "30339867000138",
+      "linhaDigitavel": "03391279042206183766659709358135215860000077754",
+      "valorCentavos": 77754,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-20191891000119-1",
+      "supplierCnpj": "20191891000119",
+      "linhaDigitavel": "00191658281235395398223295817201116460000103607",
+      "valorCentavos": 103607,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-20191891000119-2",
+      "supplierCnpj": "20191891000119",
+      "linhaDigitavel": "00190311603154522515880650958152716160000106811",
+      "valorCentavos": 106811,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-20191891000119-3",
+      "supplierCnpj": "20191891000119",
+      "linhaDigitavel": "00195068079086289127312148915387615860000110015",
+      "valorCentavos": 110015,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-90205593000116-1",
+      "supplierCnpj": "90205593000116",
+      "linhaDigitavel": "10497326371909275165052322764532116460000078522",
+      "valorCentavos": 78522,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-90205593000116-2",
+      "supplierCnpj": "90205593000116",
+      "linhaDigitavel": "10499921320826313251905410989650416160000080950",
+      "valorCentavos": 80950,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-90205593000116-3",
+      "supplierCnpj": "90205593000116",
+      "linhaDigitavel": "10490083010347002686914040085525915860000083379",
+      "valorCentavos": 83379,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-85467134000171-1",
+      "supplierCnpj": "85467134000171",
+      "linhaDigitavel": "10499644951333503001414902547695516460000147384",
+      "valorCentavos": 147384,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-85467134000171-2",
+      "supplierCnpj": "85467134000171",
+      "linhaDigitavel": "10490068420656467171448805673984116160000151942",
+      "valorCentavos": 151942,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-85467134000171-3",
+      "supplierCnpj": "85467134000171",
+      "linhaDigitavel": "10493984885111353107644556959748615860000156501",
+      "valorCentavos": 156501,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-30441226000190-1",
+      "supplierCnpj": "30441226000190",
+      "linhaDigitavel": "23794932205376497854907192296361316460000198556",
+      "valorCentavos": 198556,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-30441226000190-2",
+      "supplierCnpj": "30441226000190",
+      "linhaDigitavel": "23799012302617844898699863300788316160000204697",
+      "valorCentavos": 204697,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-30441226000190-3",
+      "supplierCnpj": "30441226000190",
+      "linhaDigitavel": "23798329229836203242126559170084315860000210838",
+      "valorCentavos": 210838,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-28987123000188-1",
+      "supplierCnpj": "28987123000188",
+      "linhaDigitavel": "34197855428778616763290734338214816460000088986",
+      "valorCentavos": 88986,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-28987123000188-2",
+      "supplierCnpj": "28987123000188",
+      "linhaDigitavel": "34196211683420096654688241897219116160000091738",
+      "valorCentavos": 91738,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-28987123000188-3",
+      "supplierCnpj": "28987123000188",
+      "linhaDigitavel": "34193464697644011584897819053253415860000094490",
+      "valorCentavos": 94490,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-94457719000109-1",
+      "supplierCnpj": "94457719000109",
+      "linhaDigitavel": "00194186492783982868173634226267916460000103778",
+      "valorCentavos": 103778,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-94457719000109-2",
+      "supplierCnpj": "94457719000109",
+      "linhaDigitavel": "00192054006264430023866151331395116160000106988",
+      "valorCentavos": 106988,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-94457719000109-3",
+      "supplierCnpj": "94457719000109",
+      "linhaDigitavel": "00197544073317304497674895567597715860000110198",
+      "valorCentavos": 110198,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-11030640000161-1",
+      "supplierCnpj": "11030640000161",
+      "linhaDigitavel": "10498843391516966282002636427003316460000103291",
+      "valorCentavos": 103291,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-11030640000161-2",
+      "supplierCnpj": "11030640000161",
+      "linhaDigitavel": "10494862423158329793780898587144116160000106485",
+      "valorCentavos": 106485,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-11030640000161-3",
+      "supplierCnpj": "11030640000161",
+      "linhaDigitavel": "10497527345689697917815443036718415860000109680",
+      "valorCentavos": 109680,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-04345583000144-1",
+      "supplierCnpj": "04345583000144",
+      "linhaDigitavel": "10497492437750055247463391611264116460000122756",
+      "valorCentavos": 122756,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-04345583000144-2",
+      "supplierCnpj": "04345583000144",
+      "linhaDigitavel": "10497793805783138974759017801636816160000126552",
+      "valorCentavos": 126552,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-04345583000144-3",
+      "supplierCnpj": "04345583000144",
+      "linhaDigitavel": "10497760893789978525918444777991115860000130349",
+      "valorCentavos": 130349,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-78637717000137-1",
+      "supplierCnpj": "78637717000137",
+      "linhaDigitavel": "23793114227178720548449301785934116460000222217",
+      "valorCentavos": 222217,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-78637717000137-2",
+      "supplierCnpj": "78637717000137",
+      "linhaDigitavel": "23790305763612187620996119376703516160000229090",
+      "valorCentavos": 229090,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-78637717000137-3",
+      "supplierCnpj": "78637717000137",
+      "linhaDigitavel": "23793640415898218094343415648518715860000235963",
+      "valorCentavos": 235963,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-95555793000112-1",
+      "supplierCnpj": "95555793000112",
+      "linhaDigitavel": "03398823755315058536139941744490116460000291320",
+      "valorCentavos": 291320,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-95555793000112-2",
+      "supplierCnpj": "95555793000112",
+      "linhaDigitavel": "03395436390045659418379071814150516160000300330",
+      "valorCentavos": 300330,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-95555793000112-3",
+      "supplierCnpj": "95555793000112",
+      "linhaDigitavel": "03391023459167563944694614875204515860000309340",
+      "valorCentavos": 309340,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-09513958000151-1",
+      "supplierCnpj": "09513958000151",
+      "linhaDigitavel": "34192944531413738519229138451132116460000435695",
+      "valorCentavos": 435695,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-09513958000151-2",
+      "supplierCnpj": "09513958000151",
+      "linhaDigitavel": "34199459891595510226227240494164416160000449170",
+      "valorCentavos": 449170,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-09513958000151-3",
+      "supplierCnpj": "09513958000151",
+      "linhaDigitavel": "34199500961396023957534231435719715860000462645",
+      "valorCentavos": 462645,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-23613648000130-1",
+      "supplierCnpj": "23613648000130",
+      "linhaDigitavel": "03397924756523973092568350456668616460000102612",
+      "valorCentavos": 102612,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-23613648000130-2",
+      "supplierCnpj": "23613648000130",
+      "linhaDigitavel": "03395082777177386619049446220466116160000105785",
+      "valorCentavos": 105785,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-23613648000130-3",
+      "supplierCnpj": "23613648000130",
+      "linhaDigitavel": "03392522645000235481499369068384415860000108959",
+      "valorCentavos": 108959,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-87250518000162-1",
+      "supplierCnpj": "87250518000162",
+      "linhaDigitavel": "10497150959196709297358514433786616460000046015",
+      "valorCentavos": 46015,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-87250518000162-2",
+      "supplierCnpj": "87250518000162",
+      "linhaDigitavel": "10491828336907281485350337883545516160000047439",
+      "valorCentavos": 47439,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-87250518000162-3",
+      "supplierCnpj": "87250518000162",
+      "linhaDigitavel": "10494999145606879148452643420483115860000048862",
+      "valorCentavos": 48862,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-93499858000124-1",
+      "supplierCnpj": "93499858000124",
+      "linhaDigitavel": "34194488104045833937760343781815116460000435695",
+      "valorCentavos": 435695,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-93499858000124-2",
+      "supplierCnpj": "93499858000124",
+      "linhaDigitavel": "34194300322830731989898291648214916160000449170",
+      "valorCentavos": 449170,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-93499858000124-3",
+      "supplierCnpj": "93499858000124",
+      "linhaDigitavel": "34193039659599026540764704076872115860000462645",
+      "valorCentavos": 462645,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-15214151000111-1",
+      "supplierCnpj": "15214151000111",
+      "linhaDigitavel": "34190646666466844321781640557906816460000062874",
+      "valorCentavos": 62874,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-15214151000111-2",
+      "supplierCnpj": "15214151000111",
+      "linhaDigitavel": "34193218355458631402091611570820116160000064818",
+      "valorCentavos": 64818,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-15214151000111-3",
+      "supplierCnpj": "15214151000111",
+      "linhaDigitavel": "34199716968893011253213787012577215860000066763",
+      "valorCentavos": 66763,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-51155883000141-1",
+      "supplierCnpj": "51155883000141",
+      "linhaDigitavel": "10494942793070526855262521868257516460000091381",
+      "valorCentavos": 91381,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-51155883000141-2",
+      "supplierCnpj": "51155883000141",
+      "linhaDigitavel": "10491707880935606348802417410681716160000094207",
+      "valorCentavos": 94207,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-51155883000141-3",
+      "supplierCnpj": "51155883000141",
+      "linhaDigitavel": "10498272052499024165501431828993615860000097033",
+      "valorCentavos": 97033,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-33416300000106-1",
+      "supplierCnpj": "33416300000106",
+      "linhaDigitavel": "10492121681913635370329479455817716460000104014",
+      "valorCentavos": 104014,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-33416300000106-2",
+      "supplierCnpj": "33416300000106",
+      "linhaDigitavel": "10498721774121923405509850577611116160000107231",
+      "valorCentavos": 107231,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-33416300000106-3",
+      "supplierCnpj": "33416300000106",
+      "linhaDigitavel": "10496630557688162801047622453307615860000110447",
+      "valorCentavos": 110447,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-29670661000107-1",
+      "supplierCnpj": "29670661000107",
+      "linhaDigitavel": "00192796293057243561577294299274516460000226018",
+      "valorCentavos": 226018,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-29670661000107-2",
+      "supplierCnpj": "29670661000107",
+      "linhaDigitavel": "00193380373501075463461635129028116160000233009",
+      "valorCentavos": 233009,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-29670661000107-3",
+      "supplierCnpj": "29670661000107",
+      "linhaDigitavel": "00191679645970794399527126925547315860000239999",
+      "valorCentavos": 239999,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-74077878000162-1",
+      "supplierCnpj": "74077878000162",
+      "linhaDigitavel": "23797546398867327741994394410107116460000138934",
+      "valorCentavos": 138934,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-74077878000162-2",
+      "supplierCnpj": "74077878000162",
+      "linhaDigitavel": "23798898645321525550570011556407616160000143231",
+      "valorCentavos": 143231,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-74077878000162-3",
+      "supplierCnpj": "74077878000162",
+      "linhaDigitavel": "23795276543644098638292067201605115860000147528",
+      "valorCentavos": 147528,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-21692554000178-1",
+      "supplierCnpj": "21692554000178",
+      "linhaDigitavel": "00193311984244203035191412573650116460000041072",
+      "valorCentavos": 41072,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-21692554000178-2",
+      "supplierCnpj": "21692554000178",
+      "linhaDigitavel": "00194323929730555348552507247923116160000042342",
+      "valorCentavos": 42342,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-21692554000178-3",
+      "supplierCnpj": "21692554000178",
+      "linhaDigitavel": "00190424722248598976220285361745615860000043613",
+      "valorCentavos": 43613,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-44325461000101-1",
+      "supplierCnpj": "44325461000101",
+      "linhaDigitavel": "10491729660704126777911391922306516460000435695",
+      "valorCentavos": 435695,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-44325461000101-2",
+      "supplierCnpj": "44325461000101",
+      "linhaDigitavel": "10497023170980852452507397214904116160000449170",
+      "valorCentavos": 449170,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-44325461000101-3",
+      "supplierCnpj": "44325461000101",
+      "linhaDigitavel": "10492343862385936240458366011045915860000462645",
+      "valorCentavos": 462645,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-41983640000147-1",
+      "supplierCnpj": "41983640000147",
+      "linhaDigitavel": "10492509609765808010236285718171716460000128260",
+      "valorCentavos": 128260,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-41983640000147-2",
+      "supplierCnpj": "41983640000147",
+      "linhaDigitavel": "10496376462307817929075147026464816160000132226",
+      "valorCentavos": 132226,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-41983640000147-3",
+      "supplierCnpj": "41983640000147",
+      "linhaDigitavel": "10496589722466621991010942019125115860000136193",
+      "valorCentavos": 136193,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-73933315000166-1",
+      "supplierCnpj": "73933315000166",
+      "linhaDigitavel": "10498117464117987952711057219161916460000125548",
+      "valorCentavos": 125548,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-73933315000166-2",
+      "supplierCnpj": "73933315000166",
+      "linhaDigitavel": "10490100188278146750919595701699816160000129431",
+      "valorCentavos": 129431,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-73933315000166-3",
+      "supplierCnpj": "73933315000166",
+      "linhaDigitavel": "10498583661271857234584842575692515860000133314",
+      "valorCentavos": 133314,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-73044357000146-1",
+      "supplierCnpj": "73044357000146",
+      "linhaDigitavel": "00192859316360207812151589028763116460000121376",
+      "valorCentavos": 121376,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-73044357000146-2",
+      "supplierCnpj": "73044357000146",
+      "linhaDigitavel": "00199766957867342053125992608486616160000125130",
+      "valorCentavos": 125130,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-73044357000146-3",
+      "supplierCnpj": "73044357000146",
+      "linhaDigitavel": "00192119372558649032562265544080415860000128884",
+      "valorCentavos": 128884,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-82300207000147-1",
+      "supplierCnpj": "82300207000147",
+      "linhaDigitavel": "34192412808527483088559964998435816460000170895",
+      "valorCentavos": 170895,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-82300207000147-2",
+      "supplierCnpj": "82300207000147",
+      "linhaDigitavel": "34199377705974641630070237202240716160000176180",
+      "valorCentavos": 176180,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-82300207000147-3",
+      "supplierCnpj": "82300207000147",
+      "linhaDigitavel": "34196718252160877202281766546626815860000181466",
+      "valorCentavos": 181466,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-90301777000180-1",
+      "supplierCnpj": "90301777000180",
+      "linhaDigitavel": "00195566467765790885980096225638416460000063919",
+      "valorCentavos": 63919,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-90301777000180-2",
+      "supplierCnpj": "90301777000180",
+      "linhaDigitavel": "00198702609100492758772702525949416160000065896",
+      "valorCentavos": 65896,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-90301777000180-3",
+      "supplierCnpj": "90301777000180",
+      "linhaDigitavel": "00190021958335837831913774642998115860000067873",
+      "valorCentavos": 67873,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-04795484000164-1",
+      "supplierCnpj": "04795484000164",
+      "linhaDigitavel": "23792667581360794936283563050042916460000218867",
+      "valorCentavos": 218867,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-04795484000164-2",
+      "supplierCnpj": "04795484000164",
+      "linhaDigitavel": "23793870007784379934508171074191816160000225636",
+      "valorCentavos": 225636,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-04795484000164-3",
+      "supplierCnpj": "04795484000164",
+      "linhaDigitavel": "23795639233809019730245922898759615860000232405",
+      "valorCentavos": 232405,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-53068358000113-1",
+      "supplierCnpj": "53068358000113",
+      "linhaDigitavel": "03394140965833852109780751914989316460000143619",
+      "valorCentavos": 143619,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-53068358000113-2",
+      "supplierCnpj": "53068358000113",
+      "linhaDigitavel": "03392472800052115741227010673088116160000148061",
+      "valorCentavos": 148061,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-53068358000113-3",
+      "supplierCnpj": "53068358000113",
+      "linhaDigitavel": "03394277836870076557830758285503115860000152502",
+      "valorCentavos": 152502,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-31040728000171-1",
+      "supplierCnpj": "31040728000171",
+      "linhaDigitavel": "34199119243659915450125263307024516460000103693",
+      "valorCentavos": 103693,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-31040728000171-2",
+      "supplierCnpj": "31040728000171",
+      "linhaDigitavel": "34196310767070127475853423942712216160000106900",
+      "valorCentavos": 106900,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-31040728000171-3",
+      "supplierCnpj": "31040728000171",
+      "linhaDigitavel": "34194891528846663722516299717781615860000110107",
+      "valorCentavos": 110107,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-33757399000100-1",
+      "supplierCnpj": "33757399000100",
+      "linhaDigitavel": "03392790856882547186276032698664116460000097292",
+      "valorCentavos": 97292,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-33757399000100-2",
+      "supplierCnpj": "33757399000100",
+      "linhaDigitavel": "03398481941188552804942994931816916160000100301",
+      "valorCentavos": 100301,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-33757399000100-3",
+      "supplierCnpj": "33757399000100",
+      "linhaDigitavel": "03398447487823876148651304678090515860000103310",
+      "valorCentavos": 103310,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-99330982000148-1",
+      "supplierCnpj": "99330982000148",
+      "linhaDigitavel": "03399445973480752256990582187333516460000078791",
+      "valorCentavos": 78791,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-99330982000148-2",
+      "supplierCnpj": "99330982000148",
+      "linhaDigitavel": "03392101891138775925844045537527916160000081228",
+      "valorCentavos": 81228,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-99330982000148-3",
+      "supplierCnpj": "99330982000148",
+      "linhaDigitavel": "03394232047010198832051483589316115860000083665",
+      "valorCentavos": 83665,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-43442854000131-1",
+      "supplierCnpj": "43442854000131",
+      "linhaDigitavel": "03394054175508032600606027419198116460000090172",
+      "valorCentavos": 90172,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-43442854000131-2",
+      "supplierCnpj": "43442854000131",
+      "linhaDigitavel": "03390258761025694698843181157967116160000092961",
+      "valorCentavos": 92961,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-43442854000131-3",
+      "supplierCnpj": "43442854000131",
+      "linhaDigitavel": "03393876808094797289108016888367115860000095750",
+      "valorCentavos": 95750,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-75985152000191-1",
+      "supplierCnpj": "75985152000191",
+      "linhaDigitavel": "00196270669770092738345289388030716460000435695",
+      "valorCentavos": 435695,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-75985152000191-2",
+      "supplierCnpj": "75985152000191",
+      "linhaDigitavel": "00196485263948623605044336953383516160000449170",
+      "valorCentavos": 449170,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-75985152000191-3",
+      "supplierCnpj": "75985152000191",
+      "linhaDigitavel": "00192988509183780777494234500117815860000462645",
+      "valorCentavos": 462645,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-41811874000107-1",
+      "supplierCnpj": "41811874000107",
+      "linhaDigitavel": "10497095859008510316706839852586116460000057477",
+      "valorCentavos": 57477,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-41811874000107-2",
+      "supplierCnpj": "41811874000107",
+      "linhaDigitavel": "10493031248026041176621995257983816160000059255",
+      "valorCentavos": 59255,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-41811874000107-3",
+      "supplierCnpj": "41811874000107",
+      "linhaDigitavel": "10499833394158070745713232275092215860000061033",
+      "valorCentavos": 61033,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-47746564000132-1",
+      "supplierCnpj": "47746564000132",
+      "linhaDigitavel": "23799047621854212916041062267145116460000121138",
+      "valorCentavos": 121138,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-47746564000132-2",
+      "supplierCnpj": "47746564000132",
+      "linhaDigitavel": "23793951028167173332760319486688716160000124885",
+      "valorCentavos": 124885,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-47746564000132-3",
+      "supplierCnpj": "47746564000132",
+      "linhaDigitavel": "23794101417009082581485942491094515860000128631",
+      "valorCentavos": 128631,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-97477605000101-1",
+      "supplierCnpj": "97477605000101",
+      "linhaDigitavel": "03392888882812671064008361985388716460000289663",
+      "valorCentavos": 289663,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-97477605000101-2",
+      "supplierCnpj": "97477605000101",
+      "linhaDigitavel": "03390101187277853757073357941175516160000298622",
+      "valorCentavos": 298622,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-97477605000101-3",
+      "supplierCnpj": "97477605000101",
+      "linhaDigitavel": "03395297459174719417274981114627115860000307580",
+      "valorCentavos": 307580,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-36043028000154-1",
+      "supplierCnpj": "36043028000154",
+      "linhaDigitavel": "10499547106328266575976753407857316460000048502",
+      "valorCentavos": 48502,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-36043028000154-2",
+      "supplierCnpj": "36043028000154",
+      "linhaDigitavel": "10497285027023229105762683463517516160000050002",
+      "valorCentavos": 50002,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-36043028000154-3",
+      "supplierCnpj": "36043028000154",
+      "linhaDigitavel": "10497064823796492050099820881201715860000051502",
+      "valorCentavos": 51502,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-89235974000169-1",
+      "supplierCnpj": "89235974000169",
+      "linhaDigitavel": "00191110121960697936736971319433316460000069889",
+      "valorCentavos": 69889,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-89235974000169-2",
+      "supplierCnpj": "89235974000169",
+      "linhaDigitavel": "00193468577736802199260231899786516160000072051",
+      "valorCentavos": 72051,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-89235974000169-3",
+      "supplierCnpj": "89235974000169",
+      "linhaDigitavel": "00197312645639018733627486175774615860000074212",
+      "valorCentavos": 74212,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-68897194000104-1",
+      "supplierCnpj": "68897194000104",
+      "linhaDigitavel": "34196771528082297888031842742830116460000101502",
+      "valorCentavos": 101502,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-68897194000104-2",
+      "supplierCnpj": "68897194000104",
+      "linhaDigitavel": "34193390503794956241901001171121116160000104641",
+      "valorCentavos": 104641,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-68897194000104-3",
+      "supplierCnpj": "68897194000104",
+      "linhaDigitavel": "34195427297241510654024900436080715860000107780",
+      "valorCentavos": 107780,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-29595310000189-1",
+      "supplierCnpj": "29595310000189",
+      "linhaDigitavel": "10498044282058134267034427721575116460000219042",
+      "valorCentavos": 219042,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-29595310000189-2",
+      "supplierCnpj": "29595310000189",
+      "linhaDigitavel": "10491263193698586147950077688765216160000225816",
+      "valorCentavos": 225816,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-29595310000189-3",
+      "supplierCnpj": "29595310000189",
+      "linhaDigitavel": "10499591239711037320212830412255915860000232591",
+      "valorCentavos": 232591,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-91963179000139-1",
+      "supplierCnpj": "91963179000139",
+      "linhaDigitavel": "03399908895138847942309774180922216460000103334",
+      "valorCentavos": 103334,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-91963179000139-2",
+      "supplierCnpj": "91963179000139",
+      "linhaDigitavel": "03392927080340758374330940028639516160000106530",
+      "valorCentavos": 106530,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-91963179000139-3",
+      "supplierCnpj": "91963179000139",
+      "linhaDigitavel": "03396653589314579877814101417641715860000109726",
+      "valorCentavos": 109726,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-34122708000138-1",
+      "supplierCnpj": "34122708000138",
+      "linhaDigitavel": "34195776349408669495078676365261116460000055914",
+      "valorCentavos": 55914,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-34122708000138-2",
+      "supplierCnpj": "34122708000138",
+      "linhaDigitavel": "34194698085627334030915846427571716160000057643",
+      "valorCentavos": 57643,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-34122708000138-3",
+      "supplierCnpj": "34122708000138",
+      "linhaDigitavel": "34192267372019312747715895412797515860000059372",
+      "valorCentavos": 59372,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-77912961000106-1",
+      "supplierCnpj": "77912961000106",
+      "linhaDigitavel": "03397930779443492617970780342138216460000128633",
+      "valorCentavos": 128633,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-77912961000106-2",
+      "supplierCnpj": "77912961000106",
+      "linhaDigitavel": "03397253766860558830728874261879516160000132611",
+      "valorCentavos": 132611,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-77912961000106-3",
+      "supplierCnpj": "77912961000106",
+      "linhaDigitavel": "03393110949135329923292068241980615860000136589",
+      "valorCentavos": 136589,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-57226097000173-1",
+      "supplierCnpj": "57226097000173",
+      "linhaDigitavel": "03395175919273397397556487502017116460000135873",
+      "valorCentavos": 135873,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-57226097000173-2",
+      "supplierCnpj": "57226097000173",
+      "linhaDigitavel": "03392181258464186624316582876856716160000140075",
+      "valorCentavos": 140075,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-57226097000173-3",
+      "supplierCnpj": "57226097000173",
+      "linhaDigitavel": "03399616903780516916847242793629115860000144277",
+      "valorCentavos": 144277,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-36101910000109-1",
+      "supplierCnpj": "36101910000109",
+      "linhaDigitavel": "23793988907796931735145083175286116460000160922",
+      "valorCentavos": 160922,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-36101910000109-2",
+      "supplierCnpj": "36101910000109",
+      "linhaDigitavel": "23796974997849699639450515249154816160000165899",
+      "valorCentavos": 165899,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-36101910000109-3",
+      "supplierCnpj": "36101910000109",
+      "linhaDigitavel": "23799449171926374251265122032199515860000170876",
+      "valorCentavos": 170876,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-47489636000103-1",
+      "supplierCnpj": "47489636000103",
+      "linhaDigitavel": "03395794764587592451129094932307716460001104622",
+      "valorCentavos": 1104622,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-47489636000103-2",
+      "supplierCnpj": "47489636000103",
+      "linhaDigitavel": "03392660413709646417984592956977116160001138785",
+      "valorCentavos": 1138785,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-47489636000103-3",
+      "supplierCnpj": "47489636000103",
+      "linhaDigitavel": "03390492722167042318187875571801215860001172949",
+      "valorCentavos": 1172949,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-36696565000101-1",
+      "supplierCnpj": "36696565000101",
+      "linhaDigitavel": "03395415186398719414702185710726916460001312318",
+      "valorCentavos": 1312318,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-36696565000101-2",
+      "supplierCnpj": "36696565000101",
+      "linhaDigitavel": "03391823547338766949969556274160616160001352905",
+      "valorCentavos": 1352905,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-36696565000101-3",
+      "supplierCnpj": "36696565000101",
+      "linhaDigitavel": "03398051450009857878413730643791215860001393492",
+      "valorCentavos": 1393492,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-59546901000127-1",
+      "supplierCnpj": "59546901000127",
+      "linhaDigitavel": "10496315085202822946746508144139116460001325392",
+      "valorCentavos": 1325392,
+      "paidAt": "2026-11-30T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-59546901000127-2",
+      "supplierCnpj": "59546901000127",
+      "linhaDigitavel": "10492231737963424770820556389326116160001366384",
+      "valorCentavos": 1366384,
+      "paidAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "paymentId": "pag-59546901000127-3",
+      "supplierCnpj": "59546901000127",
+      "linhaDigitavel": "10498013825953101411283346994482515860001407375",
+      "valorCentavos": 1407375,
+      "paidAt": "2026-10-01T12:00:00.000Z"
+    }
+  ],
+  "payableBoletos": [
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00190154117932561298897771186521917030000222612",
+      "supplierCnpj": "29670661000107",
+      "beneficiarioNome": "Transportes Amostral Ltda",
+      "valorCentavos": 222612,
+      "vencimento": "2027-01-26",
+      "categoriaServico": "frete"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00190782781753172966775600766622116790000068903",
+      "supplierCnpj": "89235974000169",
+      "beneficiarioNome": "Alimentos Provanza Ltda",
+      "valorCentavos": 68903,
+      "vencimento": "2027-01-02",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00190797971277997583356022874798816880000098671",
+      "supplierCnpj": "94457719000109",
+      "beneficiarioNome": "Limpeza Amostral Ltda",
+      "valorCentavos": 98671,
+      "vencimento": "2027-01-11",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00190962709275732428748502345290716910000110896",
+      "supplierCnpj": "20191891000119",
+      "beneficiarioNome": "Embalagens Rascunhe Ltda",
+      "valorCentavos": 110896,
+      "vencimento": "2027-01-14",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00191153281439404625547775632129516940000111709",
+      "supplierCnpj": "94457719000109",
+      "beneficiarioNome": "Limpeza Amostral Ltda",
+      "valorCentavos": 111709,
+      "vencimento": "2027-01-17",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00191181659848145292234351953228617200000173725",
+      "supplierCnpj": "20191891000119",
+      "beneficiarioNome": "Embalagens Rascunhe Ltda",
+      "valorCentavos": 173725,
+      "vencimento": "2027-02-12",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00191327294551382640979626775955717160000114534",
+      "supplierCnpj": "20191891000119",
+      "beneficiarioNome": "Embalagens Rascunhe Ltda",
+      "valorCentavos": 114534,
+      "vencimento": "2027-02-08",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00191546811547161773638859070773116970000110195",
+      "supplierCnpj": "20191891000119",
+      "beneficiarioNome": "Embalagens Rascunhe Ltda",
+      "valorCentavos": 110195,
+      "vencimento": "2027-01-20",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00191626193029359196997047100959117200000129349",
+      "supplierCnpj": "73044357000146",
+      "beneficiarioNome": "Limpeza Fictalia Ltda",
+      "valorCentavos": 129349,
+      "vencimento": "2027-02-12",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00191742427089350143027894477218417110000180303",
+      "supplierCnpj": "73044357000146",
+      "beneficiarioNome": "Limpeza Fictalia Ltda",
+      "valorCentavos": 180303,
+      "vencimento": "2027-02-03",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00192323397944136087626060883860917200000216397",
+      "supplierCnpj": "29670661000107",
+      "beneficiarioNome": "Transportes Amostral Ltda",
+      "valorCentavos": 216397,
+      "vencimento": "2027-02-12",
+      "categoriaServico": "frete"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00192421302144034687811663735824917110000042520",
+      "supplierCnpj": "21692554000178",
+      "beneficiarioNome": "Alimentos Fictalia Ltda",
+      "valorCentavos": 42520,
+      "vencimento": "2027-02-03",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00192492758612992588837378645917417110000469398",
+      "supplierCnpj": "75985152000191",
+      "beneficiarioNome": "Papelaria Simulix Ltda",
+      "valorCentavos": 469398,
+      "vencimento": "2027-02-03",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00192633263174595769101733788242716820000423856",
+      "supplierCnpj": "75985152000191",
+      "beneficiarioNome": "Papelaria Simulix Ltda",
+      "valorCentavos": 423856,
+      "vencimento": "2027-01-05",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00192987773793539591576196399067217130000129093",
+      "supplierCnpj": "73044357000146",
+      "beneficiarioNome": "Limpeza Fictalia Ltda",
+      "valorCentavos": 129093,
+      "vencimento": "2027-02-05",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00193331114246348315838148873623117050000236405",
+      "supplierCnpj": "29670661000107",
+      "beneficiarioNome": "Transportes Amostral Ltda",
+      "valorCentavos": 236405,
+      "vencimento": "2027-01-28",
+      "categoriaServico": "frete"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00193526574307075753951376301548517120000120545",
+      "supplierCnpj": "73044357000146",
+      "beneficiarioNome": "Limpeza Fictalia Ltda",
+      "valorCentavos": 120545,
+      "vencimento": "2027-02-04",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00194318084570975614735052077027116980000110377",
+      "supplierCnpj": "94457719000109",
+      "beneficiarioNome": "Limpeza Amostral Ltda",
+      "valorCentavos": 110377,
+      "vencimento": "2027-01-21",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00194832057359438596298209150881916840000077611",
+      "supplierCnpj": "89235974000169",
+      "beneficiarioNome": "Alimentos Provanza Ltda",
+      "valorCentavos": 77611,
+      "vencimento": "2027-01-07",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00195047602497732809591571800555616930000070174",
+      "supplierCnpj": "90301777000180",
+      "beneficiarioNome": "Limpeza Rascunhe Ltda",
+      "valorCentavos": 70174,
+      "vencimento": "2027-01-16",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00195219135135846766337190830002117060000066286",
+      "supplierCnpj": "90301777000180",
+      "beneficiarioNome": "Limpeza Rascunhe Ltda",
+      "valorCentavos": 66286,
+      "vencimento": "2027-01-29",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00195574615854824960400754602746917140000463398",
+      "supplierCnpj": "75985152000191",
+      "beneficiarioNome": "Papelaria Simulix Ltda",
+      "valorCentavos": 463398,
+      "vencimento": "2027-02-06",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00195978148959764752123692983796716810000072854",
+      "supplierCnpj": "89235974000169",
+      "beneficiarioNome": "Alimentos Provanza Ltda",
+      "valorCentavos": 72854,
+      "vencimento": "2027-01-04",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00196659009180457923227213904256317060000065914",
+      "supplierCnpj": "90301777000180",
+      "beneficiarioNome": "Limpeza Rascunhe Ltda",
+      "valorCentavos": 65914,
+      "vencimento": "2027-01-29",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00197322628492869360924236604906817210000124592",
+      "supplierCnpj": "73044357000146",
+      "beneficiarioNome": "Limpeza Fictalia Ltda",
+      "valorCentavos": 124592,
+      "vencimento": "2027-02-13",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00198382590881399121666016829310516840000441258",
+      "supplierCnpj": "75985152000191",
+      "beneficiarioNome": "Papelaria Simulix Ltda",
+      "valorCentavos": 441258,
+      "vencimento": "2027-01-07",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00198430442427645409737028573568117100000045167",
+      "supplierCnpj": "21692554000178",
+      "beneficiarioNome": "Alimentos Fictalia Ltda",
+      "valorCentavos": 45167,
+      "vencimento": "2027-02-02",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00198904742492165613800896338688117090000240390",
+      "supplierCnpj": "29670661000107",
+      "beneficiarioNome": "Transportes Amostral Ltda",
+      "valorCentavos": 240390,
+      "vencimento": "2027-02-01",
+      "categoriaServico": "frete"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00198976106502457590773684994624516930000103090",
+      "supplierCnpj": "20191891000119",
+      "beneficiarioNome": "Embalagens Rascunhe Ltda",
+      "valorCentavos": 103090,
+      "vencimento": "2027-01-16",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00199278392341629854789565695304216960000044465",
+      "supplierCnpj": "21692554000178",
+      "beneficiarioNome": "Alimentos Fictalia Ltda",
+      "valorCentavos": 44465,
+      "vencimento": "2027-01-19",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "00199670667715407089837989374915216980000101773",
+      "supplierCnpj": "94457719000109",
+      "beneficiarioNome": "Limpeza Amostral Ltda",
+      "valorCentavos": 101773,
+      "vencimento": "2027-01-21",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03390059363495594615626585507010117190000101348",
+      "supplierCnpj": "33757399000100",
+      "beneficiarioNome": "Gráfica Fictalia Ltda",
+      "valorCentavos": 101348,
+      "vencimento": "2027-02-11",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03390581585713067932701591324734416920000135248",
+      "supplierCnpj": "77912961000106",
+      "beneficiarioNome": "Embalagens Ensaiar Ltda",
+      "valorCentavos": 135248,
+      "vencimento": "2027-01-15",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03390606830568177488098375699364117100000099884",
+      "supplierCnpj": "23613648000130",
+      "beneficiarioNome": "Transportes Hipotex Ltda",
+      "valorCentavos": 99884,
+      "vencimento": "2027-02-02",
+      "categoriaServico": "frete"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03390626894902262755533177570463817210000109136",
+      "supplierCnpj": "23613648000130",
+      "beneficiarioNome": "Transportes Hipotex Ltda",
+      "valorCentavos": 109136,
+      "vencimento": "2027-02-13",
+      "categoriaServico": "frete"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03390930312949205742626336597419316990000113597",
+      "supplierCnpj": "91963179000139",
+      "beneficiarioNome": "Alimentos Testalux Ltda",
+      "valorCentavos": 113597,
+      "vencimento": "2027-01-22",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03391741792057222543934955910988917210000095905",
+      "supplierCnpj": "43442854000131",
+      "beneficiarioNome": "Segurança Rascunhe Ltda",
+      "valorCentavos": 95905,
+      "vencimento": "2027-02-13",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03392324986101458100595117509380716930000097438",
+      "supplierCnpj": "23613648000130",
+      "beneficiarioNome": "Transportes Hipotex Ltda",
+      "valorCentavos": 97438,
+      "vencimento": "2027-01-16",
+      "categoriaServico": "frete"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03392347917174258229070148367512316820000137633",
+      "supplierCnpj": "53068358000113",
+      "beneficiarioNome": "Segurança Exemplar Ltda",
+      "valorCentavos": 137633,
+      "vencimento": "2027-01-05",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03392411687916000879755240452668617010000077533",
+      "supplierCnpj": "99330982000148",
+      "beneficiarioNome": "Alimentos Exemplar Ltda",
+      "valorCentavos": 77533,
+      "vencimento": "2027-01-24",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03392553257308076837455941159380216830000152751",
+      "supplierCnpj": "53068358000113",
+      "beneficiarioNome": "Segurança Exemplar Ltda",
+      "valorCentavos": 152751,
+      "vencimento": "2027-01-06",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03392570161601595516063973299603317030000081712",
+      "supplierCnpj": "99330982000148",
+      "beneficiarioNome": "Alimentos Exemplar Ltda",
+      "valorCentavos": 81712,
+      "vencimento": "2027-01-26",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03392602260020502892148878708733717070000139436",
+      "supplierCnpj": "53068358000113",
+      "beneficiarioNome": "Segurança Exemplar Ltda",
+      "valorCentavos": 139436,
+      "vencimento": "2027-01-30",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03392956022765248147748076716116816860000080600",
+      "supplierCnpj": "30339867000138",
+      "beneficiarioNome": "Alimentos Ensaiar Ltda",
+      "valorCentavos": 80600,
+      "vencimento": "2027-01-09",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03393042717462185983910119713427117110000098992",
+      "supplierCnpj": "33757399000100",
+      "beneficiarioNome": "Gráfica Fictalia Ltda",
+      "valorCentavos": 98992,
+      "vencimento": "2027-02-03",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03393420321235917039133053072824217100000109423",
+      "supplierCnpj": "23613648000130",
+      "beneficiarioNome": "Transportes Hipotex Ltda",
+      "valorCentavos": 109423,
+      "vencimento": "2027-02-02",
+      "categoriaServico": "frete"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03393504647274480927729083271683216890000142197",
+      "supplierCnpj": "77912961000106",
+      "beneficiarioNome": "Embalagens Ensaiar Ltda",
+      "valorCentavos": 142197,
+      "vencimento": "2027-01-12",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03393576348377091091398051611980516810000129181",
+      "supplierCnpj": "57226097000173",
+      "beneficiarioNome": "Segurança Amostral Ltda",
+      "valorCentavos": 129181,
+      "vencimento": "2027-01-04",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03393633275284095681821351321290816960000137667",
+      "supplierCnpj": "57226097000173",
+      "beneficiarioNome": "Segurança Amostral Ltda",
+      "valorCentavos": 137667,
+      "vencimento": "2027-01-19",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03394254076253118784782077191177916840000179193",
+      "supplierCnpj": "90516622000161",
+      "beneficiarioNome": "Manutenção Fictalia Ltda",
+      "valorCentavos": 179193,
+      "vencimento": "2027-01-07",
+      "categoriaServico": "manutencao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03394405701115233024492114418509316910000248398",
+      "supplierCnpj": "53068358000113",
+      "beneficiarioNome": "Segurança Exemplar Ltda",
+      "valorCentavos": 248398,
+      "vencimento": "2027-01-14",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03394901955921233804612443070854616900000082594",
+      "supplierCnpj": "99330982000148",
+      "beneficiarioNome": "Alimentos Exemplar Ltda",
+      "valorCentavos": 82594,
+      "vencimento": "2027-01-13",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03394934138592279524190530059667917210000310389",
+      "supplierCnpj": "97477605000101",
+      "beneficiarioNome": "Alimentos Rascunhe Ltda",
+      "valorCentavos": 310389,
+      "vencimento": "2027-02-13",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03395204058413033976924389246034116800000307685",
+      "supplierCnpj": "97477605000101",
+      "beneficiarioNome": "Alimentos Rascunhe Ltda",
+      "valorCentavos": 307685,
+      "vencimento": "2027-01-03",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03395276570646009117383911545495416820000073633",
+      "supplierCnpj": "30339867000138",
+      "beneficiarioNome": "Alimentos Ensaiar Ltda",
+      "valorCentavos": 73633,
+      "vencimento": "2027-01-05",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03395790968836937104797656087893616790000303672",
+      "supplierCnpj": "97477605000101",
+      "beneficiarioNome": "Alimentos Rascunhe Ltda",
+      "valorCentavos": 303672,
+      "vencimento": "2027-01-02",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03396088614119945799972089161607517070000130598",
+      "supplierCnpj": "77912961000106",
+      "beneficiarioNome": "Embalagens Ensaiar Ltda",
+      "valorCentavos": 130598,
+      "vencimento": "2027-01-30",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03396172193646076842166624914223416900000108236",
+      "supplierCnpj": "33757399000100",
+      "beneficiarioNome": "Gráfica Fictalia Ltda",
+      "valorCentavos": 108236,
+      "vencimento": "2027-01-13",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03396391486638452858542266026519816810000136812",
+      "supplierCnpj": "77912961000106",
+      "beneficiarioNome": "Embalagens Ensaiar Ltda",
+      "valorCentavos": 136812,
+      "vencimento": "2027-01-04",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03396455583640783555690720473652116940001364986",
+      "supplierCnpj": "36696565000101",
+      "beneficiarioNome": "Transportes Modelar Ltda",
+      "valorCentavos": 1364986,
+      "vencimento": "2027-01-17",
+      "categoriaServico": "frete"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03396553002201037004141043087620517030000099138",
+      "supplierCnpj": "43442854000131",
+      "beneficiarioNome": "Segurança Rascunhe Ltda",
+      "valorCentavos": 99138,
+      "vencimento": "2027-01-26",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03396697155358398086662175659382917060000140576",
+      "supplierCnpj": "53068358000113",
+      "beneficiarioNome": "Segurança Exemplar Ltda",
+      "valorCentavos": 140576,
+      "vencimento": "2027-01-29",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03396934181894668218644378851545117080000304504",
+      "supplierCnpj": "95555793000112",
+      "beneficiarioNome": "Manutenção Ensaiar Ltda",
+      "valorCentavos": 304504,
+      "vencimento": "2027-01-31",
+      "categoriaServico": "manutencao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03396979069075831038807288846244117110000295903",
+      "supplierCnpj": "95555793000112",
+      "beneficiarioNome": "Manutenção Ensaiar Ltda",
+      "valorCentavos": 295903,
+      "vencimento": "2027-02-03",
+      "categoriaServico": "manutencao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03397136536593246388109499072255916910000077881",
+      "supplierCnpj": "30339867000138",
+      "beneficiarioNome": "Alimentos Ensaiar Ltda",
+      "valorCentavos": 77881,
+      "vencimento": "2027-01-14",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03397143960865271490116105705384216810000104923",
+      "supplierCnpj": "91963179000139",
+      "beneficiarioNome": "Alimentos Testalux Ltda",
+      "valorCentavos": 104923,
+      "vencimento": "2027-01-04",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03397327783552588620220068388030116860000191639",
+      "supplierCnpj": "90516622000161",
+      "beneficiarioNome": "Manutenção Fictalia Ltda",
+      "valorCentavos": 191639,
+      "vencimento": "2027-01-09",
+      "categoriaServico": "manutencao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03397587819295718613011974427608316850000106376",
+      "supplierCnpj": "91963179000139",
+      "beneficiarioNome": "Alimentos Testalux Ltda",
+      "valorCentavos": 106376,
+      "vencimento": "2027-01-08",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03398082144118721821346996019744416900000140116",
+      "supplierCnpj": "57226097000173",
+      "beneficiarioNome": "Segurança Amostral Ltda",
+      "valorCentavos": 140116,
+      "vencimento": "2027-01-13",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03398299620221243400158418673347116890000171971",
+      "supplierCnpj": "90516622000161",
+      "beneficiarioNome": "Manutenção Fictalia Ltda",
+      "valorCentavos": 171971,
+      "vencimento": "2027-01-12",
+      "categoriaServico": "manutencao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03398535900968403648757278938089216800000085924",
+      "supplierCnpj": "43442854000131",
+      "beneficiarioNome": "Segurança Rascunhe Ltda",
+      "valorCentavos": 85924,
+      "vencimento": "2027-01-03",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03399049714882192823002685072197217180000073076",
+      "supplierCnpj": "30339867000138",
+      "beneficiarioNome": "Alimentos Ensaiar Ltda",
+      "valorCentavos": 73076,
+      "vencimento": "2027-02-10",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03399119502783432842253402486673616980000284524",
+      "supplierCnpj": "95555793000112",
+      "beneficiarioNome": "Manutenção Ensaiar Ltda",
+      "valorCentavos": 284524,
+      "vencimento": "2027-01-21",
+      "categoriaServico": "manutencao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03399480440200386455630510217034417030001085372",
+      "supplierCnpj": "47489636000103",
+      "beneficiarioNome": "Informática Modelar Ltda",
+      "valorCentavos": 1085372,
+      "vencimento": "2027-01-26",
+      "categoriaServico": "tecnologia"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03399911437901291376460887210189117080000083801",
+      "supplierCnpj": "99330982000148",
+      "beneficiarioNome": "Alimentos Exemplar Ltda",
+      "valorCentavos": 83801,
+      "vencimento": "2027-01-31",
+      "categoriaServico": "alimentacao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "03399992940349749205220665106868117080000095733",
+      "supplierCnpj": "43442854000131",
+      "beneficiarioNome": "Segurança Rascunhe Ltda",
+      "valorCentavos": 95733,
+      "vencimento": "2027-01-31",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10490490572967286883296942747609616990001354700",
+      "supplierCnpj": "59546901000127",
+      "beneficiarioNome": "Gráfica Testalux Ltda",
+      "valorCentavos": 1354700,
+      "vencimento": "2027-01-22",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10490659139805639864129869535707217150000141024",
+      "supplierCnpj": "41983640000147",
+      "beneficiarioNome": "Gráfica Exemplar Ltda",
+      "valorCentavos": 141024,
+      "vencimento": "2027-02-07",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10490921722446366702204343769420917080000223537",
+      "supplierCnpj": "29595310000189",
+      "beneficiarioNome": "Manutenção Amostral Ltda",
+      "valorCentavos": 223537,
+      "vencimento": "2027-01-31",
+      "categoriaServico": "manutencao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10490970722359976823373259201793117100000130817",
+      "supplierCnpj": "41983640000147",
+      "beneficiarioNome": "Gráfica Exemplar Ltda",
+      "valorCentavos": 130817,
+      "vencimento": "2027-02-02",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10491254109819710241559417181373116890000215061",
+      "supplierCnpj": "29595310000189",
+      "beneficiarioNome": "Manutenção Amostral Ltda",
+      "valorCentavos": 215061,
+      "vencimento": "2027-01-12",
+      "categoriaServico": "manutencao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10491778821081480720109769106130116910000103247",
+      "supplierCnpj": "33416300000106",
+      "beneficiarioNome": "Papelaria Fictalia Ltda",
+      "valorCentavos": 103247,
+      "vencimento": "2027-01-14",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10492180417741033710772819499277117030000047824",
+      "supplierCnpj": "36043028000154",
+      "beneficiarioNome": "Limpeza Ensaiar Ltda",
+      "valorCentavos": 47824,
+      "vencimento": "2027-01-26",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10493113259176574420581121583561816970000149495",
+      "supplierCnpj": "85467134000171",
+      "beneficiarioNome": "Limpeza Exemplar Ltda",
+      "valorCentavos": 149495,
+      "vencimento": "2027-01-20",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10493183389868982891516189484807816860000133858",
+      "supplierCnpj": "51155883000141",
+      "beneficiarioNome": "Informática Amostral Ltda",
+      "valorCentavos": 133858,
+      "vencimento": "2027-01-09",
+      "categoriaServico": "tecnologia"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10493864003958314978443768124224216860000077649",
+      "supplierCnpj": "90205593000116",
+      "beneficiarioNome": "Transportes Ensaiar Ltda",
+      "valorCentavos": 77649,
+      "vencimento": "2027-01-09",
+      "categoriaServico": "frete"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10494000116963712781750731613290117190000098834",
+      "supplierCnpj": "51155883000141",
+      "beneficiarioNome": "Informática Amostral Ltda",
+      "valorCentavos": 98834,
+      "vencimento": "2027-02-11",
+      "categoriaServico": "tecnologia"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10494077847002725583862507890614116800000060949",
+      "supplierCnpj": "41811874000107",
+      "beneficiarioNome": "Gráfica Provanza Ltda",
+      "valorCentavos": 60949,
+      "vencimento": "2027-01-03",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10494283686107314629424825961162416800000101307",
+      "supplierCnpj": "11030640000161",
+      "beneficiarioNome": "Papelaria Modelar Ltda",
+      "valorCentavos": 101307,
+      "vencimento": "2027-01-03",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10494431854001155955278236654394916930000083720",
+      "supplierCnpj": "90205593000116",
+      "beneficiarioNome": "Transportes Ensaiar Ltda",
+      "valorCentavos": 83720,
+      "vencimento": "2027-01-16",
+      "categoriaServico": "frete"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10494747196111787912448808714892616840000106167",
+      "supplierCnpj": "33416300000106",
+      "beneficiarioNome": "Papelaria Fictalia Ltda",
+      "valorCentavos": 106167,
+      "vencimento": "2027-01-07",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10494941210718805306546901047095116850000048941",
+      "supplierCnpj": "87250518000162",
+      "beneficiarioNome": "Limpeza Provanza Ltda",
+      "valorCentavos": 48941,
+      "vencimento": "2027-01-08",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10494985369877147179829581250171317150000478711",
+      "supplierCnpj": "44325461000101",
+      "beneficiarioNome": "Gráfica Modelar Ltda",
+      "valorCentavos": 478711,
+      "vencimento": "2027-02-07",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10495191901419083447430714654933116990000463398",
+      "supplierCnpj": "44325461000101",
+      "beneficiarioNome": "Gráfica Modelar Ltda",
+      "valorCentavos": 463398,
+      "vencimento": "2027-01-22",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10495357905601923320691915048242116810000142556",
+      "supplierCnpj": "85467134000171",
+      "beneficiarioNome": "Limpeza Exemplar Ltda",
+      "valorCentavos": 142556,
+      "vencimento": "2027-01-04",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10495403861685511027285609756532116790000061347",
+      "supplierCnpj": "41811874000107",
+      "beneficiarioNome": "Gráfica Provanza Ltda",
+      "valorCentavos": 61347,
+      "vencimento": "2027-01-02",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10495551940402994185588722908261817020000126785",
+      "supplierCnpj": "41983640000147",
+      "beneficiarioNome": "Gráfica Exemplar Ltda",
+      "valorCentavos": 126785,
+      "vencimento": "2027-01-25",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10495564575291492347056002404285516800000044190",
+      "supplierCnpj": "87250518000162",
+      "beneficiarioNome": "Limpeza Provanza Ltda",
+      "valorCentavos": 44190,
+      "vencimento": "2027-01-03",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10495591700135874364734140410985116890000110627",
+      "supplierCnpj": "33416300000106",
+      "beneficiarioNome": "Papelaria Fictalia Ltda",
+      "valorCentavos": 110627,
+      "vencimento": "2027-01-12",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10495838320826151715875287255253717130000107340",
+      "supplierCnpj": "11030640000161",
+      "beneficiarioNome": "Papelaria Modelar Ltda",
+      "valorCentavos": 107340,
+      "vencimento": "2027-02-05",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10495923383794237672623025534803117170000063275",
+      "supplierCnpj": "41811874000107",
+      "beneficiarioNome": "Gráfica Provanza Ltda",
+      "valorCentavos": 63275,
+      "vencimento": "2027-02-09",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10496075408215704710956566163699916880000121939",
+      "supplierCnpj": "73933315000166",
+      "beneficiarioNome": "Embalagens Testalux Ltda",
+      "valorCentavos": 121939,
+      "vencimento": "2027-01-11",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10496259893725306670003988010462116990000085431",
+      "supplierCnpj": "90205593000116",
+      "beneficiarioNome": "Transportes Ensaiar Ltda",
+      "valorCentavos": 85431,
+      "vencimento": "2027-01-22",
+      "categoriaServico": "frete"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10496581880335925795758063727356617110000217017",
+      "supplierCnpj": "29595310000189",
+      "beneficiarioNome": "Manutenção Amostral Ltda",
+      "valorCentavos": 217017,
+      "vencimento": "2027-02-03",
+      "categoriaServico": "manutencao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10496911630644767506436507016446516950000119547",
+      "supplierCnpj": "73933315000166",
+      "beneficiarioNome": "Embalagens Testalux Ltda",
+      "valorCentavos": 119547,
+      "vencimento": "2027-01-18",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10497066072885732608771411853782216830000126691",
+      "supplierCnpj": "04345583000144",
+      "beneficiarioNome": "Papelaria Hipotex Ltda",
+      "valorCentavos": 126691,
+      "vencimento": "2027-01-06",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10497449134394723715200171801178516860000092105",
+      "supplierCnpj": "51155883000141",
+      "beneficiarioNome": "Informática Amostral Ltda",
+      "valorCentavos": 92105,
+      "vencimento": "2027-01-09",
+      "categoriaServico": "tecnologia"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10498060439779998241478371154499717170000050881",
+      "supplierCnpj": "87250518000162",
+      "beneficiarioNome": "Limpeza Provanza Ltda",
+      "valorCentavos": 50881,
+      "vencimento": "2027-02-09",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10498334278313511221359964288357116990000046474",
+      "supplierCnpj": "87250518000162",
+      "beneficiarioNome": "Limpeza Provanza Ltda",
+      "valorCentavos": 46474,
+      "vencimento": "2027-01-22",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10498403802545063790298930392745116840000117464",
+      "supplierCnpj": "04345583000144",
+      "beneficiarioNome": "Papelaria Hipotex Ltda",
+      "valorCentavos": 117464,
+      "vencimento": "2027-01-07",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10498562127507693391252788687292316900000090236",
+      "supplierCnpj": "51155883000141",
+      "beneficiarioNome": "Informática Amostral Ltda",
+      "valorCentavos": 90236,
+      "vencimento": "2027-01-13",
+      "categoriaServico": "tecnologia"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10498609336595461633394987064154816950000046887",
+      "supplierCnpj": "36043028000154",
+      "beneficiarioNome": "Limpeza Ensaiar Ltda",
+      "valorCentavos": 46887,
+      "vencimento": "2027-01-18",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10498654039550446797845397394847116990000124515",
+      "supplierCnpj": "04345583000144",
+      "beneficiarioNome": "Papelaria Hipotex Ltda",
+      "valorCentavos": 124515,
+      "vencimento": "2027-01-22",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10498891147292627707947190492877416870000098528",
+      "supplierCnpj": "11030640000161",
+      "beneficiarioNome": "Papelaria Modelar Ltda",
+      "valorCentavos": 98528,
+      "vencimento": "2027-01-10",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10498896680565738644692642140021816960000158034",
+      "supplierCnpj": "85467134000171",
+      "beneficiarioNome": "Limpeza Exemplar Ltda",
+      "valorCentavos": 158034,
+      "vencimento": "2027-01-19",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10499439528533664016519438273096217140000110580",
+      "supplierCnpj": "33416300000106",
+      "beneficiarioNome": "Papelaria Fictalia Ltda",
+      "valorCentavos": 110580,
+      "vencimento": "2027-02-06",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10499535638920493985700974957920317210000138545",
+      "supplierCnpj": "73933315000166",
+      "beneficiarioNome": "Embalagens Testalux Ltda",
+      "valorCentavos": 138545,
+      "vencimento": "2027-02-13",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10499697262767059918572014226681717030000471434",
+      "supplierCnpj": "44325461000101",
+      "beneficiarioNome": "Gráfica Modelar Ltda",
+      "valorCentavos": 471434,
+      "vencimento": "2027-01-26",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10499788750296872119711148569616516830000051765",
+      "supplierCnpj": "36043028000154",
+      "beneficiarioNome": "Limpeza Ensaiar Ltda",
+      "valorCentavos": 51765,
+      "vencimento": "2027-01-06",
+      "categoriaServico": "limpeza"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "10499922983974841499077847293584116940000415349",
+      "supplierCnpj": "44325461000101",
+      "beneficiarioNome": "Gráfica Modelar Ltda",
+      "valorCentavos": 415349,
+      "vencimento": "2027-01-17",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23790194888955970815470276898338917150000140873",
+      "supplierCnpj": "74077878000162",
+      "beneficiarioNome": "Consultoria Ensaiar Ltda",
+      "valorCentavos": 140873,
+      "vencimento": "2027-02-07",
+      "categoriaServico": "consultoria"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23791384377778027573917412158325916960000218847",
+      "supplierCnpj": "30441226000190",
+      "beneficiarioNome": "Consultoria Testalux Ltda",
+      "valorCentavos": 218847,
+      "vencimento": "2027-01-19",
+      "categoriaServico": "consultoria"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23792148083153893490741169091935116840000233997",
+      "supplierCnpj": "04795484000164",
+      "beneficiarioNome": "Gráfica Simulix Ltda",
+      "valorCentavos": 233997,
+      "vencimento": "2027-01-07",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23792169851415205601759000407102116820000136037",
+      "supplierCnpj": "74077878000162",
+      "beneficiarioNome": "Consultoria Ensaiar Ltda",
+      "valorCentavos": 136037,
+      "vencimento": "2027-01-05",
+      "categoriaServico": "consultoria"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23792271073192873071768348192623417200000224949",
+      "supplierCnpj": "78637717000137",
+      "beneficiarioNome": "Embalagens Hipotex Ltda",
+      "valorCentavos": 224949,
+      "vencimento": "2027-02-12",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23794440580037980566653745169085216970000219577",
+      "supplierCnpj": "04795484000164",
+      "beneficiarioNome": "Gráfica Simulix Ltda",
+      "valorCentavos": 219577,
+      "vencimento": "2027-01-20",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23794494618699453357777406710002116940000191351",
+      "supplierCnpj": "30441226000190",
+      "beneficiarioNome": "Consultoria Testalux Ltda",
+      "valorCentavos": 191351,
+      "vencimento": "2027-01-17",
+      "categoriaServico": "consultoria"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23794524164906406774472659609837116950000171154",
+      "supplierCnpj": "36101910000109",
+      "beneficiarioNome": "Embalagens Exemplar Ltda",
+      "valorCentavos": 171154,
+      "vencimento": "2027-01-18",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23794847812497869869427544183661817130000173331",
+      "supplierCnpj": "36101910000109",
+      "beneficiarioNome": "Embalagens Exemplar Ltda",
+      "valorCentavos": 173331,
+      "vencimento": "2027-02-05",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23794852264729819850930809191932417090000131620",
+      "supplierCnpj": "47746564000132",
+      "beneficiarioNome": "Informática Provanza Ltda",
+      "valorCentavos": 131620,
+      "vencimento": "2027-02-01",
+      "categoriaServico": "tecnologia"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23795410281890363830475049858279416920000221663",
+      "supplierCnpj": "78637717000137",
+      "beneficiarioNome": "Embalagens Hipotex Ltda",
+      "valorCentavos": 221663,
+      "vencimento": "2027-01-15",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23796256074877188151206901846805217020000197842",
+      "supplierCnpj": "30441226000190",
+      "beneficiarioNome": "Consultoria Testalux Ltda",
+      "valorCentavos": 197842,
+      "vencimento": "2027-01-25",
+      "categoriaServico": "consultoria"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23796385439727286932800881652895716800000239615",
+      "supplierCnpj": "04795484000164",
+      "beneficiarioNome": "Gráfica Simulix Ltda",
+      "valorCentavos": 239615,
+      "vencimento": "2027-01-03",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23796419357528612170442058516107117180000215860",
+      "supplierCnpj": "78637717000137",
+      "beneficiarioNome": "Embalagens Hipotex Ltda",
+      "valorCentavos": 215860,
+      "vencimento": "2027-02-10",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23797525266079411912737634185583116920000162955",
+      "supplierCnpj": "36101910000109",
+      "beneficiarioNome": "Embalagens Exemplar Ltda",
+      "valorCentavos": 162955,
+      "vencimento": "2027-01-15",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23797787293314746028234402497258217170000154426",
+      "supplierCnpj": "36101910000109",
+      "beneficiarioNome": "Embalagens Exemplar Ltda",
+      "valorCentavos": 154426,
+      "vencimento": "2027-02-09",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23798159435807703341188771116733116860000154206",
+      "supplierCnpj": "74077878000162",
+      "beneficiarioNome": "Consultoria Ensaiar Ltda",
+      "valorCentavos": 154206,
+      "vencimento": "2027-01-09",
+      "categoriaServico": "consultoria"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23798585624278509234960118260839116850000211181",
+      "supplierCnpj": "30441226000190",
+      "beneficiarioNome": "Consultoria Testalux Ltda",
+      "valorCentavos": 211181,
+      "vencimento": "2027-01-08",
+      "categoriaServico": "consultoria"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23798589846420139888664552467793516950000129457",
+      "supplierCnpj": "47746564000132",
+      "beneficiarioNome": "Informática Provanza Ltda",
+      "valorCentavos": 129457,
+      "vencimento": "2027-01-18",
+      "categoriaServico": "tecnologia"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "23799025196050634339555939619171116960000125046",
+      "supplierCnpj": "47746564000132",
+      "beneficiarioNome": "Informática Provanza Ltda",
+      "valorCentavos": 125046,
+      "vencimento": "2027-01-19",
+      "categoriaServico": "tecnologia"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34190371263711196752901391460597117180000111761",
+      "supplierCnpj": "68897194000104",
+      "beneficiarioNome": "Manutenção Rascunhe Ltda",
+      "valorCentavos": 111761,
+      "vencimento": "2027-02-10",
+      "categoriaServico": "manutencao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34190859190632285972637259261271117140000069419",
+      "supplierCnpj": "15214151000111",
+      "beneficiarioNome": "Gráfica Amostral Ltda",
+      "valorCentavos": 69419,
+      "vencimento": "2027-02-06",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34191088774845359665163697316998217120000090928",
+      "supplierCnpj": "10498237000107",
+      "beneficiarioNome": "Informática Hipotex Ltda",
+      "valorCentavos": 90928,
+      "vencimento": "2027-02-04",
+      "categoriaServico": "tecnologia"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34191162279817061067388091392030117010000089760",
+      "supplierCnpj": "28987123000188",
+      "beneficiarioNome": "Gráfica Ensaiar Ltda",
+      "valorCentavos": 89760,
+      "vencimento": "2027-01-24",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34191191976194411211149306379063516820000436999",
+      "supplierCnpj": "93499858000124",
+      "beneficiarioNome": "Segurança Testalux Ltda",
+      "valorCentavos": 436999,
+      "vencimento": "2027-01-05",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34191821382909080153082622453841117060000066872",
+      "supplierCnpj": "15214151000111",
+      "beneficiarioNome": "Gráfica Amostral Ltda",
+      "valorCentavos": 66872,
+      "vencimento": "2027-01-29",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34192019122247345805119568454011717140000055914",
+      "supplierCnpj": "34122708000138",
+      "beneficiarioNome": "Papelaria Exemplar Ltda",
+      "valorCentavos": 55914,
+      "vencimento": "2027-02-06",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34192669642320561881414479069321417030000092505",
+      "supplierCnpj": "10498237000107",
+      "beneficiarioNome": "Informática Hipotex Ltda",
+      "valorCentavos": 92505,
+      "vencimento": "2027-01-26",
+      "categoriaServico": "tecnologia"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34192770292476763920674220767052116890000180059",
+      "supplierCnpj": "82300207000147",
+      "beneficiarioNome": "Segurança Simulix Ltda",
+      "valorCentavos": 180059,
+      "vencimento": "2027-01-12",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34193229576098653903331175644579117090000100092",
+      "supplierCnpj": "68897194000104",
+      "beneficiarioNome": "Manutenção Rascunhe Ltda",
+      "valorCentavos": 100092,
+      "vencimento": "2027-02-01",
+      "categoriaServico": "manutencao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34193766157483580365634459255286116950000469898",
+      "supplierCnpj": "09513958000151",
+      "beneficiarioNome": "Papelaria Rascunhe Ltda",
+      "valorCentavos": 469898,
+      "vencimento": "2027-01-18",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34193816567156404928734824385636316800000101773",
+      "supplierCnpj": "31040728000171",
+      "beneficiarioNome": "Embalagens Provanza Ltda",
+      "valorCentavos": 101773,
+      "vencimento": "2027-01-03",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34194071622923611680122824662567317100000056771",
+      "supplierCnpj": "34122708000138",
+      "beneficiarioNome": "Papelaria Exemplar Ltda",
+      "valorCentavos": 56771,
+      "vencimento": "2027-02-02",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34194323840341231706121107386639116900000428311",
+      "supplierCnpj": "09513958000151",
+      "beneficiarioNome": "Papelaria Rascunhe Ltda",
+      "valorCentavos": 428311,
+      "vencimento": "2027-01-13",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34194546854597939771303666216746916990000181761",
+      "supplierCnpj": "82300207000147",
+      "beneficiarioNome": "Segurança Simulix Ltda",
+      "valorCentavos": 181761,
+      "vencimento": "2027-01-22",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34194593610719227966473168598750116920000177005",
+      "supplierCnpj": "82300207000147",
+      "beneficiarioNome": "Segurança Simulix Ltda",
+      "valorCentavos": 177005,
+      "vencimento": "2027-01-15",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34194892691424149272869507068364517090000463398",
+      "supplierCnpj": "09513958000151",
+      "beneficiarioNome": "Papelaria Rascunhe Ltda",
+      "valorCentavos": 463398,
+      "vencimento": "2027-02-01",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34195638653093830662531426982950617050000104724",
+      "supplierCnpj": "31040728000171",
+      "beneficiarioNome": "Embalagens Provanza Ltda",
+      "valorCentavos": 104724,
+      "vencimento": "2027-01-28",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34195805470116774244285754461706417140000467337",
+      "supplierCnpj": "93499858000124",
+      "beneficiarioNome": "Segurança Testalux Ltda",
+      "valorCentavos": 467337,
+      "vencimento": "2027-02-06",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34195893160994625536231061541467316910000069501",
+      "supplierCnpj": "15214151000111",
+      "beneficiarioNome": "Gráfica Amostral Ltda",
+      "valorCentavos": 69501,
+      "vencimento": "2027-01-14",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34195920055501194197229624137930417210000084171",
+      "supplierCnpj": "10498237000107",
+      "beneficiarioNome": "Informática Hipotex Ltda",
+      "valorCentavos": 84171,
+      "vencimento": "2027-02-13",
+      "categoriaServico": "tecnologia"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34195997032226047876715732888431117070000110647",
+      "supplierCnpj": "31040728000171",
+      "beneficiarioNome": "Embalagens Provanza Ltda",
+      "valorCentavos": 110647,
+      "vencimento": "2027-01-30",
+      "categoriaServico": "embalagens"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34196096847507904334765262022752416920000451431",
+      "supplierCnpj": "93499858000124",
+      "beneficiarioNome": "Segurança Testalux Ltda",
+      "valorCentavos": 451431,
+      "vencimento": "2027-01-15",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34196515614123210024271471197682917190000096608",
+      "supplierCnpj": "28987123000188",
+      "beneficiarioNome": "Gráfica Ensaiar Ltda",
+      "valorCentavos": 96608,
+      "vencimento": "2027-02-11",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34196882821625846652912161909754617050000185914",
+      "supplierCnpj": "68897194000104",
+      "beneficiarioNome": "Manutenção Rascunhe Ltda",
+      "valorCentavos": 185914,
+      "vencimento": "2027-01-28",
+      "categoriaServico": "manutencao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34196936629658177407059390864870216870000170864",
+      "supplierCnpj": "82300207000147",
+      "beneficiarioNome": "Segurança Simulix Ltda",
+      "valorCentavos": 170864,
+      "vencimento": "2027-01-10",
+      "categoriaServico": "seguranca"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34197053426485478341845835942504917060000054987",
+      "supplierCnpj": "34122708000138",
+      "beneficiarioNome": "Papelaria Exemplar Ltda",
+      "valorCentavos": 54987,
+      "vencimento": "2027-01-29",
+      "categoriaServico": "material-escritorio"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34197638124643379149151938196618517080000068453",
+      "supplierCnpj": "15214151000111",
+      "beneficiarioNome": "Gráfica Amostral Ltda",
+      "valorCentavos": 68453,
+      "vencimento": "2027-01-31",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34197644481033965158969241404230216930000110121",
+      "supplierCnpj": "68897194000104",
+      "beneficiarioNome": "Manutenção Rascunhe Ltda",
+      "valorCentavos": 110121,
+      "vencimento": "2027-01-16",
+      "categoriaServico": "manutencao"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34198049883756917929657351037775416960000086910",
+      "supplierCnpj": "28987123000188",
+      "beneficiarioNome": "Gráfica Ensaiar Ltda",
+      "valorCentavos": 86910,
+      "vencimento": "2027-01-19",
+      "categoriaServico": "grafica"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34199366406298414589610009874362217170000090295",
+      "supplierCnpj": "10498237000107",
+      "beneficiarioNome": "Informática Hipotex Ltda",
+      "valorCentavos": 90295,
+      "vencimento": "2027-02-09",
+      "categoriaServico": "tecnologia"
+    },
+    {
+      "tenantId": "empresa-kpi",
+      "linhaDigitavel": "34199620002607771311841839076431916990000459762",
+      "supplierCnpj": "09513958000151",
+      "beneficiarioNome": "Papelaria Rascunhe Ltda",
+      "valorCentavos": 459762,
+      "vencimento": "2027-01-22",
+      "categoriaServico": "material-escritorio"
+    }
+  ],
+  "paidBoletos": [],
+  "recipients": [
+    {
+      "linhaDigitavel": "00190154117932561298897771186521917030000222612",
+      "cnpjQueRecebe": "29670661000107"
+    },
+    {
+      "linhaDigitavel": "00190782781753172966775600766622116790000068903",
+      "cnpjQueRecebe": "89235974000169"
+    },
+    {
+      "linhaDigitavel": "00190797971277997583356022874798816880000098671",
+      "cnpjQueRecebe": "94457719000109"
+    },
+    {
+      "linhaDigitavel": "00190962709275732428748502345290716910000110896",
+      "cnpjQueRecebe": "20191891000119"
+    },
+    {
+      "linhaDigitavel": "00191153281439404625547775632129516940000111709",
+      "cnpjQueRecebe": "94457719000109"
+    },
+    {
+      "linhaDigitavel": "00191181659848145292234351953228617200000173725",
+      "cnpjQueRecebe": "20191891000119"
+    },
+    {
+      "linhaDigitavel": "00191327294551382640979626775955717160000114534",
+      "cnpjQueRecebe": "20191891000119"
+    },
+    {
+      "linhaDigitavel": "00191626193029359196997047100959117200000129349",
+      "cnpjQueRecebe": "73044357000146"
+    },
+    {
+      "linhaDigitavel": "00191742427089350143027894477218417110000180303",
+      "cnpjQueRecebe": "73044357000146"
+    },
+    {
+      "linhaDigitavel": "00192323397944136087626060883860917200000216397",
+      "cnpjQueRecebe": "29670661000107"
+    },
+    {
+      "linhaDigitavel": "00192421302144034687811663735824917110000042520",
+      "cnpjQueRecebe": "21692554000178"
+    },
+    {
+      "linhaDigitavel": "00192492758612992588837378645917417110000469398",
+      "cnpjQueRecebe": "75985152000191"
+    },
+    {
+      "linhaDigitavel": "00192633263174595769101733788242716820000423856",
+      "cnpjQueRecebe": "75985152000191"
+    },
+    {
+      "linhaDigitavel": "00193331114246348315838148873623117050000236405",
+      "cnpjQueRecebe": "29670661000107"
+    },
+    {
+      "linhaDigitavel": "00193526574307075753951376301548517120000120545",
+      "cnpjQueRecebe": "73044357000146"
+    },
+    {
+      "linhaDigitavel": "00194214372003115598761703732737217180000298551",
+      "cnpjQueRecebe": "37780025000166"
+    },
+    {
+      "linhaDigitavel": "00194387462068439672286071769920117060000066872",
+      "cnpjQueRecebe": "08631653000181"
+    },
+    {
+      "linhaDigitavel": "00194667131600942619418667593257116990000181761",
+      "cnpjQueRecebe": "25186709000155"
+    },
+    {
+      "linhaDigitavel": "00194686693630682570892941928399217210000109136",
+      "cnpjQueRecebe": "81203013000161"
+    },
+    {
+      "linhaDigitavel": "00194832057359438596298209150881916840000077611",
+      "cnpjQueRecebe": "89235974000169"
+    },
+    {
+      "linhaDigitavel": "00195047602497732809591571800555616930000070174",
+      "cnpjQueRecebe": "90301777000180"
+    },
+    {
+      "linhaDigitavel": "00195056272161241013048584862519316960000090220",
+      "cnpjQueRecebe": "75985152000191"
+    },
+    {
+      "linhaDigitavel": "00195219135135846766337190830002117060000066286",
+      "cnpjQueRecebe": "90301777000180"
+    },
+    {
+      "linhaDigitavel": "00195691773157625928216533451619116810000136812",
+      "cnpjQueRecebe": "72240973000100"
+    },
+    {
+      "linhaDigitavel": "00195780461233245790719387241417116850000211181",
+      "cnpjQueRecebe": "06849215000169"
+    },
+    {
+      "linhaDigitavel": "00195978148959764752123692983796716810000072854",
+      "cnpjQueRecebe": "89235974000169"
+    },
+    {
+      "linhaDigitavel": "00196319361964253585082764958292116850000048941",
+      "cnpjQueRecebe": "50925090000109"
+    },
+    {
+      "linhaDigitavel": "00196428264780887544868987238059717080000083801",
+      "cnpjQueRecebe": "85584747000198"
+    },
+    {
+      "linhaDigitavel": "00196659009180457923227213904256317060000065914",
+      "cnpjQueRecebe": "90301777000180"
+    },
+    {
+      "linhaDigitavel": "00197200446130388737825281598810717130000129093",
+      "cnpjQueRecebe": "05005364000189"
+    },
+    {
+      "linhaDigitavel": "00197322628492869360924236604906817210000124592",
+      "cnpjQueRecebe": "73044357000146"
+    },
+    {
+      "linhaDigitavel": "00197946506266499999233816223425616940000061162",
+      "cnpjQueRecebe": "98798323000178"
+    },
+    {
+      "linhaDigitavel": "00198382590881399121666016829310516840000441258",
+      "cnpjQueRecebe": "75985152000191"
+    },
+    {
+      "linhaDigitavel": "00198430442427645409737028573568117100000045167",
+      "cnpjQueRecebe": "21692554000178"
+    },
+    {
+      "linhaDigitavel": "00198976106502457590773684994624516930000103090",
+      "cnpjQueRecebe": "20191891000119"
+    },
+    {
+      "linhaDigitavel": "00198978267650449191146790227741417140000463398",
+      "cnpjQueRecebe": "36741779000144"
+    },
+    {
+      "linhaDigitavel": "00199278392341629854789565695304216960000044465",
+      "cnpjQueRecebe": "21692554000178"
+    },
+    {
+      "linhaDigitavel": "00199670667715407089837989374915216980000101773",
+      "cnpjQueRecebe": "94457719000109"
+    },
+    {
+      "linhaDigitavel": "03390059363495594615626585507010117190000101348",
+      "cnpjQueRecebe": "33757399000100"
+    },
+    {
+      "linhaDigitavel": "03390581585713067932701591324734416920000135248",
+      "cnpjQueRecebe": "77912961000106"
+    },
+    {
+      "linhaDigitavel": "03390606830568177488098375699364117100000099884",
+      "cnpjQueRecebe": "23613648000130"
+    },
+    {
+      "linhaDigitavel": "03390930312949205742626336597419316990000113597",
+      "cnpjQueRecebe": "91963179000139"
+    },
+    {
+      "linhaDigitavel": "03391716397603564267725905622376617120000090928",
+      "cnpjQueRecebe": "89079846000173"
+    },
+    {
+      "linhaDigitavel": "03391876841879740151297238879510117110000111522",
+      "cnpjQueRecebe": "77348919000104"
+    },
+    {
+      "linhaDigitavel": "03392324986101458100595117509380716930000097438",
+      "cnpjQueRecebe": "23613648000130"
+    },
+    {
+      "linhaDigitavel": "03392347917174258229070148367512316820000137633",
+      "cnpjQueRecebe": "53068358000113"
+    },
+    {
+      "linhaDigitavel": "03392411687916000879755240452668617010000077533",
+      "cnpjQueRecebe": "99330982000148"
+    },
+    {
+      "linhaDigitavel": "03392570161601595516063973299603317030000081712",
+      "cnpjQueRecebe": "99330982000148"
+    },
+    {
+      "linhaDigitavel": "03392602260020502892148878708733717070000139436",
+      "cnpjQueRecebe": "53068358000113"
+    },
+    {
+      "linhaDigitavel": "03392956022765248147748076716116816860000080600",
+      "cnpjQueRecebe": "30339867000138"
+    },
+    {
+      "linhaDigitavel": "03393042717462185983910119713427117110000098992",
+      "cnpjQueRecebe": "33757399000100"
+    },
+    {
+      "linhaDigitavel": "03393420321235917039133053072824217100000109423",
+      "cnpjQueRecebe": "23613648000130"
+    },
+    {
+      "linhaDigitavel": "03393504647274480927729083271683216890000142197",
+      "cnpjQueRecebe": "77912961000106"
+    },
+    {
+      "linhaDigitavel": "03393517107253899378215101786307816890000110627",
+      "cnpjQueRecebe": "28379333000193"
+    },
+    {
+      "linhaDigitavel": "03393576348377091091398051611980516810000129181",
+      "cnpjQueRecebe": "57226097000173"
+    },
+    {
+      "linhaDigitavel": "03393633275284095681821351321290816960000137667",
+      "cnpjQueRecebe": "57226097000173"
+    },
+    {
+      "linhaDigitavel": "03393853790136159703091488921445817090000240390",
+      "cnpjQueRecebe": "61090311000184"
+    },
+    {
+      "linhaDigitavel": "03394254076253118784782077191177916840000179193",
+      "cnpjQueRecebe": "90516622000161"
+    },
+    {
+      "linhaDigitavel": "03394405701115233024492114418509316910000248398",
+      "cnpjQueRecebe": "53068358000113"
+    },
+    {
+      "linhaDigitavel": "03394483347018602992547007861033216970000110195",
+      "cnpjQueRecebe": "77191028000189"
+    },
+    {
+      "linhaDigitavel": "03394546479865091307685278962734916800000141240",
+      "cnpjQueRecebe": "27097082000191"
+    },
+    {
+      "linhaDigitavel": "03394901955921233804612443070854616900000082594",
+      "cnpjQueRecebe": "99330982000148"
+    },
+    {
+      "linhaDigitavel": "03394934138592279524190530059667917210000310389",
+      "cnpjQueRecebe": "97477605000101"
+    },
+    {
+      "linhaDigitavel": "03395204058413033976924389246034116800000307685",
+      "cnpjQueRecebe": "97477605000101"
+    },
+    {
+      "linhaDigitavel": "03395276570646009117383911545495416820000073633",
+      "cnpjQueRecebe": "30339867000138"
+    },
+    {
+      "linhaDigitavel": "03395790968836937104797656087893616790000303672",
+      "cnpjQueRecebe": "97477605000101"
+    },
+    {
+      "linhaDigitavel": "03396088614119945799972089161607517070000130598",
+      "cnpjQueRecebe": "77912961000106"
+    },
+    {
+      "linhaDigitavel": "03396172193646076842166624914223416900000108236",
+      "cnpjQueRecebe": "33757399000100"
+    },
+    {
+      "linhaDigitavel": "03396455583640783555690720473652116940001364986",
+      "cnpjQueRecebe": "36696565000101"
+    },
+    {
+      "linhaDigitavel": "03396553002201037004141043087620517030000099138",
+      "cnpjQueRecebe": "43442854000131"
+    },
+    {
+      "linhaDigitavel": "03396697155358398086662175659382917060000140576",
+      "cnpjQueRecebe": "53068358000113"
+    },
+    {
+      "linhaDigitavel": "03396934181894668218644378851545117080000304504",
+      "cnpjQueRecebe": "95555793000112"
+    },
+    {
+      "linhaDigitavel": "03396979069075831038807288846244117110000295903",
+      "cnpjQueRecebe": "95555793000112"
+    },
+    {
+      "linhaDigitavel": "03397143960865271490116105705384216810000104923",
+      "cnpjQueRecebe": "91963179000139"
+    },
+    {
+      "linhaDigitavel": "03397327783552588620220068388030116860000191639",
+      "cnpjQueRecebe": "90516622000161"
+    },
+    {
+      "linhaDigitavel": "03397587819295718613011974427608316850000106376",
+      "cnpjQueRecebe": "91963179000139"
+    },
+    {
+      "linhaDigitavel": "03398082144118721821346996019744416900000140116",
+      "cnpjQueRecebe": "57226097000173"
+    },
+    {
+      "linhaDigitavel": "03398299620221243400158418673347116890000171971",
+      "cnpjQueRecebe": "90516622000161"
+    },
+    {
+      "linhaDigitavel": "03398535900968403648757278938089216800000085924",
+      "cnpjQueRecebe": "43442854000131"
+    },
+    {
+      "linhaDigitavel": "03398839771466974820577351678816216800000201221",
+      "cnpjQueRecebe": "45969575000156"
+    },
+    {
+      "linhaDigitavel": "03398961933519105252795589391333216920000124120",
+      "cnpjQueRecebe": "04248347000100"
+    },
+    {
+      "linhaDigitavel": "03399049714882192823002685072197217180000073076",
+      "cnpjQueRecebe": "30339867000138"
+    },
+    {
+      "linhaDigitavel": "03399119502783432842253402486673616980000284524",
+      "cnpjQueRecebe": "95555793000112"
+    },
+    {
+      "linhaDigitavel": "03399232298382283127314730021939116820000125907",
+      "cnpjQueRecebe": "47869353000197"
+    },
+    {
+      "linhaDigitavel": "03399480440200386455630510217034417030001085372",
+      "cnpjQueRecebe": "47489636000103"
+    },
+    {
+      "linhaDigitavel": "03399992940349749205220665106868117080000095733",
+      "cnpjQueRecebe": "43442854000131"
+    },
+    {
+      "linhaDigitavel": "10490490572967286883296942747609616990001354700",
+      "cnpjQueRecebe": "59546901000127"
+    },
+    {
+      "linhaDigitavel": "10490659139805639864129869535707217150000141024",
+      "cnpjQueRecebe": "41983640000147"
+    },
+    {
+      "linhaDigitavel": "10490707987969903997481702481821617190000101967",
+      "cnpjQueRecebe": "48905728000190"
+    },
+    {
+      "linhaDigitavel": "10490783795039496055813852091001516900000138452",
+      "cnpjQueRecebe": "33416300000106"
+    },
+    {
+      "linhaDigitavel": "10490921722446366702204343769420917080000223537",
+      "cnpjQueRecebe": "29595310000189"
+    },
+    {
+      "linhaDigitavel": "10490970722359976823373259201793117100000130817",
+      "cnpjQueRecebe": "41983640000147"
+    },
+    {
+      "linhaDigitavel": "10491221850087537336714209782326117150000139556",
+      "cnpjQueRecebe": "36043028000154"
+    },
+    {
+      "linhaDigitavel": "10491254109819710241559417181373116890000215061",
+      "cnpjQueRecebe": "29595310000189"
+    },
+    {
+      "linhaDigitavel": "10491778821081480720109769106130116910000103247",
+      "cnpjQueRecebe": "33416300000106"
+    },
+    {
+      "linhaDigitavel": "10491842500740156664623885091084416900000050374",
+      "cnpjQueRecebe": "13490424000124"
+    },
+    {
+      "linhaDigitavel": "10492180417741033710772819499277117030000047824",
+      "cnpjQueRecebe": "36043028000154"
+    },
+    {
+      "linhaDigitavel": "10492857437407924761072677078429116950000171154",
+      "cnpjQueRecebe": "47373051000123"
+    },
+    {
+      "linhaDigitavel": "10493113259176574420581121583561816970000149495",
+      "cnpjQueRecebe": "85467134000171"
+    },
+    {
+      "linhaDigitavel": "10493183389868982891516189484807816860000133858",
+      "cnpjQueRecebe": "51155883000141"
+    },
+    {
+      "linhaDigitavel": "10493864003958314978443768124224216860000077649",
+      "cnpjQueRecebe": "90205593000116"
+    },
+    {
+      "linhaDigitavel": "10494000116963712781750731613290117190000098834",
+      "cnpjQueRecebe": "51155883000141"
+    },
+    {
+      "linhaDigitavel": "10494077847002725583862507890614116800000060949",
+      "cnpjQueRecebe": "41811874000107"
+    },
+    {
+      "linhaDigitavel": "10494283686107314629424825961162416800000101307",
+      "cnpjQueRecebe": "11030640000161"
+    },
+    {
+      "linhaDigitavel": "10494410315118837386735975666211517090000100137",
+      "cnpjQueRecebe": "28872724000145"
+    },
+    {
+      "linhaDigitavel": "10494431854001155955278236654394916930000083720",
+      "cnpjQueRecebe": "90205593000116"
+    },
+    {
+      "linhaDigitavel": "10494747196111787912448808714892616840000106167",
+      "cnpjQueRecebe": "33416300000106"
+    },
+    {
+      "linhaDigitavel": "10494985369877147179829581250171317150000478711",
+      "cnpjQueRecebe": "44325461000101"
+    },
+    {
+      "linhaDigitavel": "10495079067082028978665197798559916930000171373",
+      "cnpjQueRecebe": "57995913000103"
+    },
+    {
+      "linhaDigitavel": "10495357905601923320691915048242116810000142556",
+      "cnpjQueRecebe": "85467134000171"
+    },
+    {
+      "linhaDigitavel": "10495403861685511027285609756532116790000061347",
+      "cnpjQueRecebe": "41811874000107"
+    },
+    {
+      "linhaDigitavel": "10495551940402994185588722908261817020000126785",
+      "cnpjQueRecebe": "41983640000147"
+    },
+    {
+      "linhaDigitavel": "10495564575291492347056002404285516800000044190",
+      "cnpjQueRecebe": "87250518000162"
+    },
+    {
+      "linhaDigitavel": "10495838320826151715875287255253717130000107340",
+      "cnpjQueRecebe": "11030640000161"
+    },
+    {
+      "linhaDigitavel": "10495923383794237672623025534803117170000063275",
+      "cnpjQueRecebe": "41811874000107"
+    },
+    {
+      "linhaDigitavel": "10496075408215704710956566163699916880000121939",
+      "cnpjQueRecebe": "73933315000166"
+    },
+    {
+      "linhaDigitavel": "10496259893725306670003988010462116990000085431",
+      "cnpjQueRecebe": "90205593000116"
+    },
+    {
+      "linhaDigitavel": "10496581880335925795758063727356617110000217017",
+      "cnpjQueRecebe": "29595310000189"
+    },
+    {
+      "linhaDigitavel": "10496911630644767506436507016446516950000119547",
+      "cnpjQueRecebe": "73933315000166"
+    },
+    {
+      "linhaDigitavel": "10497066072885732608771411853782216830000126691",
+      "cnpjQueRecebe": "04345583000144"
+    },
+    {
+      "linhaDigitavel": "10497375292838478424649184440052117210000095905",
+      "cnpjQueRecebe": "73097067000161"
+    },
+    {
+      "linhaDigitavel": "10497449134394723715200171801178516860000092105",
+      "cnpjQueRecebe": "51155883000141"
+    },
+    {
+      "linhaDigitavel": "10497918158988595833322163048402116830000216907",
+      "cnpjQueRecebe": "81529621000160"
+    },
+    {
+      "linhaDigitavel": "10497995522749650688550005898049316910000077881",
+      "cnpjQueRecebe": "85354456000103"
+    },
+    {
+      "linhaDigitavel": "10498060439779998241478371154499717170000050881",
+      "cnpjQueRecebe": "87250518000162"
+    },
+    {
+      "linhaDigitavel": "10498334278313511221359964288357116990000046474",
+      "cnpjQueRecebe": "87250518000162"
+    },
+    {
+      "linhaDigitavel": "10498403802545063790298930392745116840000117464",
+      "cnpjQueRecebe": "04345583000144"
+    },
+    {
+      "linhaDigitavel": "10498562127507693391252788687292316900000090236",
+      "cnpjQueRecebe": "51155883000141"
+    },
+    {
+      "linhaDigitavel": "10498609336595461633394987064154816950000046887",
+      "cnpjQueRecebe": "36043028000154"
+    },
+    {
+      "linhaDigitavel": "10498654039550446797845397394847116990000124515",
+      "cnpjQueRecebe": "04345583000144"
+    },
+    {
+      "linhaDigitavel": "10498891147292627707947190492877416870000098528",
+      "cnpjQueRecebe": "11030640000161"
+    },
+    {
+      "linhaDigitavel": "10498896680565738644692642140021816960000158034",
+      "cnpjQueRecebe": "85467134000171"
+    },
+    {
+      "linhaDigitavel": "10499439528533664016519438273096217140000110580",
+      "cnpjQueRecebe": "33416300000106"
+    },
+    {
+      "linhaDigitavel": "10499535638920493985700974957920317210000138545",
+      "cnpjQueRecebe": "73933315000166"
+    },
+    {
+      "linhaDigitavel": "10499697262767059918572014226681717030000471434",
+      "cnpjQueRecebe": "44325461000101"
+    },
+    {
+      "linhaDigitavel": "10499788750296872119711148569616516830000051765",
+      "cnpjQueRecebe": "36043028000154"
+    },
+    {
+      "linhaDigitavel": "10499922983974841499077847293584116940000415349",
+      "cnpjQueRecebe": "44325461000101"
+    },
+    {
+      "linhaDigitavel": "23790194888955970815470276898338917150000140873",
+      "cnpjQueRecebe": "74077878000162"
+    },
+    {
+      "linhaDigitavel": "23790950337542712103529376039979317190000207208",
+      "cnpjQueRecebe": "05575417000105"
+    },
+    {
+      "linhaDigitavel": "23791384377778027573917412158325916960000218847",
+      "cnpjQueRecebe": "30441226000190"
+    },
+    {
+      "linhaDigitavel": "23792148083153893490741169091935116840000233997",
+      "cnpjQueRecebe": "04795484000164"
+    },
+    {
+      "linhaDigitavel": "23792169851415205601759000407102116820000136037",
+      "cnpjQueRecebe": "74077878000162"
+    },
+    {
+      "linhaDigitavel": "23792271073192873071768348192623417200000224949",
+      "cnpjQueRecebe": "78637717000137"
+    },
+    {
+      "linhaDigitavel": "23794440580037980566653745169085216970000219577",
+      "cnpjQueRecebe": "04795484000164"
+    },
+    {
+      "linhaDigitavel": "23794494618699453357777406710002116940000191351",
+      "cnpjQueRecebe": "30441226000190"
+    },
+    {
+      "linhaDigitavel": "23794847812497869869427544183661817130000173331",
+      "cnpjQueRecebe": "36101910000109"
+    },
+    {
+      "linhaDigitavel": "23794852264729819850930809191932417090000131620",
+      "cnpjQueRecebe": "47746564000132"
+    },
+    {
+      "linhaDigitavel": "23795410281890363830475049858279416920000221663",
+      "cnpjQueRecebe": "78637717000137"
+    },
+    {
+      "linhaDigitavel": "23795651340847945902972649971693117210000228943",
+      "cnpjQueRecebe": "61066574000158"
+    },
+    {
+      "linhaDigitavel": "23796096191505198842431187347609416990000118697",
+      "cnpjQueRecebe": "99981819000145"
+    },
+    {
+      "linhaDigitavel": "23796256074877188151206901846805217020000197842",
+      "cnpjQueRecebe": "30441226000190"
+    },
+    {
+      "linhaDigitavel": "23796385439727286932800881652895716800000239615",
+      "cnpjQueRecebe": "04795484000164"
+    },
+    {
+      "linhaDigitavel": "23796419357528612170442058516107117180000215860",
+      "cnpjQueRecebe": "78637717000137"
+    },
+    {
+      "linhaDigitavel": "23796621397449086207065487104310517150000051721",
+      "cnpjQueRecebe": "22057376000176"
+    },
+    {
+      "linhaDigitavel": "23796939779306213750538234624328617050000278584",
+      "cnpjQueRecebe": "80832521000145"
+    },
+    {
+      "linhaDigitavel": "23797382855179447592451690961704116850000269497",
+      "cnpjQueRecebe": "72700972000109"
+    },
+    {
+      "linhaDigitavel": "23797525266079411912737634185583116920000162955",
+      "cnpjQueRecebe": "36101910000109"
+    },
+    {
+      "linhaDigitavel": "23797610149609989095422517128553616980000110377",
+      "cnpjQueRecebe": "71789766000146"
+    },
+    {
+      "linhaDigitavel": "23797610712827789597682613280377117040000169705",
+      "cnpjQueRecebe": "01807660000142"
+    },
+    {
+      "linhaDigitavel": "23797787293314746028234402497258217170000154426",
+      "cnpjQueRecebe": "36101910000109"
+    },
+    {
+      "linhaDigitavel": "23798159435807703341188771116733116860000154206",
+      "cnpjQueRecebe": "74077878000162"
+    },
+    {
+      "linhaDigitavel": "23798589846420139888664552467793516950000129457",
+      "cnpjQueRecebe": "47746564000132"
+    },
+    {
+      "linhaDigitavel": "23799025196050634339555939619171116960000125046",
+      "cnpjQueRecebe": "47746564000132"
+    },
+    {
+      "linhaDigitavel": "34190371263711196752901391460597117180000111761",
+      "cnpjQueRecebe": "68897194000104"
+    },
+    {
+      "linhaDigitavel": "34190859190632285972637259261271117140000069419",
+      "cnpjQueRecebe": "15214151000111"
+    },
+    {
+      "linhaDigitavel": "34191162279817061067388091392030117010000089760",
+      "cnpjQueRecebe": "28987123000188"
+    },
+    {
+      "linhaDigitavel": "34191191976194411211149306379063516820000436999",
+      "cnpjQueRecebe": "93499858000124"
+    },
+    {
+      "linhaDigitavel": "34191631202514478413625188150657616850000122408",
+      "cnpjQueRecebe": "68319602000141"
+    },
+    {
+      "linhaDigitavel": "34192019122247345805119568454011717140000055914",
+      "cnpjQueRecebe": "34122708000138"
+    },
+    {
+      "linhaDigitavel": "34192669642320561881414479069321417030000092505",
+      "cnpjQueRecebe": "10498237000107"
+    },
+    {
+      "linhaDigitavel": "34192770292476763920674220767052116890000180059",
+      "cnpjQueRecebe": "82300207000147"
+    },
+    {
+      "linhaDigitavel": "34193011006022897279404854905629116830000152751",
+      "cnpjQueRecebe": "78355273000147"
+    },
+    {
+      "linhaDigitavel": "34193229576098653903331175644579117090000100092",
+      "cnpjQueRecebe": "68897194000104"
+    },
+    {
+      "linhaDigitavel": "34193454126474788598292015474106116990000463398",
+      "cnpjQueRecebe": "56965083000109"
+    },
+    {
+      "linhaDigitavel": "34193460481956141744575088883568617090000463398",
+      "cnpjQueRecebe": "49177244000134"
+    },
+    {
+      "linhaDigitavel": "34193766157483580365634459255286116950000469898",
+      "cnpjQueRecebe": "09513958000151"
+    },
+    {
+      "linhaDigitavel": "34193816567156404928734824385636316800000101773",
+      "cnpjQueRecebe": "31040728000171"
+    },
+    {
+      "linhaDigitavel": "34194071622923611680122824662567317100000056771",
+      "cnpjQueRecebe": "34122708000138"
+    },
+    {
+      "linhaDigitavel": "34194323840341231706121107386639116900000428311",
+      "cnpjQueRecebe": "09513958000151"
+    },
+    {
+      "linhaDigitavel": "34194593610719227966473168598750116920000177005",
+      "cnpjQueRecebe": "82300207000147"
+    },
+    {
+      "linhaDigitavel": "34195638653093830662531426982950617050000104724",
+      "cnpjQueRecebe": "31040728000171"
+    },
+    {
+      "linhaDigitavel": "34195805470116774244285754461706417140000467337",
+      "cnpjQueRecebe": "93499858000124"
+    },
+    {
+      "linhaDigitavel": "34195893160994625536231061541467316910000069501",
+      "cnpjQueRecebe": "15214151000111"
+    },
+    {
+      "linhaDigitavel": "34195920055501194197229624137930417210000084171",
+      "cnpjQueRecebe": "10498237000107"
+    },
+    {
+      "linhaDigitavel": "34195997032226047876715732888431117070000110647",
+      "cnpjQueRecebe": "31040728000171"
+    },
+    {
+      "linhaDigitavel": "34196096847507904334765262022752416920000451431",
+      "cnpjQueRecebe": "93499858000124"
+    },
+    {
+      "linhaDigitavel": "34196109557837113532407491098369116940000156239",
+      "cnpjQueRecebe": "82300207000147"
+    },
+    {
+      "linhaDigitavel": "34196515614123210024271471197682917190000096608",
+      "cnpjQueRecebe": "28987123000188"
+    },
+    {
+      "linhaDigitavel": "34196821867010507567868751268084117030000128890",
+      "cnpjQueRecebe": "12651544000101"
+    },
+    {
+      "linhaDigitavel": "34196882821625846652912161909754617050000185914",
+      "cnpjQueRecebe": "68897194000104"
+    },
+    {
+      "linhaDigitavel": "34196936629658177407059390864870216870000170864",
+      "cnpjQueRecebe": "82300207000147"
+    },
+    {
+      "linhaDigitavel": "34197053426485478341845835942504917060000054987",
+      "cnpjQueRecebe": "34122708000138"
+    },
+    {
+      "linhaDigitavel": "34197638124643379149151938196618517080000068453",
+      "cnpjQueRecebe": "15214151000111"
+    },
+    {
+      "linhaDigitavel": "34197644481033965158969241404230216930000110121",
+      "cnpjQueRecebe": "68897194000104"
+    },
+    {
+      "linhaDigitavel": "34198049883756917929657351037775416960000086910",
+      "cnpjQueRecebe": "28987123000188"
+    },
+    {
+      "linhaDigitavel": "34198488524968297068387431030987116940000190267",
+      "cnpjQueRecebe": "27585337000165"
+    },
+    {
+      "linhaDigitavel": "34199322353151365042916780890923117210000536162",
+      "cnpjQueRecebe": "41066435000117"
+    },
+    {
+      "linhaDigitavel": "34199366406298414589610009874362217170000090295",
+      "cnpjQueRecebe": "10498237000107"
+    },
+    {
+      "linhaDigitavel": "34199620002607771311841839076431916990000459762",
+      "cnpjQueRecebe": "09513958000151"
+    },
+    {
+      "linhaDigitavel": "34199906055090555369484457115313817160000237454",
+      "cnpjQueRecebe": "03777649000102"
+    }
+  ],
+  "consultas": [
+    {
+      "cnpj": "01807660000142",
+      "basica": {
+        "abertura": "2015-06-13",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2015-06-13",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
+        "trocaRecenteDeSocios": true,
+        "denuncias": 9,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "03777649000102",
+      "basica": {
+        "abertura": "2014-07-18",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2014-07-18",
+        "situacao": "ATIVA",
+        "ramo": "tecnologia",
+        "trocaRecenteDeSocios": true,
+        "denuncias": 3,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "04248347000100",
+      "basica": {
+        "abertura": "2026-10-05",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-10-05",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "04345583000144",
+      "basica": {
+        "abertura": "2015-11-02",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2015-11-02",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "04795484000164",
+      "basica": {
+        "abertura": "2012-08-20",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2012-08-20",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "05005364000189",
+      "basica": {
+        "abertura": "2026-11-04",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-11-04",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "05575417000105",
+      "basica": {
+        "abertura": "2011-09-08",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2011-09-08",
+        "situacao": "ATIVA",
+        "ramo": "consultoria",
+        "trocaRecenteDeSocios": true,
+        "denuncias": 7,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "06849215000169",
+      "basica": {
+        "abertura": "2026-10-18",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-10-18",
+        "situacao": "ATIVA",
+        "ramo": "consultoria",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "08631653000181",
+      "basica": {
+        "abertura": "2026-09-20",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-09-20",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "09513958000151",
+      "basica": {
+        "abertura": "2012-03-25",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2012-03-25",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "10498237000107",
+      "basica": {
+        "abertura": "2010-08-18",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2010-08-18",
+        "situacao": "ATIVA",
+        "ramo": "tecnologia",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "11030640000161",
+      "basica": {
+        "abertura": "2010-01-25",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2010-01-25",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "12651544000101",
+      "basica": {
+        "abertura": "2015-03-22",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2015-03-22",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "13490424000124",
+      "basica": {
+        "abertura": "2026-09-04",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-09-04",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "15214151000111",
+      "basica": {
+        "abertura": "2015-06-12",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2015-06-12",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "20191891000119",
+      "basica": {
+        "abertura": "2011-08-13",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2011-08-13",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "21692554000178",
+      "basica": {
+        "abertura": "2021-12-23",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2021-12-23",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "22057376000176",
+      "basica": {
+        "abertura": "2011-08-29",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2011-08-29",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "23613648000130",
+      "basica": {
+        "abertura": "2011-02-16",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2011-02-16",
+        "situacao": "ATIVA",
+        "ramo": "frete",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "25186709000155",
+      "basica": {
+        "abertura": "2026-11-10",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-11-10",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "27097082000191",
+      "basica": {
+        "abertura": "2026-10-30",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-10-30",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "27585337000165",
+      "basica": {
+        "abertura": "2019-12-27",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2019-12-27",
+        "situacao": "ATIVA",
+        "ramo": "tecnologia",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "28379333000193",
+      "basica": {
+        "abertura": "2026-11-30",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-11-30",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "28872724000145",
+      "basica": {
+        "abertura": "2021-05-01",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2021-05-01",
+        "situacao": "ATIVA",
+        "ramo": "consultoria",
+        "trocaRecenteDeSocios": true,
+        "denuncias": 5,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "28987123000188",
+      "basica": {
+        "abertura": "2009-12-31",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2009-12-31",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "29595310000189",
+      "basica": {
+        "abertura": "2018-12-03",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2018-12-03",
+        "situacao": "ATIVA",
+        "ramo": "manutencao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "29670661000107",
+      "basica": {
+        "abertura": "2017-08-14",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2017-08-14",
+        "situacao": "ATIVA",
+        "ramo": "frete",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "30339867000138",
+      "basica": {
+        "abertura": "2008-07-30",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2008-07-30",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "30441226000190",
+      "basica": {
+        "abertura": "2017-06-27",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2017-06-27",
+        "situacao": "ATIVA",
+        "ramo": "consultoria",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "31040728000171",
+      "basica": {
+        "abertura": "2019-11-05",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2019-11-05",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "33416300000106",
+      "basica": {
+        "abertura": "2011-04-17",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2011-04-17",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "33757399000100",
+      "basica": {
+        "abertura": "2008-04-01",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2008-04-01",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "34122708000138",
+      "basica": {
+        "abertura": "2013-12-05",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2013-12-05",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "36043028000154",
+      "basica": {
+        "abertura": "2014-06-15",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2014-06-15",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "36101910000109",
+      "basica": {
+        "abertura": "2017-03-01",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2017-03-01",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "36696565000101",
+      "basica": {
+        "abertura": "2008-05-22",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2008-05-22",
+        "situacao": "ATIVA",
+        "ramo": "frete",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "36741779000144",
+      "basica": {
+        "abertura": "2026-08-23",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-08-23",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "37780025000166",
+      "basica": {
+        "abertura": "2026-10-24",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-10-24",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "41066435000117",
+      "basica": {
+        "abertura": "2024-03-07",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2024-03-07",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "41811874000107",
+      "basica": {
+        "abertura": "2023-02-25",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2023-02-25",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "41983640000147",
+      "basica": {
+        "abertura": "2015-12-21",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2015-12-21",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "43442854000131",
+      "basica": {
+        "abertura": "2009-10-20",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2009-10-20",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "44325461000101",
+      "basica": {
+        "abertura": "2015-07-30",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2015-07-30",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "45969575000156",
+      "basica": {
+        "abertura": "2026-11-07",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-11-07",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "47373051000123",
+      "basica": {
+        "abertura": "2026-10-30",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-10-30",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "47489636000103",
+      "basica": {
+        "abertura": "2013-04-06",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2013-04-06",
+        "situacao": "ATIVA",
+        "ramo": "tecnologia",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "47746564000132",
+      "basica": {
+        "abertura": "2016-06-23",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2016-06-23",
+        "situacao": "ATIVA",
+        "ramo": "tecnologia",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "47869353000197",
+      "basica": {
+        "abertura": "2009-02-10",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2009-02-10",
+        "situacao": "ATIVA",
+        "ramo": "consultoria",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "48905728000190",
+      "basica": {
+        "abertura": "2010-05-06",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2010-05-06",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "49177244000134",
+      "basica": {
+        "abertura": "2026-12-10",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-12-10",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "50925090000109",
+      "basica": {
+        "abertura": "2026-10-14",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-10-14",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "51155883000141",
+      "basica": {
+        "abertura": "2022-12-14",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2022-12-14",
+        "situacao": "ATIVA",
+        "ramo": "tecnologia",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "53068358000113",
+      "basica": {
+        "abertura": "2019-06-02",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2019-06-02",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "56965083000109",
+      "basica": {
+        "abertura": "2026-09-30",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-09-30",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "57226097000173",
+      "basica": {
+        "abertura": "2009-03-11",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2009-03-11",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "57995913000103",
+      "basica": {
+        "abertura": "2014-03-14",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2014-03-14",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "59546901000127",
+      "basica": {
+        "abertura": "2008-06-14",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2008-06-14",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "61066574000158",
+      "basica": {
+        "abertura": "2026-09-06",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-09-06",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "61090311000184",
+      "basica": {
+        "abertura": "2026-09-02",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-09-02",
+        "situacao": "ATIVA",
+        "ramo": "frete",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "68319602000141",
+      "basica": {
+        "abertura": "2026-08-03",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-08-03",
+        "situacao": "ATIVA",
+        "ramo": "manutencao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "68897194000104",
+      "basica": {
+        "abertura": "2011-12-23",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2011-12-23",
+        "situacao": "ATIVA",
+        "ramo": "manutencao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "71789766000146",
+      "basica": {
+        "abertura": "2026-10-05",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-10-05",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "72240973000100",
+      "basica": {
+        "abertura": "2026-11-14",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-11-14",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "72700972000109",
+      "basica": {
+        "abertura": "2026-10-01",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-10-01",
+        "situacao": "ATIVA",
+        "ramo": "consultoria",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "73044357000146",
+      "basica": {
+        "abertura": "2008-01-21",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2008-01-21",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "73097067000161",
+      "basica": {
+        "abertura": "2026-12-12",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-12-12",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "73933315000166",
+      "basica": {
+        "abertura": "2011-09-07",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2011-09-07",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "74077878000162",
+      "basica": {
+        "abertura": "2018-03-14",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2018-03-14",
+        "situacao": "ATIVA",
+        "ramo": "consultoria",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "75985152000191",
+      "basica": {
+        "abertura": "2011-01-04",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2011-01-04",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "77191028000189",
+      "basica": {
+        "abertura": "2026-10-18",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-10-18",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "77348919000104",
+      "basica": {
+        "abertura": "2026-08-02",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-08-02",
+        "situacao": "ATIVA",
+        "ramo": "manutencao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "77912961000106",
+      "basica": {
+        "abertura": "2018-12-22",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2018-12-22",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "78355273000147",
+      "basica": {
+        "abertura": "2026-11-14",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-11-14",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "78637717000137",
+      "basica": {
+        "abertura": "2013-03-25",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2013-03-25",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "80832521000145",
+      "basica": {
+        "abertura": "2009-11-20",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2009-11-20",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "81203013000161",
+      "basica": {
+        "abertura": "2026-08-27",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-08-27",
+        "situacao": "ATIVA",
+        "ramo": "frete",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "81529621000160",
+      "basica": {
+        "abertura": "2007-12-20",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2007-12-20",
+        "situacao": "ATIVA",
+        "ramo": "consultoria",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "82300207000147",
+      "basica": {
+        "abertura": "2022-05-15",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2022-05-15",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "85354456000103",
+      "basica": {
+        "abertura": "2026-09-25",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-09-25",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "85467134000171",
+      "basica": {
+        "abertura": "2024-05-23",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2024-05-23",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "85584747000198",
+      "basica": {
+        "abertura": "2026-08-02",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-08-02",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "87250518000162",
+      "basica": {
+        "abertura": "2021-06-11",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2021-06-11",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "89079846000173",
+      "basica": {
+        "abertura": "2026-08-17",
+        "situacao": "ATIVA",
+        "riskLevel": "high"
+      },
+      "completa": {
+        "abertura": "2026-08-17",
+        "situacao": "ATIVA",
+        "ramo": "tecnologia",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "high"
+      }
+    },
+    {
+      "cnpj": "89235974000169",
+      "basica": {
+        "abertura": "2021-06-22",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2021-06-22",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "90205593000116",
+      "basica": {
+        "abertura": "2014-11-24",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2014-11-24",
+        "situacao": "ATIVA",
+        "ramo": "frete",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "90301777000180",
+      "basica": {
+        "abertura": "2020-02-26",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2020-02-26",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "90516622000161",
+      "basica": {
+        "abertura": "2009-10-27",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2009-10-27",
+        "situacao": "ATIVA",
+        "ramo": "manutencao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "91963179000139",
+      "basica": {
+        "abertura": "2019-12-26",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2019-12-26",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "93499858000124",
+      "basica": {
+        "abertura": "2018-02-11",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2018-02-11",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "94457719000109",
+      "basica": {
+        "abertura": "2014-12-22",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2014-12-22",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "95555793000112",
+      "basica": {
+        "abertura": "2021-02-28",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2021-02-28",
+        "situacao": "ATIVA",
+        "ramo": "manutencao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "97477605000101",
+      "basica": {
+        "abertura": "2012-05-17",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2012-05-17",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "98798323000178",
+      "basica": {
+        "abertura": "2021-12-23",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2021-12-23",
+        "situacao": "ATIVA",
+        "ramo": "frete",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "99330982000148",
+      "basica": {
+        "abertura": "2013-01-04",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2013-01-04",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    },
+    {
+      "cnpj": "99981819000145",
+      "basica": {
+        "abertura": "2010-05-09",
+        "situacao": "ATIVA",
+        "riskLevel": "low"
+      },
+      "completa": {
+        "abertura": "2010-05-09",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
+        "trocaRecenteDeSocios": false,
+        "denuncias": 0,
+        "riskLevel": "low"
+      }
+    }
+  ]
+}
