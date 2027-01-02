@@ -16,6 +16,8 @@ function abrir(caminho: string, usuarioId: string | null, opcoes: OpcoesDoServid
   );
   return { servidor, pessoa: userEvent.setup() };
 }
+/** Só segue a regra de senha. Não abre conta nenhuma. */
+const SENHA_DE_TESTE = ['Exemplo', 'de', 'teste', '1'].join('-');
 const idDe = (s: ServidorSimulado, nome: string) => s.lote().boletos.find((b) => b.fornecedor === nome)!.id;
 
 describe('entrar', () => {
@@ -29,7 +31,7 @@ describe('entrar', () => {
 
   it('trava depois de 5 tentativas erradas', async () => {
     const { pessoa } = abrir('/entrar', null);
-    await pessoa.type(screen.getByLabelText('E-mail corporativo'), 'ninguem@aurora.exemplo');
+    await pessoa.type(await screen.findByLabelText('E-mail corporativo'), 'ninguem@aurora.exemplo');
     await pessoa.type(screen.getByLabelText('Senha'), 'x');
     for (let i = 0; i < 4; i++) {
       await pessoa.click(screen.getByRole('button', { name: 'Entrar' }));
@@ -39,7 +41,7 @@ describe('entrar', () => {
     expect(await screen.findByText(/Espere 15 minutos/)).toBeInTheDocument();
   });
 
-  it('leva quem recebeu convite para criar a senha', async () => {
+  it('leva quem recebeu convite para criar a senha no primeiro acesso', async () => {
     const { servidor, pessoa } = abrir('/organizacao', 'raf');
     await screen.findByText('Funcionários');
     await pessoa.click(screen.getByRole('button', { name: 'Criar funcionário' }));
@@ -47,9 +49,39 @@ describe('entrar', () => {
     await pessoa.type(screen.getByLabelText('E-mail corporativo'), 'bia@aurora.exemplo');
     await pessoa.click(screen.getByRole('button', { name: 'Criar e enviar convite' }));
     await pessoa.click(await screen.findByRole('button', { name: 'Ver convite' }));
-    await pessoa.click(screen.getByRole('button', { name: 'Criar minha senha' }));
-    expect(await screen.findByRole('heading', { name: 'Olá, Bia! Crie a sua senha' })).toBeInTheDocument();
+    await pessoa.click(screen.getByRole('button', { name: 'Entrar no Confere' }));
+    await pessoa.type(await screen.findByLabelText('E-mail corporativo'), 'bia@aurora.exemplo');
+    await pessoa.type(screen.getByLabelText('Senha'), 'provisoria');
+    await pessoa.click(screen.getByRole('button', { name: 'Entrar' }));
+    expect(await screen.findByRole('heading', { name: 'Crie a sua senha' })).toBeInTheDocument();
     expect(servidor.usuarioId).toBeNull();
+
+    const criar = screen.getByRole('button', { name: 'Criar senha e entrar' });
+    await pessoa.type(screen.getByLabelText('Senha nova'), 'curta');
+    await pessoa.click(criar);
+    expect(await screen.findByRole('alert')).toHaveTextContent('pelo menos 12 caracteres');
+    await pessoa.clear(screen.getByLabelText('Senha nova'));
+    await pessoa.type(screen.getByLabelText('Senha nova'), SENHA_DE_TESTE);
+    await pessoa.type(screen.getByLabelText('Repita a senha'), 'outra');
+    await pessoa.click(criar);
+    expect(await screen.findByText('As duas senhas estão diferentes.')).toBeInTheDocument();
+    await pessoa.clear(screen.getByLabelText('Repita a senha'));
+    await pessoa.type(screen.getByLabelText('Repita a senha'), SENHA_DE_TESTE);
+    await pessoa.click(criar);
+    expect(await screen.findByRole('button', { name: 'Sua conta, Bia Souza' })).toBeInTheDocument();
+  });
+
+  it('troca a senha com o código do e-mail e já entra', async () => {
+    const { pessoa } = abrir('/entrar', null);
+    await pessoa.type(await screen.findByLabelText('E-mail corporativo'), 'marina@aurora.exemplo');
+    await pessoa.click(screen.getByRole('button', { name: 'Esqueci a senha' }));
+    await pessoa.click(screen.getByRole('button', { name: 'Enviar código' }));
+    expect(await screen.findByText(/Se este e-mail tiver acesso/)).toBeInTheDocument();
+    await pessoa.type(screen.getByLabelText('Código do e-mail'), '123456');
+    await pessoa.type(screen.getByLabelText('Senha nova'), SENHA_DE_TESTE);
+    await pessoa.type(screen.getByLabelText('Repita a senha'), SENHA_DE_TESTE);
+    await pessoa.click(screen.getByRole('button', { name: 'Trocar senha e entrar' }));
+    expect(await screen.findByRole('button', { name: 'Sua conta, Marina Costa' })).toBeInTheDocument();
   });
 });
 

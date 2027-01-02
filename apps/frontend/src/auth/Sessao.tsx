@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { Navigate, Outlet } from 'react-router-dom';
 import type { Usuario } from '../api/types';
 import { useServicos } from '../app/Servicos';
+import { Carregando } from '../components/Basicos';
 import { config } from '../config';
 
 interface Sessao {
@@ -10,21 +11,29 @@ interface Sessao {
   /** Por que a conta foi fechada, para mostrar no login. */
   avisoDeSaida: string;
   abrir: (usuario: Usuario) => void;
-  sair: (opcoes?: { aviso?: string; destino?: string }) => void;
-  /** Para onde vai quem não está na conta. */
-  destinoDeSaida: string;
+  sair: (opcoes?: { aviso?: string }) => void;
 }
 
 const Contexto = createContext<Sessao | null>(null);
-const LOGIN = '/entrar';
 const SINAIS_DE_USO = ['pointerdown', 'pointermove', 'keydown', 'wheel'] as const;
 
 export function ProvedorDeSessao({ children }: { children: ReactNode }) {
   const { auth } = useServicos();
   const cache = useQueryClient();
-  const [usuario, setUsuario] = useState(() => auth.usuarioAtual());
+  const [usuario, setUsuario] = useState<Usuario | null>(null);
+  const [abrindo, setAbrindo] = useState(true);
   const [avisoDeSaida, setAviso] = useState('');
-  const [destinoDeSaida, setDestino] = useState(LOGIN);
+
+  // Ao recarregar a página, a pessoa continua na conta.
+  useEffect(() => {
+    let valendo = true;
+    void auth.usuarioAtual().catch(() => null).then((atual) => {
+      if (!valendo) return;
+      setUsuario(atual);
+      setAbrindo(false);
+    });
+    return () => { valendo = false; };
+  }, [auth]);
 
   const abrir = useCallback((novo: Usuario) => {
     // Nada do que outra pessoa viu pode aparecer para quem entra agora.
@@ -33,11 +42,10 @@ export function ProvedorDeSessao({ children }: { children: ReactNode }) {
     setUsuario(novo);
   }, [cache]);
 
-  const sair = useCallback<Sessao['sair']>(({ aviso = '', destino = LOGIN } = {}) => {
-    auth.sair();
+  const sair = useCallback<Sessao['sair']>(({ aviso = '' } = {}) => {
+    void auth.sair();
     cache.clear();
     setAviso(aviso);
-    setDestino(destino);
     setUsuario(null);
   }, [auth, cache]);
 
@@ -56,8 +64,8 @@ export function ProvedorDeSessao({ children }: { children: ReactNode }) {
     };
   }, [usuario, sair]);
 
-  const valor = useMemo(() => ({ usuario, avisoDeSaida, destinoDeSaida, abrir, sair }), [usuario, avisoDeSaida, destinoDeSaida, abrir, sair]);
-  return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
+  const valor = useMemo(() => ({ usuario, avisoDeSaida, abrir, sair }), [usuario, avisoDeSaida, abrir, sair]);
+  return <Contexto.Provider value={valor}>{abrindo ? <Carregando texto="Abrindo a sua conta" /> : children}</Contexto.Provider>;
 }
 
 export function useSessao(): Sessao {
@@ -74,8 +82,12 @@ export function useUsuario(): Usuario {
 }
 
 export function RotaProtegida() {
-  const { usuario, destinoDeSaida } = useSessao();
-  return usuario ? <Outlet /> : <Navigate to={destinoDeSaida} replace />;
+  const { usuario } = useSessao();
+  return usuario ? <Outlet /> : <Navigate to="/entrar" replace />;
 }
 
-export const RotaDeAdministrador = () => (useUsuario().administrador ? <Outlet /> : <Navigate to="/boletos" replace />);
+/** Só para administradores, e só quando a tela muda de verdade quem pode entrar. */
+export function RotaDaOrganizacao() {
+  const { auth } = useServicos();
+  return useUsuario().administrador && auth.gerenciaEquipe ? <Outlet /> : <Navigate to="/boletos" replace />;
+}

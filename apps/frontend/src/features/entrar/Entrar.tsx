@@ -1,7 +1,9 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { useServicos } from '../../app/Servicos';
+import type { ResultadoDaEntrada } from '../../auth/AuthService';
 import { useSessao } from '../../auth/Sessao';
+import { conferirSenhaNova, REGRA_DA_SENHA } from '../../auth/senha';
 import { Botao } from '../../components/Botao';
 import { Campo, Recado } from '../../components/Campo';
 import { useTitulo } from '../../hooks/useTitulo';
@@ -9,29 +11,28 @@ import css from './Entrar.module.css';
 import { PainelDoOlho } from './PainelDoOlho';
 
 type Foco = 'email' | 'senha' | null;
+type Parte = 'entrar' | 'senha-nova' | 'esqueci' | 'codigo';
 
 export function Entrar() {
   const { auth } = useServicos();
   const { usuario, avisoDeSaida, abrir } = useSessao();
   const navegar = useNavigate();
-  const [parametros] = useSearchParams();
-  const convite = parametros.get('convite') ?? '';
-  const nomeDoConvite = convite ? auth.nomeDoConvite(convite) : null;
 
-  const [esqueci, setEsqueci] = useState(false);
+  const [parte, setParte] = useState<Parte>('entrar');
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [repetida, setRepetida] = useState('');
+  const [codigo, setCodigo] = useState('');
   const [senhaVisivel, setSenhaVisivel] = useState(false);
   const [foco, setFoco] = useState<Foco>(null);
-  const [erro, setErro] = useState(convite && !nomeDoConvite ? 'Este convite não vale mais.' : '');
+  const [erro, setErro] = useState('');
   const [aviso, setAviso] = useState(avisoDeSaida);
   const [enviando, setEnviando] = useState(false);
   useTitulo('Entrar');
 
-  if (usuario && !convite) return <Navigate to="/boletos" replace />;
+  if (usuario) return <Navigate to="/boletos" replace />;
 
-  const enviar = (acao: () => Promise<void>) => async (e: FormEvent) => {
+  const enviar = (acao: () => Promise<void>) => async (e: Pick<FormEvent, 'preventDefault'>) => {
     e.preventDefault();
     setErro('');
     setAviso('');
@@ -45,26 +46,48 @@ export function Entrar() {
     }
   };
 
-  const entrar = enviar(async () => {
-    abrir(await auth.entrar(email, senha));
-    navegar('/boletos', { replace: true });
-  });
-  const criar = enviar(async () => {
-    if (senha !== repetida) throw new Error('As duas senhas estão diferentes.');
-    abrir(await auth.criarSenha(convite, senha));
-    navegar('/boletos', { replace: true });
-  });
-  const pedirLink = enviar(async () => {
-    await auth.pedirNovaSenha(email);
-    setEsqueci(false);
-    setAviso('Se este e-mail tiver acesso, o link para criar outra senha chega em alguns minutos.');
-  });
-  const trocarParte = (vaiEsquecer: boolean) => {
-    setEsqueci(vaiEsquecer);
+  const irPara = (nova: Parte) => {
+    setParte(nova);
     setSenha('');
+    setRepetida('');
+    setCodigo('');
+    setSenhaVisivel(false);
     setErro('');
     setAviso('');
   };
+  const seguir = (resultado: ResultadoDaEntrada) => {
+    if (resultado === 'senha-nova') return irPara('senha-nova');
+    abrir(resultado);
+    navegar('/boletos', { replace: true });
+  };
+  const conferirSenhas = () => {
+    conferirSenhaNova(senha);
+    if (senha !== repetida) throw new Error('As duas senhas estão diferentes.');
+  };
+
+  const entrar = enviar(async () => seguir(await auth.entrar(email, senha)));
+  const criar = enviar(async () => {
+    conferirSenhas();
+    seguir(await auth.criarSenha(senha));
+  });
+  const pedirCodigo = enviar(async () => {
+    if (!/.+@.+/.test(email)) throw new Error('Escreva o seu e-mail corporativo.');
+    await auth.pedirCodigo(email);
+    irPara('codigo');
+    setAviso('Se este e-mail tiver acesso, o código chega em alguns minutos. Se você ainda não usou a senha provisória do convite, entre com ela.');
+  });
+  const trocar = enviar(async () => {
+    if (!codigo.trim()) throw new Error('Escreva o código que chegou no seu e-mail.');
+    conferirSenhas();
+    await auth.trocarSenha(email, codigo, senha);
+    try {
+      seguir(await auth.entrar(email, senha));
+    } catch {
+      // A senha já mudou: repetir o código daria erro.
+      irPara('entrar');
+      setAviso('A sua senha foi trocada. Entre com ela.');
+    }
+  });
 
   const olhar = (campo: Foco) => ({ onFocus: () => setFoco(campo), onBlur: () => setFoco(null) });
   const digitar = (guardar: (v: string) => void) => (e: { target: { value: string } }) => {
@@ -80,27 +103,46 @@ export function Entrar() {
   const campoEmail = (
     <Campo rotulo="E-mail corporativo" type="email" autoComplete="username" grande value={email} onChange={digitar(setEmail)} {...olhar('email')} />
   );
+  const camposDaSenhaNova = (
+    <>
+      <Campo rotulo="Senha nova" type="password" autoComplete="new-password" grande value={senha} onChange={digitar(setSenha)} {...olhar('senha')} />
+      <Campo rotulo="Repita a senha" type="password" autoComplete="new-password" grande value={repetida} onChange={digitar(setRepetida)} {...olhar('senha')} />
+    </>
+  );
+  const voltar = <Botao tipo="link" className={css.centro} onClick={() => irPara('entrar')}>Voltar</Botao>;
   const tipoDaSenha = senhaVisivel ? 'text' : 'password';
 
   let formulario: ReactNode;
-  if (nomeDoConvite) {
+  if (parte === 'senha-nova') {
     formulario = (
       <form className={css.formulario} onSubmit={criar} noValidate>
-        <Cabecalho titulo={`Olá, ${nomeDoConvite.split(' ')[0]}! Crie a sua senha`} texto="Só você vai saber qual é. Use pelo menos 8 letras ou números." />
+        <Cabecalho titulo="Crie a sua senha" texto={`Ela troca a senha provisória do convite. Use ${REGRA_DA_SENHA}.`} />
         {recados}
-        <Campo rotulo="Senha nova" type="password" autoComplete="new-password" grande value={senha} onChange={digitar(setSenha)} {...olhar('senha')} />
-        <Campo rotulo="Repita a senha" type="password" autoComplete="new-password" grande value={repetida} onChange={digitar(setRepetida)} {...olhar('senha')} />
+        {camposDaSenhaNova}
         <Botao type="submit" tipo="primario" className={css.enviar} disabled={enviando}>Criar senha e entrar</Botao>
+        {voltar}
       </form>
     );
-  } else if (esqueci) {
+  } else if (parte === 'esqueci') {
     formulario = (
-      <form className={css.formulario} onSubmit={pedirLink} noValidate>
-        <Cabecalho titulo="Crie outra senha" texto="Enviamos um link para o seu e-mail corporativo." />
+      <form className={css.formulario} onSubmit={pedirCodigo} noValidate>
+        <Cabecalho titulo="Crie outra senha" texto="Enviamos um código para o seu e-mail corporativo." />
         {recados}
         {campoEmail}
-        <Botao type="submit" tipo="primario" className={css.enviar} disabled={enviando}>Enviar link</Botao>
-        <Botao tipo="link" className={css.centro} onClick={() => trocarParte(false)}>Voltar</Botao>
+        <Botao type="submit" tipo="primario" className={css.enviar} disabled={enviando}>Enviar código</Botao>
+        {voltar}
+      </form>
+    );
+  } else if (parte === 'codigo') {
+    formulario = (
+      <form className={css.formulario} onSubmit={trocar} noValidate>
+        <Cabecalho titulo="Crie outra senha" texto={`Use o código enviado para ${email.trim()}. A senha precisa ter ${REGRA_DA_SENHA}.`} />
+        {recados}
+        <Campo rotulo="Código do e-mail" inputMode="numeric" autoComplete="one-time-code" grande value={codigo} onChange={digitar(setCodigo)} {...olhar('email')} />
+        {camposDaSenhaNova}
+        <Botao type="submit" tipo="primario" className={css.enviar} disabled={enviando}>Trocar senha e entrar</Botao>
+        <Botao tipo="link" className={css.centro} disabled={enviando} onClick={pedirCodigo}>Enviar outro código</Botao>
+        {voltar}
       </form>
     );
   } else {
@@ -116,7 +158,7 @@ export function Entrar() {
           </Botao>
         </div>
         <Botao type="submit" tipo="primario" className={css.enviar} disabled={enviando}>Entrar</Botao>
-        <Botao tipo="link" className={css.centro} onClick={() => trocarParte(true)}>Esqueci a senha</Botao>
+        <Botao tipo="link" className={css.centro} onClick={() => irPara('esqueci')}>Esqueci a senha</Botao>
       </form>
     );
   }

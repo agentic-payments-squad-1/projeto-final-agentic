@@ -10,6 +10,7 @@ import { lerEstado } from '../hooks/useAbrirBoleto';
 import { useFecharAoSair } from '../hooks/useFecharAoSair';
 import { useTelaEstreita } from '../hooks/useTela';
 import css from './Cabecalho.module.css';
+import { useServicos } from './Servicos';
 
 const SECOES: { nome: string; para: string; icone: NomeDoIcone }[] = [
   { nome: 'Boletos', para: '/boletos', icone: 'boleto' },
@@ -58,6 +59,7 @@ export function Cabecalho({ abrirGuia }: { abrirGuia: () => void }) {
 function MenuDaConta({ abrirGuia, aoTrocar }: { abrirGuia: () => void; aoTrocar: () => void }) {
   const usuario = useUsuario();
   const { sair } = useSessao();
+  const { auth } = useServicos();
   const navegar = useNavigate();
   const [aberto, setAberto] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -76,9 +78,9 @@ function MenuDaConta({ abrirGuia, aoTrocar }: { abrirGuia: () => void; aoTrocar:
       </button>
       {aberto && (
         <div className={css.menu}>
-          <div className={css.quem}><b>{usuario.nome}</b><span>Financeiro, Móveis Aurora</span></div>
+          <div className={css.quem}><b>{usuario.nome}</b><span>Financeiro, {usuario.empresa}</span></div>
           {item('Como funciona', 'ajuda', abrirGuia)}
-          {usuario.administrador && item('Organização', 'predio', () => { aoTrocar(); navegar('/organizacao'); })}
+          {usuario.administrador && auth.gerenciaEquipe && item('Organização', 'predio', () => { aoTrocar(); navegar('/organizacao'); })}
           {item('Sair', 'sair', () => sair())}
         </div>
       )}

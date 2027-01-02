@@ -2,7 +2,7 @@ import { config, hoje } from '../../config';
 import { dataNumerica, somarDias } from '../../lib/datas';
 import { formatarReais } from '../../lib/dinheiro';
 import { lerLinhaDigitavel, soDigitos } from '../../lib/linhaDigitavel';
-import { normalizar } from '../../lib/texto';
+import { iniciaisDe, normalizar } from '../../lib/texto';
 import { ErroDaApi } from '../ConfereApi';
 import type {
   Boleto, BoletoDoRegistro, Comprovante, CustoPorBoleto, Decisao, FaseVerificacao, FiltroDecisoes, FiltroGastos,
@@ -103,7 +103,17 @@ export class ServidorSimulado {
   usuario(): Usuario {
     const p = this.pessoas.find((x) => x.id === this.usuarioId && !x.removida);
     if (!p) throw new ErroDaApi('Entre na sua conta de novo.');
-    return { id: p.id, nome: p.nome, iniciais: p.iniciais, email: p.email, administrador: p.administrador };
+    return { id: p.id, nome: p.nome, iniciais: p.iniciais, email: p.email, administrador: p.administrador, empresa: p.empresa };
+  }
+
+  /** Alguém entrou pelo Cognito, ou saiu. Os dados simulados passam a ser vistos por essa pessoa. */
+  receber(usuario: Usuario | null) {
+    this.usuarioId = usuario?.id ?? null;
+    if (!usuario) return;
+    const dados = { ...usuario, convitePendente: false, removida: false, ultimoAcesso: null };
+    const conhecida = this.pessoas.find((p) => p.id === usuario.id);
+    if (conhecida) Object.assign(conhecida, dados);
+    else this.pessoas.push(dados);
   }
 
   private eu = (): Pessoa => {
@@ -525,7 +535,7 @@ export class ServidorSimulado {
     if (this.pessoas.some((p) => p.email === email && !p.removida)) throw new ErroDaApi('Já existe um funcionário com este e-mail.');
     this.pessoas.push({
       id: this.novoId(), nome, email, administrador: novo.administrador, convitePendente: true, removida: false, ultimoAcesso: null,
-      iniciais: (nomes[0][0] + nomes.at(-1)![0]).toUpperCase(),
+      iniciais: iniciaisDe(nome), empresa: EMPRESA,
     });
     this.anotarMudanca(`criou o acesso de ${nome}`);
   }

@@ -16,6 +16,7 @@ export interface Usuario extends Pessoa {
   iniciais: string;
   email: string;
   administrador: boolean;
+  empresa: string;
 }
 
 // ---------- Boletos ----------

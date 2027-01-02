@@ -53,7 +53,7 @@ export function FichaModal({ funcionario, fechar }: { funcionario: Funcionario |
           <input type="checkbox" checked={administrador} onChange={(e) => { setAdministrador(e.target.checked); salvar.reset(); }} />
           <span><b>Administrador</b><span>Também cria e remove funcionários, muda os limites e vê os gastos de todos</span></span>
         </label>
-        {!funcionario && <p className={css.dica}>A pessoa recebe um e-mail para criar a própria senha. Ninguém mais fica sabendo qual é.</p>}
+        {!funcionario && <p className={css.dica}>A pessoa recebe por e-mail uma senha provisória e cria a própria no primeiro acesso.</p>}
         {certeza && <p role="alert" className={css.certeza}>A pessoa não vai mais conseguir entrar. O que ela já autorizou continua no histórico.</p>}
         <div className={css.botoes}>
           {funcionario && (
