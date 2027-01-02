@@ -242,8 +242,66 @@ describe('descoberta do Seller', () => {
     process.env.SELLER_FULL_AMOUNT = '14030';
   });
 
-  it('preserva 501 para rotas Seller ainda não implementadas nesta etapa', async () => {
-    expect((await sellerHandler({ rawPath: '/v1/risk-dossier' })).statusCode).toBe(501);
+  it.each([
+    ['consulta-basica', '360'],
+    ['dossie-completo', '14030'],
+  ])('retorna 402 para %s no POST do risk dossier', async (ofertaId, amount) => {
+    const resposta = await sellerHandler({
+      rawPath: '/v1/risk-dossier',
+      requestContext: { http: { method: 'POST' } },
+      body: JSON.stringify({
+        ofertaId,
+        cnpj: '11222333000181',
+        idempotencyKey: '00000000-0000-4000-8000-000000000001',
+      }),
+    });
+
+    expect(resposta.statusCode).toBe(402);
+    const headers = resposta.headers as Record<string, string>;
+    expect(headers['cache-control']).toBe('no-store');
+    expect(headers['PAYMENT-REQUIRED']).toBeTruthy();
+    const headerChallenge = JSON.parse(
+      Buffer.from(headers['PAYMENT-REQUIRED'] ?? '', 'base64').toString('utf8'),
+    );
+    expect(headerChallenge.x402Version).toBe(2);
+    expect(headerChallenge.resource.url).toBe('/v1/risk-dossier');
+    const challenge = JSON.parse(resposta.body);
+    expect(challenge.x402Version).toBe(2);
+    expect(challenge.error).toBe('PAYMENT_REQUIRED');
+    expect(challenge.resource.url).toBe('/v1/risk-dossier');
+    expect(challenge.accepts[0]).toEqual({
+      scheme: 'exact',
+      network: 'eip155:84532',
+      asset: '0x036CbD53842c5426634e7929541eC2318f3dCF7e',
+      payTo: '0x1111111111111111111111111111111111111111',
+      amount,
+      maxTimeoutSeconds: 300,
+      extra: {
+        name: 'USDC',
+        version: '2',
+        assetTransferMethod: 'eip3009',
+        paymentFlow: 'authorization',
+      },
+    });
+    expect(headerChallenge.accepts).toEqual(challenge.accepts);
+    expect(Date.parse(challenge.expiresAt)).toBeGreaterThan(Date.now());
+  });
+
+  it('rejeita payload inválido no POST do risk dossier', async () => {
+    const resposta = await sellerHandler({
+      rawPath: '/v1/risk-dossier',
+      requestContext: { http: { method: 'POST' } },
+      body: JSON.stringify({
+        ofertaId: 'inexistente',
+        cnpj: '11222333000181',
+        idempotencyKey: '00000000-0000-4000-8000-000000000001',
+      }),
+    });
+    expect(resposta.statusCode).toBe(400);
+  });
+
+  it('preserva 501 para outras rotas Seller ainda não implementadas', async () => {
+    expect((await sellerHandler({ rawPath: '/v1/audit' })).statusCode).toBe(501);
   });
 
   afterAll(() => {
