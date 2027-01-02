@@ -1,0 +1,48 @@
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lido {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lido div {
+  padding: 10px 14px;
+  border-radius: var(--raio);
+  background: var(--fundo);
+}
+
+.lido span {
+  display: block;
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+
+.lido b {
+  font-weight: 600;
+}
+
+.dica,
+.erro {
+  margin-top: -8px;
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+
+.erro {
+  color: var(--nao-pagar);
+}
+
+.enviar {
+  align-self: flex-end;
+}
+
+@media (max-width: 480px) {
+  .lido div {
+    padding: 10px;
+  }
+}

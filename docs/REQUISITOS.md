@@ -121,8 +121,8 @@ Situação na POC: **Feito** (funciona, com dados fictícios), **Simulado** (o f
 **De onde vêm os valores**
 
 - **Dossiê completo, R$ 14,03:** preço de referência de uma [consulta de risco de empresa](https://www.directd.com.br/central-de-ajuda/apis/catalogo/BoaVistaRiscoPositivoPJ). Por isso o teto por consulta é de R$ 15.
-- **Consulta básica, R$ 2:** hipótese, ainda sem fonte.
-- **Teto mensal, R$ 500:** supõe 1.000 boletos por mês e 100 suspeitos, com 80 consultas básicas e 20 completas. O gasto seria de cerca de R$ 441.
+- **Consulta básica, R$ 0,36:** preço de referência de uma [consulta de CNPJ na Receita Federal](https://www.directd.com.br/central-de-ajuda/apis/catalogo/ReceitaFederalPessoaJuridica), visto em 2026-12-30. Substitui a hipótese anterior de R$ 2, que não tinha fonte.
+- **Teto mensal, R$ 500:** supõe 1.000 boletos por mês e 100 suspeitos, com 80 consultas básicas e 20 completas. O gasto seria de cerca de R$ 309 (80 × R$ 0,36 + 20 × R$ 14,03).
 - **Valor mínimo, R$ 140:** preço do dossiê completo dividido por uma chance suposta de 10% de evitar um golpe.
 
 Em testnet, o pagamento usa um valor simbólico, mostrado separado do preço de referência em reais.

@@ -1,0 +1,30 @@
+# Seller Service
+
+## Descoberta
+
+O serviço publica o mesmo manifesto de ofertas, público e declaratório, em:
+
+- `GET /.well-known/x402`
+- `GET /.well-known/x402.json`
+
+O manifesto anuncia a consulta básica e o dossiê completo. A decisão da Frente 1 é adotar como baseline do MVP a proposta do PR #32, seção 3.1; os campos `offerId` e `conditions` identificam as ofertas do RF08. A Frente 3 foi marcada para revisar a compatibilidade com o SDK x402, mas a implementação segue essa proposta. O `accepts[]` da futura resposta `402 Payment Required` continua sendo a fonte autoritativa dos termos de pagamento; o Buyer deve rejeitar divergências com o manifesto ou o mandato.
+
+Cada oferta inclui `precoReferenciaCentavos` para o teto de compra do Buyer: `36` na consulta básica e `1403` no dossiê completo. Esse valor de referência em reais é separado de `payment.amount`, que representa unidades atômicas de USDC.
+
+## Configuração
+
+Configure estas variáveis de ambiente antes de iniciar o serviço:
+
+| Variável | Obrigatória | Descrição |
+| --- | --- | --- |
+| `SELLER_PAY_TO` | Sim | Endereço público da carteira recebedora |
+| `SELLER_ASSET` | Sim | Contrato do token USDC na Base Sepolia |
+| `SELLER_BASIC_AMOUNT` | Sim | Valor inteiro positivo em unidades atômicas do token para a consulta básica |
+| `SELLER_FULL_AMOUNT` | Sim | Valor inteiro positivo em unidades atômicas do token para o dossiê completo; deve ser maior que o básico |
+| `SELLER_NAME` | Não | Nome do Seller; padrão `Confere Seller` |
+| `SELLER_NETWORK` | Não | Rede CAIP-2; padrão `eip155:84532` (Base Sepolia) |
+| `PORT` | Não | Porta HTTP; padrão `3000` |
+
+Os valores de pagamento são unidades do token na testnet, não os preços de referência em reais dos requisitos do projeto. Não há valores de pagamento padrão: o serviço falha ao iniciar se os dados obrigatórios estiverem ausentes ou inválidos.
+
+Execute os testes e o build TypeScript com `npm test --prefix apps/seller-service` e `npm run build --prefix apps/seller-service`.

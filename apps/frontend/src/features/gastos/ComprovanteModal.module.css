@@ -1,0 +1,43 @@
+.topo {
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--linha-forte);
+}
+
+.valor {
+  display: block;
+  font-size: 36px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.pago {
+  margin-top: 4px;
+  font-weight: 600;
+  color: var(--pode-pagar);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dados {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dados dt {
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+
+.dados dd {
+  font-weight: 500;
+}
+
+.observacao {
+  padding: 12px 14px;
+  border-radius: var(--raio);
+  background: var(--fundo);
+  font-size: 14px;
+}
