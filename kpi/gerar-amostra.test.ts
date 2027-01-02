@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { gerarAmostra, VALOR_MEDIO_CENTAVOS } from './gerar-amostra.ts';
+import { parseLinhaDigitavel } from '../apps/buyer-core/src/parser/febraban.ts';
+import { gerarAmostra, HOJE, VALOR_MEDIO_CENTAVOS } from './gerar-amostra.ts';
 
 const { boletos, gabarito, baseSimulada } = gerarAmostra();
 const ler = (nome: string) => JSON.parse(readFileSync(new URL(nome, import.meta.url), 'utf8'));
@@ -45,6 +46,40 @@ test('consultas respeitam a divisão 7/4/1 das laranjas e os 2 alarmes falsos', 
   const suspeitos = doGrupo('legitimo-suspeito').map((b) => consulta(b.beneficiarioCnpj));
   assert.equal(suspeitos.filter((r) => r?.basica.riskLevel === 'high').length, 2);
   assert.equal(suspeitos.filter((r) => r?.completa.riskLevel === 'high').length, 2);
+});
+
+test('o parser do buyer aceita os 200 boletos, com os mesmos dados', () => {
+  for (const b of boletos) {
+    const lido = parseLinhaDigitavel(String(b.linhaDigitavel), { referenceDate: HOJE });
+    assert.deepEqual(lido.errors, []);
+    const { bancoCodigo, valorCentavos, vencimento } = lido;
+    assert.deepEqual(
+      { bancoCodigo, valorCentavos, vencimento },
+      { bancoCodigo: b.bancoCodigo, valorCentavos: b.valorCentavos, vencimento: b.vencimento },
+    );
+  }
+});
+
+test('nenhum CNPJ tem dígito verificador válido', () => {
+  const digito = (texto: string) => {
+    const pesos = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2].slice(-texto.length);
+    const resto = pesos.reduce((total, peso, i) => total + peso * Number(texto[i]), 0) % 11;
+    return resto < 2 ? 0 : 11 - resto;
+  };
+  const valido = (cnpj: string) => {
+    const primeiro = digito(cnpj.slice(0, 12));
+    return cnpj.endsWith(`${primeiro}${digito(cnpj.slice(0, 12) + primeiro)}`);
+  };
+  assert.ok(valido('11222333000181'), 'a conta reconhece um CNPJ válido');
+  for (const { cnpj } of baseSimulada.consultas) assert.ok(!valido(cnpj), cnpj);
+});
+
+test('o dossiê completo traz os campos do RF10', () => {
+  for (const { basica, completa } of baseSimulada.consultas) {
+    assert.deepEqual(Object.keys(completa), ['abertura', 'situacao', 'ramo', 'trocaRecenteDeSocios', 'denuncias', 'riskLevel']);
+    assert.ok(completa.ramo);
+    assert.equal(completa.abertura, basica.abertura);
+  }
 });
 
 test('o que o agente vê não revela o gabarito', () => {

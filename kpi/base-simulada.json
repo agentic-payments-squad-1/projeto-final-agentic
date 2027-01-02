@@ -3895,6 +3895,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2015-06-13",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
         "trocaRecenteDeSocios": true,
         "denuncias": 9,
         "riskLevel": "high"
@@ -3908,6 +3911,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2014-07-18",
+        "situacao": "ATIVA",
+        "ramo": "tecnologia",
         "trocaRecenteDeSocios": true,
         "denuncias": 3,
         "riskLevel": "high"
@@ -3921,6 +3927,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-10-05",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -3934,6 +3943,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2015-11-02",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -3947,6 +3959,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2012-08-20",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -3960,6 +3975,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-11-04",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -3973,6 +3991,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2011-09-08",
+        "situacao": "ATIVA",
+        "ramo": "consultoria",
         "trocaRecenteDeSocios": true,
         "denuncias": 7,
         "riskLevel": "high"
@@ -3986,6 +4007,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-10-18",
+        "situacao": "ATIVA",
+        "ramo": "consultoria",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -3999,6 +4023,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-09-20",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4012,6 +4039,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2012-03-25",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4025,6 +4055,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2010-08-18",
+        "situacao": "ATIVA",
+        "ramo": "tecnologia",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4038,6 +4071,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2010-01-25",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4051,6 +4087,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2015-03-22",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4064,6 +4103,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-09-04",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4077,6 +4119,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2015-06-12",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4090,6 +4135,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2011-08-13",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4103,6 +4151,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2021-12-23",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4116,6 +4167,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2011-08-29",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4129,6 +4183,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2011-02-16",
+        "situacao": "ATIVA",
+        "ramo": "frete",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4142,6 +4199,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-11-10",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4155,6 +4215,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-10-30",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4168,6 +4231,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2019-12-27",
+        "situacao": "ATIVA",
+        "ramo": "tecnologia",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4181,6 +4247,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-11-30",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4194,6 +4263,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2021-05-01",
+        "situacao": "ATIVA",
+        "ramo": "consultoria",
         "trocaRecenteDeSocios": true,
         "denuncias": 5,
         "riskLevel": "high"
@@ -4207,6 +4279,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2009-12-31",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4220,6 +4295,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2018-12-03",
+        "situacao": "ATIVA",
+        "ramo": "manutencao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4233,6 +4311,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2017-08-14",
+        "situacao": "ATIVA",
+        "ramo": "frete",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4246,6 +4327,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2008-07-30",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4259,6 +4343,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2017-06-27",
+        "situacao": "ATIVA",
+        "ramo": "consultoria",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4272,6 +4359,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2019-11-05",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4285,6 +4375,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2011-04-17",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4298,6 +4391,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2008-04-01",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4311,6 +4407,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2013-12-05",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4324,6 +4423,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2014-06-15",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4337,6 +4439,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2017-03-01",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4350,6 +4455,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2008-05-22",
+        "situacao": "ATIVA",
+        "ramo": "frete",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4363,6 +4471,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-08-23",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4376,6 +4487,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-10-24",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4389,6 +4503,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2024-03-07",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4402,6 +4519,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2023-02-25",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4415,6 +4535,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2015-12-21",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4428,6 +4551,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2009-10-20",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4441,6 +4567,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2015-07-30",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4454,6 +4583,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-11-07",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4467,6 +4599,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-10-30",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4480,6 +4615,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2013-04-06",
+        "situacao": "ATIVA",
+        "ramo": "tecnologia",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4493,6 +4631,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2016-06-23",
+        "situacao": "ATIVA",
+        "ramo": "tecnologia",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4506,6 +4647,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2009-02-10",
+        "situacao": "ATIVA",
+        "ramo": "consultoria",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4519,6 +4663,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2010-05-06",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4532,6 +4679,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-12-10",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4545,6 +4695,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-10-14",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4558,6 +4711,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2022-12-14",
+        "situacao": "ATIVA",
+        "ramo": "tecnologia",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4571,6 +4727,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2019-06-02",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4584,6 +4743,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-09-30",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4597,6 +4759,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2009-03-11",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4610,6 +4775,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2014-03-14",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4623,6 +4791,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2008-06-14",
+        "situacao": "ATIVA",
+        "ramo": "grafica",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4636,6 +4807,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-09-06",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4649,6 +4823,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-09-02",
+        "situacao": "ATIVA",
+        "ramo": "frete",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4662,6 +4839,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-08-03",
+        "situacao": "ATIVA",
+        "ramo": "manutencao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4675,6 +4855,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2011-12-23",
+        "situacao": "ATIVA",
+        "ramo": "manutencao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4688,6 +4871,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-10-05",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4701,6 +4887,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-11-14",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4714,6 +4903,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-10-01",
+        "situacao": "ATIVA",
+        "ramo": "consultoria",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4727,6 +4919,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2008-01-21",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4740,6 +4935,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-12-12",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4753,6 +4951,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2011-09-07",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4766,6 +4967,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2018-03-14",
+        "situacao": "ATIVA",
+        "ramo": "consultoria",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4779,6 +4983,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2011-01-04",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4792,6 +4999,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-10-18",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4805,6 +5015,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-08-02",
+        "situacao": "ATIVA",
+        "ramo": "manutencao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4818,6 +5031,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2018-12-22",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4831,6 +5047,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-11-14",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4844,6 +5063,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2013-03-25",
+        "situacao": "ATIVA",
+        "ramo": "embalagens",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4857,6 +5079,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2009-11-20",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4870,6 +5095,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-08-27",
+        "situacao": "ATIVA",
+        "ramo": "frete",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4883,6 +5111,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2007-12-20",
+        "situacao": "ATIVA",
+        "ramo": "consultoria",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4896,6 +5127,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2022-05-15",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4909,6 +5143,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-09-25",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4922,6 +5159,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2024-05-23",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4935,6 +5175,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-08-02",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4948,6 +5191,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2021-06-11",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4961,6 +5207,9 @@
         "riskLevel": "high"
       },
       "completa": {
+        "abertura": "2026-08-17",
+        "situacao": "ATIVA",
+        "ramo": "tecnologia",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "high"
@@ -4974,6 +5223,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2021-06-22",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -4987,6 +5239,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2014-11-24",
+        "situacao": "ATIVA",
+        "ramo": "frete",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -5000,6 +5255,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2020-02-26",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -5013,6 +5271,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2009-10-27",
+        "situacao": "ATIVA",
+        "ramo": "manutencao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -5026,6 +5287,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2019-12-26",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -5039,6 +5303,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2018-02-11",
+        "situacao": "ATIVA",
+        "ramo": "seguranca",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -5052,6 +5319,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2014-12-22",
+        "situacao": "ATIVA",
+        "ramo": "limpeza",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -5065,6 +5335,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2021-02-28",
+        "situacao": "ATIVA",
+        "ramo": "manutencao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -5078,6 +5351,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2012-05-17",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -5091,6 +5367,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2021-12-23",
+        "situacao": "ATIVA",
+        "ramo": "frete",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -5104,6 +5383,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2013-01-04",
+        "situacao": "ATIVA",
+        "ramo": "alimentacao",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"
@@ -5117,6 +5399,9 @@
         "riskLevel": "low"
       },
       "completa": {
+        "abertura": "2010-05-09",
+        "situacao": "ATIVA",
+        "ramo": "material-escritorio",
         "trocaRecenteDeSocios": false,
         "denuncias": 0,
         "riskLevel": "low"

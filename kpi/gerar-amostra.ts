@@ -224,33 +224,39 @@ export function gerarAmostra() {
     }));
 
   // O que a consulta paga responde sobre cada CNPJ. O risco sai dos fatos, nunca do gabarito.
-  const cnpjs = new Set(recipients.map((r) => r.cnpjQueRecebe));
-  for (const b of boletos) cnpjs.add(String(b.beneficiarioCnpj));
-  const consultas = [...cnpjs].sort().map((cnpj) => {
+  // O ramo é sempre o da cobrança: sozinho, não denuncia golpe (kpi/README.md, Suposições).
+  const ramoPorCnpj = new Map<string, string>();
+  boletos.forEach((b, i) => {
+    for (const cnpj of [String(b.beneficiarioCnpj), recipients[i].cnpjQueRecebe]) {
+      ramoPorCnpj.set(cnpj, String(b.categoriaServico));
+    }
+  });
+  const consultas = [...ramoPorCnpj.keys()].sort().map((cnpj) => {
     const perfil = perfis.get(cnpj) ?? 'antiga-limpa';
     const idadeDias = perfil === 'nova' ? s.inteiro(10, 150) : s.inteiro(900, 7000);
     const trocaRecenteDeSocios = perfil === 'antiga-com-sinais';
     const denuncias = perfil === 'antiga-com-sinais' ? s.inteiro(2, 9) : 0;
     const riscoBasica: Risco = idadeDias < 180 ? 'high' : 'low';
     const riscoCompleta: Risco = riscoBasica === 'high' || (trocaRecenteDeSocios && denuncias > 0) ? 'high' : 'low';
+    const cadastro = { abertura: somarDias(-idadeDias), situacao: 'ATIVA' };
     return {
       cnpj,
-      basica: { abertura: somarDias(-idadeDias), situacao: 'ATIVA', riskLevel: riscoBasica },
-      completa: { trocaRecenteDeSocios, denuncias, riskLevel: riscoCompleta },
+      basica: { ...cadastro, riskLevel: riscoBasica },
+      completa: { ...cadastro, ramo: ramoPorCnpj.get(cnpj), trocaRecenteDeSocios, denuncias, riskLevel: riscoCompleta },
     };
   });
 
   // Ordem sorteada: a posição não pode revelar o grupo.
   const ordem = s.embaralhar(boletos.map((_, i) => i));
   const porLinha = <T extends { linhaDigitavel?: unknown }>(a: T, b: T) =>
-    String(a.linhaDigitavel) < String(b.linhaDigitavel) ? -1 : 1;
+    String(a.linhaDigitavel).localeCompare(String(b.linhaDigitavel));
   return {
     boletos: ordem.map((i) => boletos[i]),
     gabarito: ordem.map((i) => gabarito[i]),
     baseSimulada: {
       suppliers: conhecidos
         .map(({ nome, cnpj, bancoCodigo }) => ({ tenantId: TENANT, nome, cnpj, bancoCodigo }))
-        .sort((a, b) => (a.cnpj < b.cnpj ? -1 : 1)),
+        .sort((a, b) => a.cnpj.localeCompare(b.cnpj)),
       paymentHistory,
       payableBoletos: payableBoletos.sort(porLinha),
       paidBoletos: [],
