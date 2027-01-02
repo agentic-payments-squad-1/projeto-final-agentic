@@ -4,10 +4,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   CAMINHO_DESCOBERTA,
   escolherOferta,
-  MANIFESTO_MAXIMO_BYTES,
   type LimitesDaCompra,
   type Vendedor,
 } from '../src/ofertas';
+import { CORPO_MAXIMO_BYTES } from '../src/http';
 import { criarPolicyGuard } from '../src/policy-guard';
 import { REDE_CAIP2, USDC } from '../src/rede';
 
@@ -148,6 +148,8 @@ describe('escolha da oferta', () => {
       mandateId: 'm',
       taskId: 't',
       toolUseId: 'u',
+      idempotencyKey: 'k1',
+      cnpj: '11222333000181',
       oferta: oferta!,
       exigencias: [{ ...pagamento, maxTimeoutSeconds: 60 }],
     });
@@ -223,7 +225,7 @@ describe('falhas na descoberta', () => {
       'manifesto grande demais',
       (_req, res) =>
         void res.end(
-          JSON.stringify({ services: [servico(1)], lixo: 'x'.repeat(MANIFESTO_MAXIMO_BYTES) }),
+          JSON.stringify({ services: [servico(1)], lixo: 'x'.repeat(CORPO_MAXIMO_BYTES) }),
         ),
     ],
   ])('%s: descarta esse vendedor e compra do outro', async (_nome, responder) => {

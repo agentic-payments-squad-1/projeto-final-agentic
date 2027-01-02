@@ -31,6 +31,8 @@ const montar = (
     mandateId: 'm1',
     taskId: 't1',
     toolUseId: 'u1',
+    idempotencyKey: 'k1',
+    cnpj: '11222333000181',
     oferta: {
       providerId: 'confere-seller',
       offerId: 'dossie-completo',
@@ -83,6 +85,8 @@ describe('policy guard: compra aprovada', () => {
         mandateId: 'm1',
         taskId: 't1',
         toolUseId: 'u1',
+        idempotencyKey: 'k1',
+        cnpj: '11222333000181',
         providerId: 'confere-seller',
         offerId: 'dossie-completo',
         url: 'https://seller.test/v1/risk-dossier',
@@ -92,6 +96,7 @@ describe('policy guard: compra aprovada', () => {
         payTo: VENDEDOR,
         valorAtomico: 10_000n,
         validadeSegundos: 60,
+        cobranca: JSON.stringify({ ...termos, maxTimeoutSeconds: 60 }),
       },
     });
     expect(reserve).toHaveBeenCalledOnce();
@@ -147,6 +152,15 @@ describe('policy guard: compra aprovada', () => {
 });
 
 describe('policy guard: bloqueia sem reservar', () => {
+  it.each(['', '11.222.333/0001-81', '1122233300018', '11222333000181 OR 1=1'])(
+    'CNPJ inválido: %j',
+    async (cnpj) => {
+      const { guard, pedido, reserve } = montar();
+      expect(await guard.autorizar({ ...pedido, cnpj })).toMatchObject({ motivo: 'CNPJ_INVALIDO' });
+      expect(reserve).not.toHaveBeenCalled();
+    },
+  );
+
   const pagamento = (mudancas: Partial<TermosDePagamento>) => ({ pagamento: { ...termos, ...mudancas } });
 
   it.each<[string, Partial<Oferta>, string]>([
@@ -223,6 +237,16 @@ describe('policy guard: bloqueia sem reservar', () => {
     ['cobrando mais que a oferta', cobranca({ amount: '10001' }), 'COBRANCA_DIFERENTE_DA_OFERTA'],
     ['cobrando menos que a oferta', cobranca({ amount: '9999' }), 'COBRANCA_DIFERENTE_DA_OFERTA'],
     ['sem nenhuma cobrança', [], 'COBRANCA_DIFERENTE_DA_OFERTA'],
+    [
+      'por permit2',
+      cobranca({ extra: { assetTransferMethod: 'permit2' } }),
+      'METODO_NAO_PERMITIDO',
+    ],
+    [
+      'cobrando antes da entrega',
+      cobranca({ extra: { paymentFlow: 'upfront' } }),
+      'METODO_NAO_PERMITIDO',
+    ],
     ['validade zero', cobranca({ maxTimeoutSeconds: 0 }), 'VALIDADE_INVALIDA'],
     ['validade ausente', cobranca({ maxTimeoutSeconds: undefined as never }), 'VALIDADE_INVALIDA'],
     [

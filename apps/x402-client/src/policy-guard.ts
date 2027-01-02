@@ -54,12 +54,17 @@ export interface Oferta {
 /** Item de `accepts` da resposta 402. */
 export interface Exigencia extends TermosDePagamento {
   maxTimeoutSeconds: number;
+  extra?: Record<string, unknown>;
 }
 
 export interface PedidoDeCompra {
   mandateId: string;
   taskId: string;
   toolUseId: string;
+  /** A mesma usada para pedir a cobrança: identifica o pedido no vendedor. */
+  idempotencyKey: string;
+  /** Quem será consultado, sem pontuação. */
+  cnpj: string;
   oferta: Oferta;
   exigencias: readonly Exigencia[];
 }
@@ -86,8 +91,10 @@ export interface Ledger {
 }
 
 const MENSAGENS = {
+  CNPJ_INVALIDO: 'CNPJ da consulta inválido.',
   FORNECEDOR_NAO_CADASTRADO: 'Fornecedor fora do cadastro de vendedores confiáveis.',
   ORIGEM_NAO_PERMITIDA: 'O endereço da oferta não é o do fornecedor cadastrado.',
+  METODO_NAO_PERMITIDO: 'Só é aceito o pagamento por EIP-3009, liquidado depois da entrega.',
   OFERTA_NAO_CADASTRADA: 'A oferta não é de um produto cadastrado deste fornecedor.',
   PRECO_FORA_DO_CADASTRO: 'O preço em reais ou em USDC está fora do cadastrado para o produto.',
   ESQUEMA_NAO_PERMITIDO: 'Só é aceito o esquema de pagamento "exact".',
@@ -110,6 +117,8 @@ export interface OrdemDePagamento {
   readonly mandateId: string;
   readonly taskId: string;
   readonly toolUseId: string;
+  readonly idempotencyKey: string;
+  readonly cnpj: string;
   readonly providerId: string;
   readonly offerId: string;
   readonly url: string;
@@ -119,6 +128,8 @@ export interface OrdemDePagamento {
   readonly payTo: Address;
   readonly valorAtomico: bigint;
   readonly validadeSegundos: number;
+  /** Cobrança aceita, em JSON: o x402 pede que ela volte igual junto com a assinatura. */
+  readonly cobranca: string;
 }
 
 export type Decisao =
@@ -132,6 +143,9 @@ const bloquear = (motivo: MotivoLocal): Decisao => ({
   motivo,
   mensagem: MENSAGENS[motivo],
 });
+
+/** Aceita também o CNPJ alfanumérico, emitido desde julho de 2026. */
+const CNPJ = /^[0-9A-Z]{12}\d{2}$/;
 
 const mesmoEndereco = (recebido: string, esperado: Address): boolean =>
   isAddress(recebido) && isAddressEqual(recebido, esperado);
@@ -172,9 +186,10 @@ export const precoDentroDoCadastro = (
  */
 export const criarPolicyGuard = (fornecedores: readonly FornecedorConfiavel[], ledger: Ledger) => ({
   async autorizar(pedido: PedidoDeCompra): Promise<Decisao> {
-    const { mandateId, taskId, toolUseId } = pedido;
+    const { mandateId, taskId, toolUseId, idempotencyKey, cnpj } = pedido;
     const { providerId, offerId, url, precoReferenciaCentavos, pagamento } = pedido.oferta;
 
+    if (!CNPJ.test(cnpj)) return bloquear('CNPJ_INVALIDO');
     const fornecedor = fornecedores.find((item) => item.providerId === providerId);
     if (!fornecedor) return bloquear('FORNECEDOR_NAO_CADASTRADO');
     if (origemDe(url) !== new URL(fornecedor.origem).origin) return bloquear('ORIGEM_NAO_PERMITIDA');
@@ -206,6 +221,11 @@ export const criarPolicyGuard = (fornecedores: readonly FornecedorConfiavel[], l
     );
     if (!exigencia) return bloquear('COBRANCA_DIFERENTE_DA_OFERTA');
 
+    const { assetTransferMethod = 'eip3009', paymentFlow = 'authorization' } = exigencia.extra ?? {};
+    if (assetTransferMethod !== 'eip3009' || paymentFlow !== 'authorization') {
+      return bloquear('METODO_NAO_PERMITIDO');
+    }
+
     const validadeSegundos = exigencia.maxTimeoutSeconds;
     if (
       !Number.isSafeInteger(validadeSegundos) ||
@@ -220,6 +240,8 @@ export const criarPolicyGuard = (fornecedores: readonly FornecedorConfiavel[], l
       mandateId,
       taskId,
       toolUseId,
+      idempotencyKey,
+      cnpj,
       providerId,
       offerId,
       url,
@@ -229,6 +251,7 @@ export const criarPolicyGuard = (fornecedores: readonly FornecedorConfiavel[], l
       payTo: fornecedor.payTo,
       valorAtomico,
       validadeSegundos,
+      cobranca: JSON.stringify(exigencia),
     }) as OrdemDePagamento;
 
     const reserva = await ledger.reserve({

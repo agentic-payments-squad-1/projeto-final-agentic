@@ -1,3 +1,4 @@
+import { ehObjeto, lerJsonLimitado } from './http';
 import {
   conferirTermos,
   precoDentroDoCadastro,
@@ -10,7 +11,6 @@ import {
 
 export const CAMINHO_DESCOBERTA = '/.well-known/x402';
 export const DESCOBERTA_TIMEOUT_MS = 5_000;
-export const MANIFESTO_MAXIMO_BYTES = 64 * 1024;
 
 export type { Produto, Recurso };
 export type Vendedor = FornecedorConfiavel;
@@ -42,22 +42,7 @@ export interface Escolha {
   descartes: Descarte[];
 }
 
-const ehObjeto = (valor: unknown): valor is Record<string, unknown> =>
-  typeof valor === 'object' && valor !== null && !Array.isArray(valor);
-
 const textoOuVazio = (valor: unknown): string => (typeof valor === 'string' ? valor : '');
-
-const lerCorpoLimitado = async (resposta: Response): Promise<string> => {
-  if (!resposta.body) return '';
-  const partes: Uint8Array[] = [];
-  let total = 0;
-  for await (const parte of resposta.body as unknown as AsyncIterable<Uint8Array>) {
-    total += parte.byteLength;
-    if (total > MANIFESTO_MAXIMO_BYTES) throw new Error('Manifesto grande demais.');
-    partes.push(parte);
-  }
-  return Buffer.concat(partes).toString('utf8');
-};
 
 const buscarServicos = async (origem: string, timeoutMs: number): Promise<unknown[]> => {
   const resposta = await fetch(new URL(CAMINHO_DESCOBERTA, origem), {
@@ -70,7 +55,7 @@ const buscarServicos = async (origem: string, timeoutMs: number): Promise<unknow
     await resposta.body?.cancel();
     throw new Error(`Descoberta respondeu ${resposta.status}.`);
   }
-  const manifesto: unknown = JSON.parse(await lerCorpoLimitado(resposta));
+  const manifesto = await lerJsonLimitado(resposta);
   if (!ehObjeto(manifesto) || !Array.isArray(manifesto.services)) {
     throw new Error('Manifesto sem a lista de serviços.');
   }

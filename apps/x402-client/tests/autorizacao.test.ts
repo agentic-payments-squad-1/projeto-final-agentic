@@ -51,6 +51,8 @@ const criarOrdem = async (
     mandateId: 'm1',
     taskId,
     toolUseId: 'u1',
+    idempotencyKey: 'k1',
+    cnpj: '11222333000181',
     oferta: {
       providerId: 'seller',
       offerId: 'dossie-completo',
@@ -107,6 +109,7 @@ describe('assinatura', () => {
       offerId: 'dossie-completo',
       url: 'https://seller.test/v1/risk-dossier',
       precoReferenciaCentavos: 1_403,
+      idempotencyKey: 'k1',
       network: REDE_CAIP2,
       asset: USDC,
       assinadaEm: AGORA.toISOString(),

@@ -36,10 +36,25 @@ export interface Autorizacao {
   nonce: Hex;
 }
 
+/** Estados da auditoria combinados no README do projeto, da parte paga em diante. */
+export type EstadoDoPagamento =
+  | 'AWAITING_PAYMENT'
+  | 'PAYMENT_SENT'
+  | 'COMPLETED'
+  | 'BLOCKED'
+  | 'FAILED_RECOVERABLE';
+
+export interface Relatorio {
+  cnpj: string;
+  [campo: string]: unknown;
+}
+
 export interface AutorizacaoAssinada {
   mandateId: string;
   taskId: string;
   toolUseId: string;
+  idempotencyKey: string;
+  cnpj: string;
   providerId: string;
   offerId: string;
   url: string;
@@ -47,9 +62,19 @@ export interface AutorizacaoAssinada {
   network: string;
   asset: Address;
   autorizacao: Autorizacao;
+  /** Cobrança aceita, em JSON, para reenviar o pagamento igual ao original. */
+  cobranca: string;
   /** Permite executar a transferência até `validBefore`. Não registrar em log. */
   assinatura: Hex;
   assinadaEm: string;
+  estado: EstadoDoPagamento;
+  /** Sobe a cada mudança. Evita que uma execução atrasada desfaça o que outra já gravou. */
+  versao: number;
+  /** O nonce apareceu como usado na rede: o dinheiro saiu, com ou sem relatório. */
+  pago: boolean;
+  motivo?: string;
+  txHash?: Hex;
+  relatorio?: Relatorio;
 }
 
 /** Já ligado à empresa autenticada, como o `Ledger`. A chave é `taskId` + `toolUseId`. */
@@ -57,6 +82,8 @@ export interface RepositorioDeAutorizacoes {
   buscar(taskId: string, toolUseId: string): Promise<AutorizacaoAssinada | undefined>;
   /** Grava só se a chave ainda não existir, de forma atômica. Devolve false se já existir. */
   criar(registro: AutorizacaoAssinada): Promise<boolean>;
+  /** Grava só se a versão atual for `versaoEsperada`, de forma atômica. */
+  atualizar(registro: AutorizacaoAssinada, versaoEsperada: number): Promise<boolean>;
 }
 
 export interface ResultadoDaAssinatura {
@@ -71,6 +98,7 @@ export type ContaPagadora = Pick<LocalAccount, 'address' | 'signTypedData'>;
 const conferirMesmaCompra = (registro: AutorizacaoAssinada, ordem: OrdemDePagamento): void => {
   const mesma =
     registro.mandateId === ordem.mandateId &&
+    registro.cnpj === ordem.cnpj &&
     registro.providerId === ordem.providerId &&
     registro.offerId === ordem.offerId &&
     registro.url === ordem.url &&
@@ -125,6 +153,8 @@ export const criarAssinador = (
       mandateId: ordem.mandateId,
       taskId: ordem.taskId,
       toolUseId: ordem.toolUseId,
+      idempotencyKey: ordem.idempotencyKey,
+      cnpj: ordem.cnpj,
       providerId: ordem.providerId,
       offerId: ordem.offerId,
       url: ordem.url,
@@ -139,8 +169,12 @@ export const criarAssinador = (
         validBefore: mensagem.validBefore.toString(),
         nonce: mensagem.nonce,
       },
+      cobranca: ordem.cobranca,
       assinatura,
       assinadaEm: momento.toISOString(),
+      estado: 'AWAITING_PAYMENT',
+      versao: 1,
+      pago: false,
     };
 
     if (await repositorio.criar(registro)) return { registro, nova: true };
@@ -165,6 +199,12 @@ export const criarRepositorioEmMemoria = (): RepositorioDeAutorizacoes => {
     async criar(registro) {
       const id = chave(registro.taskId, registro.toolUseId);
       if (registros.has(id)) return false;
+      registros.set(id, structuredClone(registro));
+      return true;
+    },
+    async atualizar(registro, versaoEsperada) {
+      const id = chave(registro.taskId, registro.toolUseId);
+      if (registros.get(id)?.versao !== versaoEsperada) return false;
       registros.set(id, structuredClone(registro));
       return true;
     },
