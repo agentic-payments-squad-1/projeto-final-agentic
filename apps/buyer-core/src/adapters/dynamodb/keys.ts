@@ -13,6 +13,25 @@ export const reservationSk = (taskId: string, toolUseId: string): string =>
 
 export const auditSk = (createdAt: string, id: string): string => `AUDIT#${createdAt}#${id}`;
 
+export const boletoSk = (linhaDigitavel: string): string =>
+  `BOLETO#${encodeURIComponent(linhaDigitavel)}`;
+
+export const triageSk = (linhaDigitavel: string): string =>
+  `TRIAGE#${encodeURIComponent(linhaDigitavel)}`;
+
+export const decisionSk = (linhaDigitavel: string): string =>
+  `DECISION#${encodeURIComponent(linhaDigitavel)}`;
+
+export const decisionAuditSk = (
+  linhaDigitavel: string,
+  occurredAt: string,
+  id: string,
+): string =>
+  `DECISION_AUDIT#${encodeURIComponent(linhaDigitavel)}#${occurredAt}#${id}`;
+
+export const idempotencySk = (key: string): string =>
+  `IDEMPOTENCY#${encodeURIComponent(key)}`;
+
 export const STRIP_UNDEFINED = (value: Record<string, unknown>): Record<string, unknown> =>
   Object.fromEntries(Object.entries(value).filter(([, entry]) => entry !== undefined));
 

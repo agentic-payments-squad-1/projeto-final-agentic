@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { SPENDING_HISTORY_TYPES } from '../services/spending-service';
 import { RELEASE_REASONS } from '../domain/ledger';
 
 const centavosSchema = z.number().int().positive();
@@ -72,4 +73,14 @@ export const auditQuerySchema = z.object({
 
 export const ledgerQuerySchema = z.object({
   month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
+});
+
+export const spendingQuerySchema = z.object({
+  month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
+  from: z.string().trim().min(1).max(64).optional(),
+  to: z.string().trim().min(1).max(64).optional(),
+  actorId: z.string().trim().min(1).max(200).optional(),
+  type: z.enum(SPENDING_HISTORY_TYPES).optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(20),
 });

@@ -7,6 +7,7 @@ import type {
 export interface TriageLookupPort {
   get(companyId: string, linhaDigitavel: string): Promise<TriageResult | null>;
   listByCompany(companyId: string): Promise<TriageResult[]>;
+  save(result: TriageResult): Promise<void>;
 }
 
 export interface DecisionRepositoryPort {
@@ -20,6 +21,7 @@ export type NewDecisionAuditEvent = Omit<DecisionAuditEvent, 'id'>;
 export interface DecisionAuditStorePort {
   append(event: NewDecisionAuditEvent): Promise<DecisionAuditEvent>;
   listByBoleto(companyId: string, linhaDigitavel: string): Promise<DecisionAuditEvent[]>;
+  listByCompany(companyId: string): Promise<DecisionAuditEvent[]>;
 }
 
 export interface StoredIdempotencyRecord {

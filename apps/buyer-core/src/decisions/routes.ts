@@ -3,6 +3,7 @@ import type { DecisionService } from './service';
 import type { DecisionContextResolver } from './context';
 import { resolveDecisionContext } from './context';
 import {
+  DecisionHistoryQuerySchema,
   HoldBodySchema,
   ReleaseBatchBodySchema,
   ReleaseBodySchema,
@@ -56,6 +57,15 @@ export const createDecisionsRouter = ({
       next(error);
     }
   });
+
+  router.get(
+    '/',
+    asyncHandler(async (req, res) => {
+      const query = parseBodySchema(DecisionHistoryQuerySchema, req.query ?? {});
+      const history = await decisionService.listHistory(getContext(res), query);
+      res.status(200).json(history);
+    }),
+  );
 
   router.post(
     '/batch-release',

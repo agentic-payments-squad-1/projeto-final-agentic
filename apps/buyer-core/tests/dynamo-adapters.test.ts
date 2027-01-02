@@ -1,10 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { DynamoAuditRepository } from '../src/adapters/dynamodb/audit-repository';
+import { DynamoBoletoRepository } from '../src/adapters/dynamodb/boleto-repository';
 import type { DocumentClientLike } from '../src/adapters/dynamodb/keys';
 import { DynamoLedgerRepository } from '../src/adapters/dynamodb/ledger-repository';
 import { DynamoMandateRepository } from '../src/adapters/dynamodb/mandate-repository';
+import { BoletosService } from '../src/boletos/service';
+import type { BoletoRecord } from '../src/boletos/types';
+import {
+  DynamoDecisionIdempotencyStore,
+  createDynamoDecisionSystem,
+} from '../src/decisions/adapters/dynamodb';
 import type { Mandate } from '../src/domain/mandate';
 import { ConflictError } from '../src/domain/errors';
+import { seedLines } from '../src/seed/seed-data';
 
 type Handler = (command: any) => any;
 
@@ -502,5 +510,137 @@ describe('DynamoMandateRepository / DynamoAuditRepository', () => {
       ':pk': 'COMPANY#company-a',
       ':prefix': 'AUDIT#',
     });
+  });
+});
+
+describe('DynamoBoletoRepository / DynamoDecisionIdempotencyStore (escritas condicionais)', () => {
+  const boleto: BoletoRecord = {
+    companyId: 'company-a',
+    linhaDigitavel: seedLines.ALPHA_OPEN_LINE_1,
+    source: 'PORTAL',
+    beneficiarioNome: 'Distribuidora Alfa Ltda',
+    beneficiarioCnpj: '11222333000181',
+    bancoCodigo: '001',
+    valorCentavos: 160000,
+    vencimento: '2027-01-15',
+    categoriaServico: 'insumos',
+    incluidoPor: 'analyst-a',
+    incluidoEm: NOW.toISOString(),
+    analise: null,
+    analisadoEm: null,
+    triageStatus: null,
+    triageMotivo: null,
+  };
+
+  const boletoItem = () => ({
+    pk: 'COMPANY#company-a',
+    sk: `BOLETO#${encodeURIComponent(boleto.linhaDigitavel)}`,
+    entityType: 'BOLETO',
+    ...boleto,
+  });
+
+  it('cria boleto com attribute_not_exists(pk)', async () => {
+    const client = new FakeDocumentClient(() => ({}));
+    const repo = new DynamoBoletoRepository(client, 'buyer-table');
+
+    const result = await repo.create(boleto);
+
+    expect(result.created).toBe(true);
+    expect(result.record.linhaDigitavel).toBe(boleto.linhaDigitavel);
+    expect(client.calls[0].name).toBe('PutCommand');
+    expect(client.calls[0].input.ConditionExpression).toBe('attribute_not_exists(pk)');
+    expect(client.calls[0].input.Item).toMatchObject({
+      pk: 'COMPANY#company-a',
+      entityType: 'BOLETO',
+    });
+  });
+
+  it('retorna o boleto existente quando a escrita condicional perde uma corrida', async () => {
+    const client = new FakeDocumentClient(
+      () => {
+        throw conditionalCheckFailed();
+      },
+      () => ({ Item: boletoItem() }),
+    );
+    const repo = new DynamoBoletoRepository(client, 'buyer-table');
+
+    const result = await repo.create(boleto);
+
+    expect(result.created).toBe(false);
+    expect(result.record).toMatchObject({
+      companyId: 'company-a',
+      linhaDigitavel: boleto.linhaDigitavel,
+    });
+    expect(client.calls.map((call) => call.name)).toEqual(['PutCommand', 'GetCommand']);
+  });
+
+  it('ingestão devolve o boleto existente em corrida sem sobrescrever o vencedor', async () => {
+    const existing = { ...boletoItem(), incluidoPor: 'winner-analyst', source: 'PORTAL' };
+    existing.companyId = 'company-a';
+    const client = new FakeDocumentClient(
+      () => ({}),
+      () => {
+        throw conditionalCheckFailed();
+      },
+      () => ({ Item: existing }),
+    );
+    const decisionSystem = createDynamoDecisionSystem(new FakeDocumentClient(), 'buyer-table');
+    const service = new BoletosService({
+      repository: new DynamoBoletoRepository(client, 'buyer-table'),
+      decisionRepository: decisionSystem.repository,
+      decisionAuditStore: decisionSystem.audit,
+      triageStore: decisionSystem.triage,
+      now: () => NOW,
+    });
+
+    const result = await service.ingest(
+      { companyId: 'company-a', actorId: 'analyst-a' },
+      {
+        linhaDigitavel: boleto.linhaDigitavel,
+        beneficiarioNome: boleto.beneficiarioNome,
+        beneficiarioCnpj: boleto.beneficiarioCnpj,
+        categoriaServico: boleto.categoriaServico,
+      },
+    );
+
+    expect(result.boleto.linhaDigitavel).toBe(boleto.linhaDigitavel);
+    expect(result.boleto.incluidoPor).toBe('winner-analyst');
+    expect(client.calls.map((call) => call.name)).toEqual([
+      'GetCommand',
+      'PutCommand',
+      'GetCommand',
+    ]);
+  });
+
+  it('idempotência impede sobrescrita concorrente com attribute_not_exists(pk)', async () => {
+    const client = new FakeDocumentClient(() => ({}));
+    const store = new DynamoDecisionIdempotencyStore(client, 'buyer-table');
+
+    await store.put({
+      companyId: 'company-a',
+      key: 'release-1',
+      operation: 'RELEASE',
+      fingerprint: 'fp',
+      result: {},
+      storedAt: NOW.toISOString(),
+    });
+
+    expect(client.calls[0].name).toBe('PutCommand');
+    expect(client.calls[0].input.ConditionExpression).toBe('attribute_not_exists(pk)');
+
+    const raceClient = new FakeDocumentClient(() => {
+      throw conditionalCheckFailed();
+    });
+    const raceStore = new DynamoDecisionIdempotencyStore(raceClient, 'buyer-table');
+    await expect(
+      raceStore.put({
+        companyId: 'company-a',
+        key: 'release-1',
+        operation: 'RELEASE',
+        fingerprint: 'fp',
+        result: {},
+        storedAt: NOW.toISOString(),
+      }),
+    ).resolves.toBeUndefined();
   });
 });

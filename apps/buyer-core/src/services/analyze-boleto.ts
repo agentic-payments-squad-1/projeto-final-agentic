@@ -15,6 +15,11 @@ export interface AnalyzeBoletoDependencies {
   clock?: () => Date;
   paidVerification?: PaidVerificationPort;
   dossierCache?: DossierCache;
+  /** Persiste o resultado da análise (lote/triagem/decisões). */
+  recordAnalysis?: (
+    companyId: string,
+    response: AnalyzeBoletoResponse,
+  ) => Promise<void>;
 }
 
 export interface FieldMismatch {
@@ -118,7 +123,7 @@ export function createAnalyzeBoletoService(
       reasons.push('BOLETO_JA_PAGO');
     }
 
-    return {
+    const response: AnalyzeBoletoResponse = {
       boleto,
       parsed,
       cnpjQueRecebe: triageResult.comparacao.cnpjQueRecebe,
@@ -134,5 +139,9 @@ export function createAnalyzeBoletoService(
       comparacao: triageResult.comparacao,
       verificacaoPaga: triageResult.verificacaoPaga,
     };
+    if (deps.recordAnalysis) {
+      await deps.recordAnalysis(companyId, response);
+    }
+    return response;
   };
 }
